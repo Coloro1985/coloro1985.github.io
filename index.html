@@ -56,6 +56,17 @@ section{padding:88px 0}
 .retrato canvas{image-rendering:pixelated}
 .escena-pix{display:none;width:100vw;margin-left:calc(50% - 50vw);image-rendering:pixelated}
 
+/* Cifras */
+.cifras{padding:60px 0;border-bottom:1px solid var(--linea)}
+.cifras ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.cifras li{border-left:2px solid var(--linea);padding-left:18px}
+.cifras strong{display:block;font:700 clamp(3rem,6.4vw,5.25rem)/1 "Bricolage Grotesque",system-ui,sans-serif;color:var(--amarillo);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.cifras span{display:block;margin-top:10px;color:var(--suave);font-size:1.0625rem;line-height:1.35;max-width:19ch}
+
+/* Aparición al bajar, en saltos */
+.anim .rev{opacity:0;transform:translateY(14px);transition:opacity .28s steps(4),transform .28s steps(4)}
+.anim .rev.visto{opacity:1;transform:none}
+
 /* Apps y video */
 .apps-grid{display:grid;grid-template-columns:1fr 300px;gap:72px;align-items:start}
 .app{display:grid;grid-template-columns:104px 1fr;gap:24px;align-items:center;padding:22px 0;border-top:1px solid var(--linea-clara)}
@@ -125,6 +136,9 @@ footer{padding:28px 0;font-size:1rem;color:var(--suave)}
   section,.cierre{padding:56px 0}
   .barra-sup a.nav{display:none}
   .portada{grid-template-columns:1fr;gap:36px;padding:108px 0 48px}
+  .cifras{padding:40px 0}
+  .cifras ul{grid-template-columns:1fr 1fr;gap:30px 18px}
+  .cifras li{padding-left:14px}
   .bajada{font-size:1.1875rem}
   .retrato{max-width:340px}
   .apps-grid,.columnas,.cierre .ancho{grid-template-columns:1fr;gap:40px}
@@ -180,6 +194,17 @@ footer{padding:28px 0;font-size:1rem;color:var(--suave)}
 
 <canvas class="escena-pix" id="c-escena" role="img" aria-label="Ilustración animada de un taller: una cinta lleva cajas por cinco máquinas, una pantalla muestra código y al final una persona las aprueba."></canvas>
 
+<section class="cifras" aria-label="En números">
+  <div class="ancho">
+    <ul>
+      <li><strong data-n="3">3</strong><span>apps publicadas en la App Store</span></li>
+      <li><strong data-n="3">3</strong><span>libros publicados en Kindle</span></li>
+      <li><strong data-n="12" data-pre="+">+12</strong><span>años en proyectos mineros y evaluación de inversiones</span></li>
+      <li><strong data-n="1000">1.000</strong><span>horas de diplomados en programación</span></li>
+    </ul>
+  </div>
+</section>
+
 <section class="claro" id="apps" aria-labelledby="t-apps">
   <div class="ancho">
     <h2 id="t-apps">Tres apps que ya están en la App Store</h2>
@@ -187,7 +212,7 @@ footer{padding:28px 0;font-size:1rem;color:var(--suave)}
       <div>
         <article class="app">
           <img src="assets/cotizaya.jpg" alt="" width="104" height="104" loading="lazy">
-          <div><h3>CotizaYa</h3><p>Cotizaciones profesionales desde el celular, listas para WhatsApp.</p><a href="https://apps.apple.com/cl/app/cotizaya-cotizador-y-ventas/id6808301154">Ver CotizaYa en la App Store</a></div>
+          <div><h3>CotizaYa</h3><p>Cotizaciones profesionales desde el celular, listas para WhatsApp. En español, inglés y portugués.</p><a href="https://apps.apple.com/cl/app/cotizaya-cotizador-y-ventas/id6808301154">Ver CotizaYa en la App Store</a></div>
         </article>
         <article class="app">
           <img src="assets/turnopay.jpg" alt="" width="104" height="104" loading="lazy">
@@ -245,10 +270,6 @@ footer{padding:28px 0;font-size:1rem;color:var(--suave)}
       <h3>Automatizar lo repetitivo</h3>
       <p>Esa planilla o ese informe que alguien arma a mano todas las semanas, aunque ya sepa de memoria cómo se hace.</p>
     </div>
-    <div class="servicio">
-      <h3>Informes SIMCE para colegios</h3>
-      <div><p>El análisis de tus ensayos, curso por curso. El primer curso es gratis.</p><a href="simce/">Ver los informes SIMCE</a></div>
-    </div>
   </div>
 </section>
 
@@ -289,6 +310,7 @@ footer{padding:28px 0;font-size:1rem;color:var(--suave)}
       <div>
         <div class="bloque">
           <h3>Otros proyectos</h3>
+          <div class="fila"><strong>Aprendo con Claudy</strong><p>Una serie de videos donde aprendo a programar en Rust y explico cada lección con palabras simples.</p><a href="https://www.youtube.com/@Coloro1985">Ver la serie en YouTube</a></div>
           <div class="fila"><strong>Casa Abierta COANIQUEM</strong><p>Plataforma para gestionar solicitudes y alojamiento en centros de rehabilitación.</p></div>
           <div class="fila"><strong>Atalaya de Gareste</strong><p>Sigue de forma automática los pedimentos y manifestaciones mineras en los documentos judiciales.</p></div>
           <div class="fila"><strong>ProyectoOT</strong><p>Genera órdenes de trabajo, órdenes de compra y facturas con numeración propia para dos empresas.</p></div>
@@ -319,10 +341,10 @@ footer{padding:28px 0;font-size:1rem;color:var(--suave)}
       <p>Cuéntame lo que hoy te quita tiempo y te digo si se puede resolver.</p>
       <div class="acciones">
         <a class="boton oscuro-btn" href="mailto:claudioesteffan@gmail.com">Escribir a claudioesteffan@gmail.com</a>
-        <a href="simce/">Informes SIMCE</a>
         <a href="https://www.linkedin.com/in/coloro1985">LinkedIn</a>
         <a href="https://github.com/Coloro1985">GitHub</a>
         <a href="https://www.tiktok.com/@coloro1985">TikTok @coloro1985</a>
+        <a href="https://www.youtube.com/@Coloro1985">YouTube</a>
       </div>
     </div>
     <picture>
@@ -535,6 +557,32 @@ footer{padding:28px 0;font-size:1rem;color:var(--suave)}
   }, { passive: true });
   addEventListener('resize', medir);
   medir();
+})();
+
+/* Cifras que cuentan y bloques que aparecen al entrar en pantalla */
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  function miles(n) { return String(n).replace(/\B(?=(\d{3})+$)/g, '.'); }
+  function contar(el) {
+    var fin = +el.getAttribute('data-n'), pre = el.getAttribute('data-pre') || '', paso = 0, pasos = 14;
+    (function tic() {
+      paso++;
+      el.textContent = pre + miles(Math.round(fin * paso / pasos));
+      if (paso < pasos) setTimeout(tic, 55);
+    })();
+  }
+  var bloques = [].slice.call(document.querySelectorAll('.cifras li, .app, .servicio, .bloque'));
+  bloques.forEach(function (b) { b.classList.add('rev'); });
+  var ojo = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      ojo.unobserve(e.target);
+      e.target.classList.add('visto');
+      var num = e.target.querySelector('strong[data-n]');
+      if (num) contar(num);
+    });
+  }, { threshold: .15 });
+  bloques.forEach(function (b) { ojo.observe(b); });
 })();
 </script>
 </body>
