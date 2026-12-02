@@ -63,6 +63,24 @@ section{padding:88px 0}
 .cifras strong{display:block;font:700 clamp(3rem,6.4vw,5.25rem)/1 "Bricolage Grotesque",system-ui,sans-serif;color:var(--amarillo);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .cifras span{display:block;margin-top:10px;color:var(--suave);font-size:1.0625rem;line-height:1.35;max-width:19ch}
 
+/* Pixel art del catálogo */
+.pix{image-rendering:pixelated;display:block;flex:none}
+.cifras .pix{margin-bottom:16px}
+.cifras li:hover .pix,.servicio:hover .pix,.con-pix:hover .pix{animation:brinco .4s steps(4)}
+@keyframes brinco{0%,100%{transform:none}50%{transform:translateY(-8px)}}
+.servicio h3{display:flex;gap:18px;align-items:center}
+.con-pix{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:start}
+.con-pix .pix{margin:4px auto 0}
+.linea-paso .pix{display:none}
+.anim .linea-paso .pix{display:block;margin-bottom:18px}
+.camino{display:none}
+.anim .camino{display:block;position:fixed;left:0;right:0;bottom:0;height:4px;background:var(--linea);z-index:9;pointer-events:none}
+.camino i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--amarillo)}
+.camino b{position:absolute;left:0;bottom:1px;width:64px;height:64px;background:url(assets/yo-camina.png) 0 -192px/900% 400% no-repeat;image-rendering:pixelated}
+@media (min-width:1000px){.camino b{width:128px;height:128px}}
+.anim footer{padding-bottom:96px}
+@media (min-width:1000px){.anim footer{padding-bottom:150px}}
+
 /* Aparición al bajar, en saltos */
 .anim .rev{opacity:0;transform:translateY(14px);transition:opacity .28s steps(4),transform .28s steps(4)}
 .anim .rev.visto{opacity:1;transform:none}
@@ -89,7 +107,7 @@ section{padding:88px 0}
 .anim .proceso{height:340vh;padding:0}
 .anim .escenario{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding-top:64px}
 .anim .pila-caja{display:flex;justify-content:center;perspective:none}
-.anim .linea-paso{position:relative;min-height:230px}
+.anim .linea-paso{position:relative;min-height:350px}
 .anim .linea-paso li{position:absolute;inset:0 0 auto 0;margin:0;opacity:0;transition:opacity .25s}
 .anim .linea-paso li.activa{opacity:1}
 .anim .linea-paso h3{font-size:clamp(1.875rem,3.2vw,2.75rem);font-weight:700}
@@ -155,11 +173,12 @@ footer{padding:28px 0;font-size:1rem;color:var(--suave)}
   .pila{width:min(190px,52vw);margin-top:60px}
   .placa{transform:translateZ(calc(var(--n) * 28px));font-size:.875rem;padding:8px 10px}
   .placa.arriba{transform:translateZ(calc(var(--n) * 28px + 92px))}
-  .anim .linea-paso{min-height:190px}
+  .anim .linea-paso{min-height:250px}
+  .anim .linea-paso .pix{height:48px;width:auto;margin-bottom:12px}
   .anim .linea-paso p{font-size:1.125rem}
   .anim .firma{position:absolute;left:16px;bottom:14px;margin:0}
 }
-@media (max-width:820px) and (max-height:720px){.pila{width:150px;margin-top:44px}.anim .linea-paso{min-height:170px}}
+@media (max-width:820px) and (max-height:720px){.pila{width:150px;margin-top:44px}.anim .linea-paso{min-height:170px}.anim .linea-paso .pix{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -197,10 +216,10 @@ footer{padding:28px 0;font-size:1rem;color:var(--suave)}
 <section class="cifras" aria-label="En números">
   <div class="ancho">
     <ul>
-      <li><strong data-n="3">3</strong><span>apps publicadas en la App Store</span></li>
-      <li><strong data-n="3">3</strong><span>libros publicados en Kindle</span></li>
-      <li><strong data-n="12" data-pre="+">+12</strong><span>años en proyectos mineros y evaluación de inversiones</span></li>
-      <li><strong data-n="1000">1.000</strong><span>horas de diplomados en programación</span></li>
+      <li><img class="pix" src="assets/pix/celular.png" alt="" width="48" height="72"><strong data-n="3">3</strong><span>apps publicadas en la App Store</span></li>
+      <li><img class="pix" src="assets/pix/libro.png" alt="" width="48" height="72"><strong data-n="3">3</strong><span>libros publicados en Kindle</span></li>
+      <li><img class="pix" src="assets/pix/casco-minero.png" alt="" width="72" height="72"><strong data-n="12" data-pre="+">+12</strong><span>años en proyectos mineros y evaluación de inversiones</span></li>
+      <li><img class="pix" src="assets/pix/birrete.png" alt="" width="72" height="72"><strong data-n="1000">1.000</strong><span>horas de diplomados en programación</span></li>
     </ul>
   </div>
 </section>
@@ -239,11 +258,11 @@ footer{padding:28px 0;font-size:1rem;color:var(--suave)}
       <h2 id="t-como">Cómo trabajo</h2>
       <p class="contador" id="contador" aria-hidden="true">1 de 5</p>
       <ol class="linea-paso" id="linea">
-        <li><h3>Idea</h3><p>Cada idea parte como una propuesta escrita, con lo que tiene que pasar para darla por terminada.</p></li>
-        <li><h3>Código</h3><p>Un agente de IA programa lo que yo diseño.</p></li>
-        <li><h3>Revisión</h3><p>Otro agente, distinto del que lo escribió, busca errores y comprueba que cumpla lo definido en la propuesta.</p></li>
-        <li><h3>Publicación</h3><p>Antes de entregar algo, lo uso yo mismo como lo va a usar quien lo recibe. Lo que falla se corrige antes de salir.</p></li>
-        <li><h3>Difusión</h3><p>El mismo sistema arma el material para dar a conocer lo que se hizo.</p></li>
+        <li><img class="pix" src="assets/pix/ampolleta.png" alt="" width="64" height="96"><h3>Idea</h3><p>Cada idea parte como una propuesta escrita, con lo que tiene que pasar para darla por terminada.</p></li>
+        <li><img class="pix" src="assets/pix/lapiz.png" alt="" width="96" height="96"><h3>Código</h3><p>Un agente de IA programa lo que yo diseño.</p></li>
+        <li><img class="pix" src="assets/pix/lupa.png" alt="" width="64" height="64"><h3>Revisión</h3><p>Otro agente, distinto del que lo escribió, busca errores y comprueba que cumpla lo definido en la propuesta.</p></li>
+        <li><img class="pix" src="assets/pix/sello-aprobado.png" alt="" width="96" height="96"><h3>Publicación</h3><p>Antes de entregar algo, lo uso yo mismo como lo va a usar quien lo recibe. Lo que falla se corrige antes de salir.</p></li>
+        <li><img class="pix" src="assets/pix/campana.png" alt="" width="64" height="64"><h3>Difusión</h3><p>El mismo sistema arma el material para dar a conocer lo que se hizo.</p></li>
       </ol>
       <p class="firma">Y yo apruebo cada paso.</p>
     </div>
@@ -263,11 +282,11 @@ footer{padding:28px 0;font-size:1rem;color:var(--suave)}
   <div class="ancho">
     <h2 id="t-ayuda">En qué te puedo ayudar</h2>
     <div class="servicio">
-      <h3>Apps y programas a tu medida</h3>
+      <h3><img class="pix" src="assets/pix/portapapeles.png" alt="" width="48" height="72"><span>Apps y programas a tu medida</span></h3>
       <p>Si tu equipo lleva algo en papel o por WhatsApp, lo convierto en una app o en un programa chico que resuelva justo eso. No tiene que ser un proyecto grande.</p>
     </div>
     <div class="servicio">
-      <h3>Automatizar lo repetitivo</h3>
+      <h3><img class="pix" src="assets/pix/grafico-barras.png" alt="" width="72" height="72"><span>Automatizar lo repetitivo</span></h3>
       <p>Esa planilla o ese informe que alguien arma a mano todas las semanas, aunque ya sepa de memoria cómo se hace.</p>
     </div>
   </div>
@@ -310,12 +329,12 @@ footer{padding:28px 0;font-size:1rem;color:var(--suave)}
       <div>
         <div class="bloque">
           <h3>Otros proyectos</h3>
-          <div class="fila"><strong>Aprendo con Claudy</strong><p>Una serie de videos donde aprendo a programar en Rust y explico cada lección con palabras simples.</p><a href="https://www.youtube.com/@Coloro1985">Ver la serie en YouTube</a></div>
-          <div class="fila"><strong>Casa Abierta COANIQUEM</strong><p>Plataforma para gestionar solicitudes y alojamiento en centros de rehabilitación.</p></div>
-          <div class="fila"><strong>Atalaya de Gareste</strong><p>Sigue de forma automática los pedimentos y manifestaciones mineras en los documentos judiciales.</p></div>
-          <div class="fila"><strong>ProyectoOT</strong><p>Genera órdenes de trabajo, órdenes de compra y facturas con numeración propia para dos empresas.</p></div>
-          <div class="fila"><strong>BioDesierto</strong><p>Mi proyecto de título: una plataforma para financiar proyectos sustentables de la región, con 336 pruebas automáticas.</p></div>
-          <div class="fila"><strong>Protectores solares Minerales (VÚ by Wenawave)</strong><p>Una línea inspirada en la flora del Desierto de Atacama, ya a la venta en un local de Copiapó. También programé el sistema que controla su producción.</p><a href="https://www.instagram.com/wenawavechile">Instagram @wenawavechile</a></div>
+          <div class="fila con-pix"><img class="pix" src="assets/pix/pizarra.png" alt="" width="64" height="48"><div><strong>Aprendo con Claudy</strong><p>Una serie de videos donde aprendo a programar en Rust y explico cada lección con palabras simples.</p><a href="https://www.youtube.com/@Coloro1985">Ver la serie en YouTube</a></div></div>
+          <div class="fila con-pix"><img class="pix" src="assets/pix/casa.png" alt="" width="48" height="48"><div><strong>Casa Abierta COANIQUEM</strong><p>Plataforma para gestionar solicitudes y alojamiento en centros de rehabilitación.</p></div></div>
+          <div class="fila con-pix"><img class="pix" src="assets/pix/expediente.png" alt="" width="48" height="48"><div><strong>Atalaya de Gareste</strong><p>Sigue de forma automática los pedimentos y manifestaciones mineras en los documentos judiciales.</p></div></div>
+          <div class="fila con-pix"><img class="pix" src="assets/pix/boleta.png" alt="" width="32" height="48"><div><strong>ProyectoOT</strong><p>Genera órdenes de trabajo, órdenes de compra y facturas con numeración propia para dos empresas.</p></div></div>
+          <div class="fila con-pix"><img class="pix" src="assets/pix/cactus.png" alt="" width="32" height="48"><div><strong>BioDesierto</strong><p>Mi proyecto de título: una plataforma para financiar proyectos sustentables de la región, con 336 pruebas automáticas.</p></div></div>
+          <div class="fila con-pix"><img class="pix" src="assets/pix/sol.png" alt="" width="48" height="48"><div><strong>Protectores solares Minerales (VÚ by Wenawave)</strong><p>Una línea inspirada en la flora del Desierto de Atacama, ya a la venta en un local de Copiapó. También programé el sistema que controla su producción.</p><a href="https://www.instagram.com/wenawavechile">Instagram @wenawavechile</a></div></div>
         </div>
         <div class="bloque">
           <h3>Certificaciones</h3>
@@ -355,7 +374,9 @@ footer{padding:28px 0;font-size:1rem;color:var(--suave)}
 </section>
 </main>
 
-<footer><div class="ancho">Claudio Esteffan. Esta página también salió de la fábrica.</div></footer>
+<footer><div class="ancho">Claudio Esteffan. Esta página también salió de la fábrica. <a href="creditos.html">Créditos del pixel art</a></div></footer>
+
+<div class="camino" id="camino" aria-hidden="true"><i></i><b></b></div>
 
 <script>
 /* La escena: se dibuja en baja resolución y el navegador la agranda sin suavizar */
@@ -583,6 +604,40 @@ footer{padding:28px 0;font-size:1rem;color:var(--suave)}
     });
   }, { threshold: .15 });
   bloques.forEach(function (b) { ojo.observe(b); });
+})();
+
+/* Mi avatar camina por el borde de abajo según cuánto se ha bajado */
+(function () {
+  if (!document.documentElement.classList.contains('anim')) return;
+  var c = document.getElementById('camino'), barra = c.firstChild, yo = c.lastChild;
+  var k, cuadro = 0, fila = 3, ultY = scrollY, acum = 0, reposo, festejo;
+  function pintar() { yo.style.backgroundPosition = (-cuadro * k) + 'px ' + (-fila * k) + 'px'; }
+  function progreso() { var m = document.documentElement.scrollHeight - innerHeight; return m > 0 ? Math.min(1, Math.max(0, scrollY / m)) : 0; }
+  function colocar() {
+    k = yo.offsetWidth;
+    var x = Math.round(progreso() * (innerWidth - k));
+    yo.style.transform = 'translateX(' + x + 'px)';
+    barra.style.width = (x + k / 2) + 'px';
+  }
+  function parar() {
+    clearInterval(festejo);
+    cuadro = 0;
+    if (progreso() > .985) { fila = 2; festejo = setInterval(function () { cuadro = (cuadro + 1) % 7; pintar(); }, 110); }
+    else fila = 3;
+    pintar();
+  }
+  addEventListener('scroll', function () {
+    var d = scrollY - ultY; ultY = scrollY;
+    if (!d) return;
+    clearInterval(festejo);
+    fila = d > 0 ? 0 : 1;
+    acum += Math.abs(d);
+    if (acum > 26) { acum = 0; cuadro = (cuadro + 1) % 9; }
+    colocar(); pintar();
+    clearTimeout(reposo); reposo = setTimeout(parar, 160);
+  }, { passive: true });
+  addEventListener('resize', function () { colocar(); pintar(); });
+  colocar(); parar();
 })();
 </script>
 </body>
