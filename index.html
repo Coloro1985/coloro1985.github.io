@@ -43,6 +43,10 @@ section{padding:88px 0}
 .boton:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 #6e5a22}
 .boton:active{transform:translate(4px,4px);box-shadow:0 0 0 #6e5a22}
 .barra-sup .boton{padding:9px 16px;font-size:1rem}
+.aviso-inercia{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:96px 0 0;padding:16px 20px;border:3px solid var(--amarillo);background:#111;color:#fff;box-shadow:4px 4px 0 #6e5a22}
+.aviso-inercia p{margin:0;flex:1 1 260px;font-size:1.05rem}
+.aviso-inercia strong{color:var(--amarillo)}
+.aviso-inercia + .portada{padding-top:56px}
 .oscuro-btn{background:#000;color:#fff;box-shadow:4px 4px 0 #8f7426}
 .oscuro-btn:hover{box-shadow:2px 2px 0 #8f7426}
 .oscuro-btn:active{box-shadow:0 0 0 #8f7426}
@@ -196,6 +200,10 @@ footer{padding:28px 0;font-size:1rem;color:var(--suave)}
 
 <main>
 <div class="ancho" id="inicio">
+  <aside class="aviso-inercia" aria-label="Inercia, lista de espera">
+    <p><strong>¿Vienes del video de TikTok?</strong> Inercia bloquea TikTok hasta que respondas 3 preguntas de tu propio apunte. Todavía no sale: anótate y te aviso.</p>
+    <a class="boton" href="https://docs.google.com/forms/d/e/1FAIpQLSe-7sb_DSSwkLjhQtM7MHO1uJhmEHV90wmhpkoUnHHrbL3TsA/viewform?usp=pp_url&amp;entry.1607899098=A-es-tiktok">Anotarme en la lista de espera</a>
+  </aside>
   <header class="portada">
     <div>
       <h1>Apps y programas que te devuelven tiempo para tu negocio</h1>
