@@ -1,0 +1,58 @@
+# Cada lunes guarda en boletin/metricas.json los números de Kit (suscriptores, aperturas, clics por edición).
+# El agente semanal en la nube lee ese archivo: así la clave de Kit nunca sale de GitHub.
+name: boletin-metricas
+
+on:
+  schedule:
+    - cron: "15 10 * * 1"   # lunes 10:15 UTC = 07:15 en Chile (horario de verano)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: boletin-metricas
+  cancel-in-progress: false
+
+jobs:
+  metricas:
+    runs-on: ubuntu-latest
+    env:
+      KIT_API_KEY: ${{ secrets.KIT_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Leer Kit
+        run: |
+          test -n "$KIT_API_KEY" || { echo "Falta el secreto KIT_API_KEY"; exit 1; }
+          get() { curl -sf -H "X-Kit-Api-Key: $KIT_API_KEY" "https://api.kit.com/v4/$1" -o "$2"; }
+          get "account" cuenta.json
+          get "account/email_stats" correo.json
+          get "broadcasts/stats?per_page=60" envios.json
+          get "subscribers?status=active&per_page=1000" activos.json
+          get "subscribers?status=cancelled&per_page=1000" bajas.json
+          python3 - <<'EOF'
+          import json, datetime
+          c = json.load(open("cuenta.json"))["account"]
+          plan = c.get("plan", {})
+          envios = json.load(open("envios.json"))["broadcasts"]
+          salida = {
+              "medido_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "plan": {"tipo": plan.get("plan_type"), "en_prueba": plan.get("on_trial"), "fin_prueba": plan.get("trial_lapse_date")},
+              "suscriptores_activos": len(json.load(open("activos.json"))["subscribers"]),
+              "bajas": len(json.load(open("bajas.json"))["subscribers"]),
+              "ultimos_90_dias": json.load(open("correo.json"))["stats"],
+              "envios": [{"id": b["id"], "asunto": b.get("subject"), "send_at": b.get("send_at"), **b.get("stats", {})} for b in envios],
+          }
+          json.dump(salida, open("boletin/metricas.json", "w"), ensure_ascii=False, indent=2)
+          print(json.dumps({k: salida[k] for k in ("plan", "suscriptores_activos", "bajas")}, ensure_ascii=False))
+          EOF
+
+      - name: Guardar en el repo
+        run: |
+          git config user.name "boletin-metricas"
+          git config user.email "actions@users.noreply.github.com"
+          git add boletin/metricas.json
+          git diff --cached --quiet && { echo "Sin cambios"; exit 0; }
+          git commit -m "boletín: métricas de Kit $(date -u +%Y-%m-%d)"
+          git push
