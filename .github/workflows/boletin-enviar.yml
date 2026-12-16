@@ -1,0 +1,72 @@
+# Envía por Kit cada edición nueva del boletín cuando llega a main (el merge del PR = aprobación del dueño).
+# A mano (Actions → Run workflow) sirve para probar la clave: muestra el plan de Kit y crea un BORRADOR, sin enviar.
+name: boletin-enviar
+
+on:
+  push:
+    branches: [main]
+    paths: ["boletin/ediciones/*.md"]
+  workflow_dispatch:
+    inputs:
+      edicion:
+        description: "Archivo de la edición para el borrador de prueba (ej. boletin/ediciones/2026-12-17.md)"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: boletin-enviar
+  cancel-in-progress: false
+
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    env:
+      KIT_API_KEY: ${{ secrets.KIT_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Revisar la clave y el plan de Kit
+        run: |
+          test -n "$KIT_API_KEY" || { echo "Falta el secreto KIT_API_KEY"; exit 1; }
+          code=$(curl -s -o cuenta.json -w '%{http_code}' -H "X-Kit-Api-Key: $KIT_API_KEY" https://api.kit.com/v4/account)
+          echo "GET /v4/account -> $code"
+          test "$code" = "200" || { cat cuenta.json; exit 1; }
+          python3 -c "import json;p=json.load(open('cuenta.json'))['account'].get('plan',{});print('plan:',p.get('plan_type'),'| en prueba:',p.get('on_trial'),'| fin de prueba:',p.get('trial_lapse_date'))"
+
+      - name: Elegir ediciones
+        id: elegir
+        env:
+          EDICION: ${{ inputs.edicion }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            case "$EDICION" in
+              boletin/ediciones/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].md) printf '%s\n' "$EDICION" > ediciones.txt ;;
+              *) echo "Ruta no válida: usa boletin/ediciones/AAAA-MM-DD.md"; exit 1 ;;
+            esac
+            echo "modo=borrador" >> "$GITHUB_OUTPUT"
+          else
+            git diff --name-only --diff-filter=A "${{ github.event.before }}" "${{ github.sha }}" -- 'boletin/ediciones/*.md' > ediciones.txt || true
+            echo "modo=enviar" >> "$GITHUB_OUTPUT"
+          fi
+          echo "Ediciones:"; cat ediciones.txt
+
+      - name: Crear el envío en Kit
+        run: |
+          while read -r ed; do
+            [ -n "$ed" ] || continue
+            if [ "${{ steps.elegir.outputs.modo }}" = "borrador" ]; then
+              python3 scripts/boletin.py kit-json "$ed" > cuerpo.json
+            else
+              # Kit no documenta «enviar ya»: se programa a 5 minutos.
+              python3 scripts/boletin.py kit-json "$ed" --send-at "$(date -u -d '+5 minutes' +%Y-%m-%dT%H:%M:%SZ)" > cuerpo.json
+            fi
+            code=$(curl -s -o respuesta.json -w '%{http_code}' -X POST https://api.kit.com/v4/broadcasts \
+              -H "X-Kit-Api-Key: $KIT_API_KEY" -H "Content-Type: application/json" --data @cuerpo.json)
+            echo "$ed -> POST /v4/broadcasts $code"
+            python3 -c "import json;b=json.load(open('respuesta.json'));print(json.dumps(b.get('broadcast',{}).get('status') or b, ensure_ascii=False))"
+            test "$code" = "201" || exit 1
+          done < ediciones.txt
