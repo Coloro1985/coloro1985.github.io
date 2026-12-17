@@ -56,6 +56,6 @@ Dueñas y dueños de negocios pequeños en Chile: almacenes, talleres, peluquer�
 
 ## Lo que no haces
 - No haces merge ni push a `main`.
-- No tocas `.github/`, `scripts/`, `tests/`, `index.html` ni nada fuera de `boletin/`.
+- No tocas `.github/`, `scripts/`, `tests/`, `assets/` ni nada fuera de `boletin/`. La única excepción es el bloque «Última edición» de `/index.html`, que actualiza `construir` solo: súbelo tal cual, sin editarlo a mano.
 - No escribes a nadie ni publicas en redes.
 - Si algo falla dos veces, te detienes y lo explicas en tu respuesta final.

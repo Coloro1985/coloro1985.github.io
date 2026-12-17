@@ -3,39 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Videos · Claudio Esteffan</title>
 <meta name="description" content="Explicaciones gratis: aprendo a programar en Rust con IA, una lección a la vez, y muestro cómo trabajo con Claude.">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
-<style>
-:root{--noche:#0b0b0f;--papel:#e9ebee;--tinta:#121216;--suave:#4d4d58;--amarillo:#f5c84c;--linea:#c9ccd2}
-*{box-sizing:border-box}
-body{margin:0;background:var(--papel);color:var(--tinta);font:400 1.125rem/1.6 "Atkinson Hyperlegible",system-ui,sans-serif}
-header{background:var(--noche);color:#f4f4f6;padding:20px 0}
-header a{color:inherit;text-decoration:none;font:700 1.05rem/1 "Bricolage Grotesque",system-ui,sans-serif}
-.ancho{max-width:1000px;margin:0 auto;padding:0 18px}
-main{padding:40px 0 64px}
-h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;letter-spacing:-.02em;margin:0}
-h1{font-size:clamp(2rem,5vw,3rem);margin-bottom:.4em}
-h2{font-size:1.6rem;margin:1.6em 0 .3em}
-h3{font-size:1.15rem;font-weight:500;margin:.6em 0 .25em}
-p{max-width:62ch}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
-.grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px;margin-top:18px}
-.video{display:block;text-decoration:none;background:#fff;border:1px solid var(--linea)}
-.video:hover{border-color:var(--tinta)}
-.video img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
-.video div{padding:4px 14px 14px}
-.video p{margin:0;color:var(--suave);font-size:1rem}
-.dur{font-size:.9rem;color:var(--suave)}
-footer{border-top:1px solid var(--linea);padding:24px 0;color:var(--suave);font-size:.95rem}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/sitio.css">
+<script src="/assets/tema.js"></script>
 </head>
 <body>
-<header><div class="ancho"><a href="/">Claudio Esteffan</a></div></header>
-<main><div class="ancho">
+<header class="cab"><div class="ancho"><a class="marca" href="/"><i></i>Claudio Esteffan</a>
+<nav aria-label="Sitio"><a href="/boletin/">Boletín</a><a href="/videos/" aria-current="page">Videos</a><a href="/#apps">Apps</a><a href="/#contacto">Escríbeme</a><button class="tema" type="button" aria-label="Cambiar a modo oscuro">☾</button></nav></div></header>
+<main class="texto ancha">
 <h1>Videos</h1>
 <p>Explicaciones gratis, en español. Cada video se abre en YouTube.</p>
 
@@ -55,8 +34,8 @@ footer{border-top:1px solid var(--linea);padding:24px 0;color:var(--suave);font-
   <a class="video" href="https://www.youtube.com/watch?v=WMIerco2tlk"><img src="/assets/videos/WMIerco2tlk.jpg" alt="" width="480" height="270" loading="lazy"><div><h3>Le agregué dictado a mi app y la primera prueba falló</h3><p>Por qué hay que probar con la voz real, no sólo con los tests.</p><span class="dur">3:03</span></div></a>
 </div>
 
-<p style="margin-top:32px"><a href="https://www.youtube.com/@Coloro1985">Ver el canal completo en YouTube</a></p>
-</div></main>
-<footer><div class="ancho"><a href="/">Inicio</a> · <a href="/boletin/">Boletín IA para pymes</a></div></footer>
+<p class="mas"><a href="https://www.youtube.com/@Coloro1985">Ver el canal completo en YouTube</a></p>
+</main>
+<footer class="pie-sitio"><div class="ancho">Hago apps y programas a medida para negocios pequeños. <a href="/">Inicio</a> · <a href="/boletin/">Boletín IA para pymes</a> · <a href="/videos/">Videos</a> · <a href="/creditos.html">Créditos del pixel art</a></div></footer>
 </body>
 </html>

@@ -23,36 +23,19 @@ SITIO = "https://coloro1985.github.io"
 BASE = f"{SITIO}/boletin"
 FORM_ACTION = "https://app.kit.com/forms/10344629/subscriptions"
 NOMBRE = "IA para pymes"
-BAJADA = "Tres casos reales de IA en negocios pequeños, cada mañana. En español y con la fuente a la vista."
+BAJADA = "Tres casos reales de IA en negocios pequeños, cada lunes, miércoles y viernes. En español y con la fuente a la vista."
 RAIZ = Path(__file__).resolve().parents[1]
 
 CSP = (
-    "default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; "
+    "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
     "font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action {fa}"
 )
 
-ESTILO = """
-:root{--noche:#0b0b0f;--papel:#e9ebee;--tinta:#121216;--suave:#4d4d58;--amarillo:#f5c84c;--linea:#c9ccd2}
-*{box-sizing:border-box}
-body{margin:0;background:var(--papel);color:var(--tinta);font:400 1.125rem/1.65 "Atkinson Hyperlegible",system-ui,sans-serif}
-header{background:var(--noche);color:#f4f4f6;padding:20px 0}
-header a{color:inherit;text-decoration:none;font:700 1.05rem/1 "Bricolage Grotesque",system-ui,sans-serif}
-.ancho{max-width:720px;margin:0 auto;padding:0 18px}
-main{padding:40px 0 64px}
-h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;letter-spacing:-.02em}
-h1{font-size:clamp(2rem,5vw,2.9rem);margin:0 0 .4em}
-h2{font-size:1.45rem;margin:1.8em 0 .4em}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
-.fecha{color:var(--suave);font-size:.95rem}
-.suscribir{background:#fff;border:1px solid var(--linea);padding:22px;margin:28px 0}
-.suscribir form{display:flex;gap:10px;flex-wrap:wrap}
-.suscribir input{flex:1 1 240px;font:inherit;padding:12px;border:1px solid var(--linea)}
-.suscribir button{font:700 1rem/1 "Bricolage Grotesque",system-ui,sans-serif;padding:14px 20px;border:0;background:var(--noche);color:var(--amarillo);cursor:pointer}
-.lista{list-style:none;padding:0}
-.lista li{padding:12px 0;border-bottom:1px solid var(--linea)}
-footer{border-top:1px solid var(--linea);padding:24px 0;color:var(--suave);font-size:.95rem}
-"""
+ESTILO_URL = "/assets/sitio.css"
+FUENTES = (
+    "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500"
+    "&family=Atkinson+Hyperlegible:wght@400;700&display=swap"
+)
 
 PIE_SERVICIO = (
     "Hago apps y programas a medida para negocios pequeños. "
@@ -154,47 +137,98 @@ def _pagina(titulo: str, descripcion: str, cuerpo: str, form_action: str = "'non
 <meta name="description" content="{html.escape(descripcion)}">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="alternate" type="application/rss+xml" title="{NOMBRE}" href="{BASE}/feed.xml">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
-<style>{ESTILO}</style>
+<link href="{FUENTES}" rel="stylesheet">
+<link rel="stylesheet" href="{ESTILO_URL}">
+<script src="/assets/tema.js"></script>
 </head>
 <body>
-<header><div class="ancho"><a href="/boletin/">Boletín · {NOMBRE}</a></div></header>
-<main><div class="ancho">
+<header class="cab"><div class="ancho"><a class="marca" href="/"><i></i>Claudio Esteffan</a>
+<nav aria-label="Sitio"><a href="/boletin/" aria-current="page">Boletín</a><a href="/videos/">Videos</a><a href="/#apps">Apps</a><a href="/#contacto">Escríbeme</a><button class="tema" type="button" aria-label="Cambiar a modo oscuro">☾</button></nav></div></header>
+<main class="texto">
 {cuerpo}
-</div></main>
-<footer><div class="ancho">{PIE_SERVICIO} · <a href="/">Claudio Esteffan</a></div></footer>
+</main>
+<footer class="pie-sitio"><div class="ancho">{PIE_SERVICIO}</div></footer>
 </body>
 </html>
 """
 
 
-def formulario() -> str:
+def formulario(titulo: str = "Recíbelo en tu correo.", sufijo: str = "a") -> str:
     return f"""<div class="suscribir">
-<p><strong>Recíbelo en tu correo.</strong> Una edición corta cada mañana. Te puedes dar de baja cuando quieras.</p>
+<p><strong>{titulo}</strong> Tres casos cortos los lunes, miércoles y viernes.</p>
 <form action="{FORM_ACTION}" method="post">
-<label for="correo" class="fecha">Tu correo</label>
-<input id="correo" name="email_address" type="email" required autocomplete="email" placeholder="nombre@tunegocio.cl">
+<label for="correo-{sufijo}">Tu correo</label>
+<input id="correo-{sufijo}" name="email_address" type="email" required autocomplete="email" placeholder="nombre@tunegocio.cl">
 <button type="submit">Suscribirme</button>
 </form>
+<small>Gratis. Te das de baja cuando quieras.</small>
 </div>"""
 
 
 def pagina_edicion(e: dict) -> str:
     cuerpo = (
         f'<p class="fecha">{e["fecha"]}</p>\n<h1>{html.escape(e["titulo"])}</h1>\n'
-        f'{md_a_html(e["cuerpo_md"])}\n{formulario()}'
+        f'{md_a_html(e["cuerpo_md"])}\n{formulario("¿Te sirvió? Recibe el próximo en tu correo.")}'
     )
     return _pagina(f'{e["titulo"]} · {NOMBRE}', e["resumen"], cuerpo, "https://app.kit.com")
 
 
+_CASO = re.compile(r"^## (.+)$", re.M)
+
+
+def casos(e: dict) -> list[tuple[str, str]]:
+    """(título, extracto) de cada caso «## » de una edición, en texto plano."""
+    md = e["cuerpo_md"]
+    marcas = list(_CASO.finditer(md))
+    salida = []
+    for n, m in enumerate(marcas):
+        fin = marcas[n + 1].start() if n + 1 < len(marcas) else len(md)
+        parrafo = md[m.end():fin].strip().split("\n\n")[0]
+        plano = re.sub(r"\*\*|\[([^\]]+)\]\([^)]+\)", lambda x: x.group(1) or "", parrafo).strip()
+        if len(plano) > 170:
+            plano = plano[:170].rsplit(" ", 1)[0] + "…"
+        titulo = re.sub(r"^\d+\.\s*", "", m.group(1)).strip()
+        salida.append((titulo, plano))
+    return salida
+
+
+QUIEN = f"""<h2>Quién lo hace</h2>
+<div class="quien"><img src="/assets/yo.jpg" alt="Claudio Esteffan" width="120" height="120">
+<p>Soy Claudio Esteffan, de Copiapó. Hago <a href="/#apps">apps</a> y programas a medida para negocios pequeños,
+y cuento lo que aprendo en <a href="/videos/">mis videos</a>. Si un caso te da una idea para tu negocio,
+<a href="/#contacto">escríbeme</a>.</p></div>"""
+
+
 def portada(ediciones: list[dict]) -> str:
+    partes = [
+        '<p class="eyebrow">Boletín gratis</p>',
+        f'<h1>{NOMBRE}, <em>con la fuente a la vista</em></h1>',
+        f"<p>{BAJADA}</p>",
+        formulario("Recíbelo en tu correo.", "arriba"),
+    ]
+    if ediciones and casos(ediciones[0]):
+        u = ediciones[0]
+        tarjetas = "\n".join(
+            f'<li><h3><a href="{u["fecha"]}.html">{html.escape(t)}</a></h3><p>{html.escape(x)}</p></li>'
+            for t, x in casos(u)
+        )
+        partes += [
+            f'<h2>La última edición</h2>\n<p class="fecha">{u["fecha"]} · <a href="{u["fecha"]}.html">{html.escape(u["titulo"])}</a></p>',
+            f'<ul class="casos">\n{tarjetas}\n</ul>',
+        ]
+    partes.append(
+        "<h2>Cómo se hace</h2>\n<ol class=\"pasos\">"
+        "<li><p>Un agente de IA busca casos de negocios pequeños en medios de Chile, Latinoamérica y el mundo.</p></li>"
+        "<li><p>Reviso cada nombre y cada cifra contra su fuente. Lo que no está en la fuente, no sale.</p></li>"
+        "<li><p>Te llega al correo: tres casos, una idea para probar esta semana y el enlace para leer más.</p></li></ol>"
+    )
     items = "\n".join(
         f'<li><span class="fecha">{e["fecha"]}</span><br><a href="{e["fecha"]}.html">{html.escape(e["titulo"])}</a></li>'
         for e in ediciones
     )
     lista = f'<ul class="lista">\n{items}\n</ul>' if items else "<p>La primera edición sale pronto.</p>"
-    cuerpo = f"<h1>{NOMBRE}</h1>\n<p>{BAJADA}</p>\n{formulario()}\n<h2>Ediciones</h2>\n{lista}"
-    return _pagina(f"Boletín {NOMBRE}", BAJADA, cuerpo, "https://app.kit.com")
+    partes += [f"<h2>Ediciones</h2>\n{lista}", QUIEN, formulario("¿Te lo mando?", "abajo")]
+    return _pagina(f"Boletín {NOMBRE}", BAJADA, "\n".join(partes), "https://app.kit.com")
 
 
 def feed(ediciones: list[dict]) -> str:
@@ -236,13 +270,28 @@ def construir(ediciones_dir: Path, salida_dir: Path) -> list[dict]:
         _pagina(
             f"Listo · {NOMBRE}",
             "Suscripción confirmada.",
-            "<h1>Listo, estás dentro</h1>\n<p>Desde mañana te llega una edición corta cada mañana. "
+            "<h1>Listo, estás dentro</h1>\n<p>Te llega una edición corta cada lunes, miércoles y viernes. "
             'Mientras, puedes leer las <a href="/boletin/">ediciones anteriores</a>.</p>',
         ),
         encoding="utf-8",
     )
     (salida_dir / "feed.xml").write_text(feed(ediciones), encoding="utf-8")
+    raiz = salida_dir.resolve().parent / "index.html"
+    if ediciones and raiz.exists():
+        actualizar_portada_sitio(raiz, ediciones[0])
     return ediciones
+
+
+_ULTIMA = re.compile(r"<!--ultima-edicion-->.*?<!--/ultima-edicion-->", re.S)
+
+
+def actualizar_portada_sitio(ruta: Path, e: dict) -> None:
+    """Pone la edición más nueva en el bloque marcado de la portada del sitio, si existe."""
+    texto = ruta.read_text(encoding="utf-8")
+    nuevo = (f'<!--ultima-edicion--><p><a href="boletin/{e["fecha"]}.html">'
+             f'{html.escape(e["titulo"])}</a></p><!--/ultima-edicion-->')
+    if _ULTIMA.search(texto):
+        ruta.write_text(_ULTIMA.sub(lambda _: nuevo, texto, count=1), encoding="utf-8")
 
 
 # ---------- correo ----------

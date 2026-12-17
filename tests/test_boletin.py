@@ -123,3 +123,29 @@ def test_cuerpo_para_kit_sin_send_at_es_borrador(tmp_path):
     ed.write_text(EDICION_A, encoding="utf-8")
     cuerpo = json.loads(boletin.cuerpo_kit(ed, send_at=None))
     assert cuerpo["send_at"] is None
+
+
+def test_portada_trae_tarjetas_de_la_ultima_edicion_y_frecuencia_real(tmp_path):
+    ed = tmp_path / "ediciones"
+    ed.mkdir()
+    (ed / "2026-12-17.md").write_text(EDICION_A, encoding="utf-8")
+    salida = tmp_path / "boletin"
+    boletin.construir(ed, salida)
+    portada = (salida / "index.html").read_text(encoding="utf-8")
+    assert portada.count('<ul class="casos">') == 1
+    assert "La panadería que responde sola" in portada
+    assert "Contesta pedidos por WhatsApp. Ahorro: 2 horas al día. Fuente" in portada
+    assert "cada mañana" not in portada
+    assert 'href="/assets/sitio.css"' in portada
+
+
+def test_construir_actualiza_el_bloque_de_la_portada_del_sitio(tmp_path):
+    (tmp_path / "index.html").write_text("a<!--ultima-edicion-->viejo<!--/ultima-edicion-->b", encoding="utf-8")
+    _armar(tmp_path)
+    sitio = (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert "viejo" not in sitio and 'href="boletin/2026-12-18.html"' in sitio
+
+
+def test_edicion_sin_casos_no_deja_tarjetas_vacias(tmp_path):
+    portada = (_armar(tmp_path) / "index.html").read_text(encoding="utf-8")
+    assert '<ul class="casos">' not in portada
