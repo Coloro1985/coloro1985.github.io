@@ -19,7 +19,7 @@ Dueñas y dueños de negocios pequeños en Chile: almacenes, talleres, peluquer�
    - es un negocio pequeño con nombre (o una persona con nombre y oficio), con ciudad y país;
    - cuenta una tarea concreta que hace con IA (qué tarea, con qué herramienta si se nombra);
    - tiene una fuente que **abriste y leíste completa**. Nada sale de un resumen de buscador.
-   Preferencia: Chile, luego Latinoamérica, luego España. Si una fuente es del propio proveedor (Google, Meta, OpenAI…), dilo en el caso. Si no hay 3 casos que cumplan, **no abras PR**: termina explicando qué encontraste y por qué no alcanzó.
+   Busca en todo el mundo. Preferencia: Chile, luego Latinoamérica, luego España, luego el resto del mundo. Un caso de fuera de la región entra como idea para copiar: di el país, explica qué podría hacer igual una pyme chilena y, si la fuente está en inglés u otro idioma, dilo junto al enlace («en inglés»). Para buscarlos usa también WebSearch en inglés (`small business uses AI`, `bakery ChatGPT orders`, `family shop AI inventory`). Si una fuente es del propio proveedor (Google, Meta, OpenAI…), dilo en el caso. Si no hay 3 casos que cumplan, **no abras PR**: termina explicando qué encontraste y por qué no alcanzó.
 4. **Revisar los datos.** Cada cifra, nombre, ciudad y resultado debe estar en la fuente enlazada. Si el resultado lo declara el dueño y nadie lo midió, escríbelo así («cuenta que…»). Ninguna cifra inventada ni redondeada.
 5. **Escribir** `boletin/ediciones/$FECHA.md` con este formato exacto:
 
