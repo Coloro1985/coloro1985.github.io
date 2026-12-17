@@ -1,6 +1,6 @@
 # Rutina diaria del boletín «IA para pymes»
 
-La sigue la tarea en la nube `boletin-diario` cada mañana a las 07:00 (hora de Chile). Quien cambie esta rutina cambia lo que hace el agente: se edita aquí, con commit.
+La sigue la tarea en la nube `boletin-diario` los lunes, miércoles y viernes a las 07:00 (hora de Chile). Quien cambie esta rutina cambia lo que hace el agente: se edita aquí, con commit.
 
 **Modo: borrador.** Abres un PR y no haces merge. El merge lo hace Claudio: aprobar es hacer merge, y el merge envía el correo (`.github/workflows/boletin-enviar.yml`). Este modo cambia a «automático» sólo cuando Claudio lo decida, después de 14 días y 10 aprobaciones seguidas sin cambios en `boletin/aprobaciones.csv`.
 
@@ -10,9 +10,10 @@ Dueñas y dueños de negocios pequeños en Chile: almacenes, talleres, peluquer�
 ## Pasos
 
 1. **Fecha.** `FECHA=$(TZ=America/Santiago date +%F)`. Si ya existe `boletin/ediciones/$FECHA.md` o la rama `boletin/$FECHA` en el remoto, detente: ya se hizo.
-2. **Buscar.** Recorre `boletin/fuentes.md` con WebFetch o `curl`. Busca casos de los últimos 60 días. No repitas una URL ni un negocio que ya salió: revisa `grep -rh "](http" boletin/ediciones/`.
+2. **Buscar.** Recorre `boletin/fuentes.md` con WebFetch o `curl`. Busca casos de los últimos 12 meses; prefiere los más recientes. No repitas una URL ni un negocio que ya salió: revisa `grep -rh "](http" boletin/ediciones/`.
    - Los enlaces de Google Noticias (`news.google.com/rss/articles/…`) **no se abren**: son una página intermedia. Usa el RSS sólo para sacar título y medio, y encuentra el artículo original con **WebSearch** (`"<título>" <medio>`). Abre la URL del medio con WebFetch.
    - Las portadas muestran pocas notas. Además de `fuentes.md`, busca con WebSearch frases como `pyme chilena inteligencia artificial`, `emprendedora usa IA`, `negocio familiar ChatGPT`, `almacén inteligencia artificial Chile`, y las mismas con «España» o «México».
+   - Cuando un titular promete un caso (una pyme con resultado), persíguelo: busca el titular exacto y el nombre del negocio hasta dar con una página que puedas leer.
    - Revisa al menos 12 candidatos antes de concluir que no hay 3 casos.
 3. **Elegir 3 casos.** Cada caso:
    - es un negocio pequeño con nombre (o una persona con nombre y oficio), con ciudad y país;
