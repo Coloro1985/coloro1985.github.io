@@ -3,38 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action https://app.kit.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action https://app.kit.com">
 <title>Una guía turística, una pastelería y una artesana que trabajan con IA · IA para pymes</title>
 <meta name="description" content="Tres negocios de una sola persona y lo que le encargan a la IA cada semana.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="alternate" type="application/rss+xml" title="IA para pymes" href="https://coloro1985.github.io/boletin/feed.xml">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
-<style>
-:root{--noche:#0b0b0f;--papel:#e9ebee;--tinta:#121216;--suave:#4d4d58;--amarillo:#f5c84c;--linea:#c9ccd2}
-*{box-sizing:border-box}
-body{margin:0;background:var(--papel);color:var(--tinta);font:400 1.125rem/1.65 "Atkinson Hyperlegible",system-ui,sans-serif}
-header{background:var(--noche);color:#f4f4f6;padding:20px 0}
-header a{color:inherit;text-decoration:none;font:700 1.05rem/1 "Bricolage Grotesque",system-ui,sans-serif}
-.ancho{max-width:720px;margin:0 auto;padding:0 18px}
-main{padding:40px 0 64px}
-h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;letter-spacing:-.02em}
-h1{font-size:clamp(2rem,5vw,2.9rem);margin:0 0 .4em}
-h2{font-size:1.45rem;margin:1.8em 0 .4em}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
-.fecha{color:var(--suave);font-size:.95rem}
-.suscribir{background:#fff;border:1px solid var(--linea);padding:22px;margin:28px 0}
-.suscribir form{display:flex;gap:10px;flex-wrap:wrap}
-.suscribir input{flex:1 1 240px;font:inherit;padding:12px;border:1px solid var(--linea)}
-.suscribir button{font:700 1rem/1 "Bricolage Grotesque",system-ui,sans-serif;padding:14px 20px;border:0;background:var(--noche);color:var(--amarillo);cursor:pointer}
-.lista{list-style:none;padding:0}
-.lista li{padding:12px 0;border-bottom:1px solid var(--linea)}
-footer{border-top:1px solid var(--linea);padding:24px 0;color:var(--suave);font-size:.95rem}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/sitio.css">
 </head>
 <body>
-<header><div class="ancho"><a href="/boletin/">Boletín · IA para pymes</a></div></header>
-<main><div class="ancho">
+<header class="cab"><div class="ancho"><a class="marca" href="/"><i></i>Claudio Esteffan</a>
+<nav aria-label="Sitio"><a href="/boletin/" aria-current="page">Boletín</a><a href="/videos/">Videos</a><a href="/#apps">Apps</a><a href="/#contacto">Escríbeme</a></nav></div></header>
+<main class="texto">
 <p class="fecha">2026-12-17</p>
 <h1>Una guía turística, una pastelería y una artesana que trabajan con IA</h1>
 <p>Hoy, tres negocios pequeños. En los tres casos lo cuenta la misma dueña o dueño: nadie midió los resultados por fuera. Igual sirven para ver qué tareas se le pueden pasar a la IA.</p>
@@ -48,14 +28,15 @@ footer{border-top:1px solid var(--linea);padding:24px 0;color:var(--suave);font-
 <p>Josefina Pizarro hace joyas y cerámica en Quilicura (Jo Ceramic). Usó una app de IA para reescribir y acortar sus postulaciones a fondos y para definir cómo presentar su marca. Después, unos aros y un collar suyos acompañaron a una diseñadora chilena en la Semana de la Moda de Nueva York. Ojo: el caso lo publicó Google en su propio blog. <a href="https://blog.google/intl/es-419/actualizaciones-de-producto/informacion/la-artesana-que-llevo-sus-joyas-a-la-ny-fashion-week-con-la-ayuda-de-la-ia">Blog de Google, noviembre de 2024</a></p>
 <p><strong>Qué harías tú:</strong> si vas a postular a un fondo, escribe tu borrador como te salga y pídele a la IA que lo deje en el largo que piden las bases. Lo que dice tiene que seguir siendo tuyo.</p>
 <div class="suscribir">
-<p><strong>Recíbelo en tu correo.</strong> Una edición corta cada mañana. Te puedes dar de baja cuando quieras.</p>
+<p><strong>¿Te sirvió? Recibe el próximo en tu correo.</strong> Tres casos cortos los lunes, miércoles y viernes.</p>
 <form action="https://app.kit.com/forms/10344629/subscriptions" method="post">
-<label for="correo" class="fecha">Tu correo</label>
-<input id="correo" name="email_address" type="email" required autocomplete="email" placeholder="nombre@tunegocio.cl">
+<label for="correo-a">Tu correo</label>
+<input id="correo-a" name="email_address" type="email" required autocomplete="email" placeholder="nombre@tunegocio.cl">
 <button type="submit">Suscribirme</button>
 </form>
+<small>Gratis. Te das de baja cuando quieras.</small>
 </div>
-</div></main>
-<footer><div class="ancho">Hago apps y programas a medida para negocios pequeños. Si algo de esto te sirve y no sabes por dónde partir, <a href="https://coloro1985.github.io/#t-final">escríbeme</a>. · <a href="/">Claudio Esteffan</a></div></footer>
+</main>
+<footer class="pie-sitio"><div class="ancho">Hago apps y programas a medida para negocios pequeños. Si algo de esto te sirve y no sabes por dónde partir, <a href="https://coloro1985.github.io/#t-final">escríbeme</a>.</div></footer>
 </body>
 </html>

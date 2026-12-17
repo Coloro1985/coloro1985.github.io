@@ -3,41 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <title>Revisa tu correo · IA para pymes</title>
 <meta name="description" content="Falta un paso para recibir el boletín.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="alternate" type="application/rss+xml" title="IA para pymes" href="https://coloro1985.github.io/boletin/feed.xml">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
-<style>
-:root{--noche:#0b0b0f;--papel:#e9ebee;--tinta:#121216;--suave:#4d4d58;--amarillo:#f5c84c;--linea:#c9ccd2}
-*{box-sizing:border-box}
-body{margin:0;background:var(--papel);color:var(--tinta);font:400 1.125rem/1.65 "Atkinson Hyperlegible",system-ui,sans-serif}
-header{background:var(--noche);color:#f4f4f6;padding:20px 0}
-header a{color:inherit;text-decoration:none;font:700 1.05rem/1 "Bricolage Grotesque",system-ui,sans-serif}
-.ancho{max-width:720px;margin:0 auto;padding:0 18px}
-main{padding:40px 0 64px}
-h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;letter-spacing:-.02em}
-h1{font-size:clamp(2rem,5vw,2.9rem);margin:0 0 .4em}
-h2{font-size:1.45rem;margin:1.8em 0 .4em}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
-.fecha{color:var(--suave);font-size:.95rem}
-.suscribir{background:#fff;border:1px solid var(--linea);padding:22px;margin:28px 0}
-.suscribir form{display:flex;gap:10px;flex-wrap:wrap}
-.suscribir input{flex:1 1 240px;font:inherit;padding:12px;border:1px solid var(--linea)}
-.suscribir button{font:700 1rem/1 "Bricolage Grotesque",system-ui,sans-serif;padding:14px 20px;border:0;background:var(--noche);color:var(--amarillo);cursor:pointer}
-.lista{list-style:none;padding:0}
-.lista li{padding:12px 0;border-bottom:1px solid var(--linea)}
-footer{border-top:1px solid var(--linea);padding:24px 0;color:var(--suave);font-size:.95rem}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/sitio.css">
 </head>
 <body>
-<header><div class="ancho"><a href="/boletin/">Boletín · IA para pymes</a></div></header>
-<main><div class="ancho">
+<header class="cab"><div class="ancho"><a class="marca" href="/"><i></i>Claudio Esteffan</a>
+<nav aria-label="Sitio"><a href="/boletin/" aria-current="page">Boletín</a><a href="/videos/">Videos</a><a href="/#apps">Apps</a><a href="/#contacto">Escríbeme</a></nav></div></header>
+<main class="texto">
 <h1>Falta un paso</h1>
 <p>Te mandé un correo con el asunto «Confirma tu suscripción al boletín IA para pymes». Toca el botón que trae y quedas dentro. Si no aparece en unos minutos, mira en spam o en Promociones.</p>
-</div></main>
-<footer><div class="ancho">Hago apps y programas a medida para negocios pequeños. Si algo de esto te sirve y no sabes por dónde partir, <a href="https://coloro1985.github.io/#t-final">escríbeme</a>. · <a href="/">Claudio Esteffan</a></div></footer>
+</main>
+<footer class="pie-sitio"><div class="ancho">Hago apps y programas a medida para negocios pequeños. Si algo de esto te sirve y no sabes por dónde partir, <a href="https://coloro1985.github.io/#t-final">escríbeme</a>.</div></footer>
 </body>
 </html>

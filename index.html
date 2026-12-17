@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action https://app.kit.com">
 <title>Claudio Esteffan</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -11,180 +11,8 @@
 <meta name="description" content="Hago apps y programas a medida, y automatizo el trabajo que hoy se hace a mano. Tres apps publicadas en la App Store.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --noche:#0b0b0f; --panel:#17171d; --linea:#2c2c35; --texto:#f4f4f6; --suave:#b5b5bf;
-  --papel:#e9ebee; --tinta:#121216; --tinta-suave:#4d4d58; --linea-clara:#c9ccd2; --amarillo:#f5c84c;
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--noche);color:var(--texto);font:400 1.125rem/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:hidden}
-.ancho{max-width:1160px;margin:0 auto;padding:0 16px}
-h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:700;margin:0;line-height:1.05;letter-spacing:-.022em}
-h1{font-size:clamp(2.75rem,6.3vw,5.25rem)}
-h2{font-size:clamp(2.125rem,4.6vw,3.5rem);margin-bottom:36px}
-h3{font-size:1.5rem;font-weight:500;letter-spacing:-.01em;line-height:1.2}
-p{margin:0 0 1em;max-width:58ch}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--amarillo);outline-offset:3px}
-.claro{background:var(--papel);color:var(--tinta)}
-.claro :focus-visible{outline-color:var(--tinta)}
-section{padding:88px 0}
-
-/* Barra fija */
-.barra-sup{position:fixed;inset:0 0 auto 0;z-index:10;background:rgba(11,11,15,.92);border-bottom:1px solid var(--linea)}
-.barra-sup .ancho{display:flex;align-items:center;gap:32px;height:64px}
-.marca{font:700 1.125rem/1 "Bricolage Grotesque",sans-serif;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
-.marca i{width:14px;height:14px;background:var(--amarillo);box-shadow:5px 5px 0 #6e5a22;display:block}
-.barra-sup a.nav{text-decoration:none;color:var(--suave);font-size:1rem}
-.barra-sup a.nav:hover{color:var(--texto)}
-.boton{display:inline-block;padding:14px 22px;background:var(--amarillo);color:#000;font-weight:700;text-decoration:none;box-shadow:4px 4px 0 #6e5a22;transition:transform .1s steps(2),box-shadow .1s steps(2)}
-.boton:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 #6e5a22}
-.boton:active{transform:translate(4px,4px);box-shadow:0 0 0 #6e5a22}
-.barra-sup .boton{padding:9px 16px;font-size:1rem}
-.aviso-inercia{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:96px 0 0;padding:16px 20px;border:3px solid var(--amarillo);background:#111;color:#fff;box-shadow:4px 4px 0 #6e5a22}
-.aviso-inercia p{margin:0;flex:1 1 260px;font-size:1.05rem}
-.aviso-inercia strong{color:var(--amarillo)}
-.aviso-inercia + .portada{padding-top:56px}
-.oscuro-btn{background:#000;color:#fff;box-shadow:4px 4px 0 #8f7426}
-.oscuro-btn:hover{box-shadow:2px 2px 0 #8f7426}
-.oscuro-btn:active{box-shadow:0 0 0 #8f7426}
-
-/* Portada */
-.portada{display:grid;grid-template-columns:1.2fr .8fr;gap:64px;align-items:center;padding:152px 0 88px}
-.bajada{font-size:1.3125rem;line-height:1.5;color:var(--suave);margin:28px 0 28px}
-.acciones{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
-.retrato{position:relative;aspect-ratio:1;border:1px solid var(--linea);overflow:hidden}
-.retrato img,.retrato canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.retrato canvas{image-rendering:pixelated}
-.escena-pix{display:none;width:100vw;margin-left:calc(50% - 50vw);image-rendering:pixelated}
-
-/* Cifras */
-.cifras{padding:60px 0;border-bottom:1px solid var(--linea)}
-.cifras ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
-.cifras li{border-left:2px solid var(--linea);padding-left:18px}
-.cifras strong{display:block;font:700 clamp(3rem,6.4vw,5.25rem)/1 "Bricolage Grotesque",system-ui,sans-serif;color:var(--amarillo);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.cifras span{display:block;margin-top:10px;color:var(--suave);font-size:1.0625rem;line-height:1.35;max-width:19ch}
-
-/* Pixel art del catálogo */
-.pix{image-rendering:pixelated;display:block;flex:none}
-.cifras .pix{margin-bottom:16px}
-.cifras li:hover .pix,.servicio:hover .pix,.con-pix:hover .pix{animation:brinco .4s steps(4)}
-@keyframes brinco{0%,100%{transform:none}50%{transform:translateY(-8px)}}
-.servicio h3{display:flex;gap:18px;align-items:center}
-.con-pix{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:start}
-.con-pix .pix{margin:4px auto 0}
-.linea-paso .pix{display:none}
-.anim .linea-paso .pix{display:block;margin-bottom:18px}
-.camino{display:none}
-.anim .camino{display:block;position:fixed;left:0;right:0;bottom:0;height:4px;background:var(--linea);z-index:9;pointer-events:none}
-.camino i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--amarillo)}
-.camino b{position:absolute;left:0;bottom:1px;width:64px;height:64px;background:url(assets/yo-camina.png) 0 -192px/900% 400% no-repeat;image-rendering:pixelated}
-@media (min-width:1000px){.camino b{width:128px;height:128px}}
-.anim footer{padding-bottom:96px}
-@media (min-width:1000px){.anim footer{padding-bottom:150px}}
-
-/* Aparición al bajar, en saltos */
-.anim .rev{opacity:0;transform:translateY(14px);transition:opacity .28s steps(4),transform .28s steps(4)}
-.anim .rev.visto{opacity:1;transform:none}
-
-/* Apps y video */
-.apps-grid{display:grid;grid-template-columns:1fr 300px;gap:72px;align-items:start}
-.app{display:grid;grid-template-columns:104px 1fr;gap:24px;align-items:center;padding:22px 0;border-top:1px solid var(--linea-clara)}
-.app:last-child{border-bottom:1px solid var(--linea-clara)}
-.app img{width:104px;height:104px;border-radius:23px;display:block;transition:transform .16s steps(4)}
-.app:hover img{transform:translateY(-6px)}
-.app p{margin:6px 0 6px;color:var(--tinta-suave)}
-.video{border:1px solid var(--tinta);background:#000}
-.video video{display:block;width:100%;height:auto;aspect-ratio:9/16}
-.pie{font-size:1rem;color:var(--tinta-suave);margin:12px 0 0}
-
-/* Cómo trabajo: placas apiladas */
-.proceso{padding:88px 0}
-.linea-paso{list-style:none;margin:0;padding:0;counter-reset:paso}
-.linea-paso li{counter-increment:paso;margin-bottom:28px}
-.linea-paso h3::before{content:counter(paso) ". ";color:var(--amarillo)}
-.linea-paso p{margin:8px 0 0;color:var(--suave)}
-.pila-caja{display:none}
-.firma{margin:28px 0 0;font-weight:700;color:var(--amarillo)}
-.anim .proceso{height:340vh;padding:0}
-.anim .escenario{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding-top:64px}
-.anim .pila-caja{display:flex;justify-content:center;perspective:none}
-.anim .linea-paso{position:relative;min-height:350px}
-.anim .linea-paso li{position:absolute;inset:0 0 auto 0;margin:0;opacity:0;transition:opacity .25s}
-.anim .linea-paso li.activa{opacity:1}
-.anim .linea-paso h3{font-size:clamp(1.875rem,3.2vw,2.75rem);font-weight:700}
-.anim .linea-paso h3::before{content:none}
-.anim .linea-paso p{font-size:1.25rem;line-height:1.5;margin-top:14px}
-.contador{display:none}
-.anim .contador{display:block;color:var(--amarillo);font-weight:700;margin:0 0 10px}
-.pila{position:relative;width:min(330px,62vw);aspect-ratio:1;transform:rotateX(56deg) rotateZ(-45deg);transform-style:preserve-3d;margin-top:56px}
-.placa{position:absolute;inset:0;background:var(--panel);border:2px solid #4a4a55;box-shadow:-7px 7px 0 #000;transform:translateZ(calc(var(--n) * 44px));transition:transform .36s steps(7),background-color .12s steps(2);display:flex;align-items:flex-end;justify-content:flex-end;padding:12px 14px;font:500 1rem/1 "Bricolage Grotesque",sans-serif;color:var(--suave)}
-.placa.activa{background:var(--amarillo);border-color:#000;color:#000;box-shadow:-7px 7px 0 #6e5a22}
-.placa.arriba{transform:translateZ(calc(var(--n) * 44px + 125px))}
-
-/* Servicios */
-.servicio{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;padding:28px 0;border-top:1px solid var(--linea-clara)}
-.servicio:last-child{border-bottom:1px solid var(--linea-clara)}
-.servicio h3{font-size:clamp(1.5rem,2.6vw,2rem)}
-.servicio p{margin:0 0 6px;color:var(--tinta-suave)}
-
-/* Quién soy */
-.intro{display:grid;grid-template-columns:240px 1fr;gap:44px;align-items:center;margin-bottom:56px}
-.intro img{display:block;width:100%;height:auto;border:1px solid var(--linea)}
-.intro p{font-size:1.3125rem;line-height:1.5;margin-bottom:.7em}
-.columnas{display:grid;grid-template-columns:1fr 1fr;gap:56px}
-.bloque{margin-bottom:44px}
-.bloque:last-child{margin-bottom:0}
-.bloque h3{color:var(--amarillo);margin-bottom:6px}
-.fila{padding:14px 0;border-top:1px solid var(--linea)}
-.fila strong{display:block}
-.fila p{margin:2px 0 0;color:var(--suave);font-size:1.0625rem}
-.fila .cuando{color:var(--suave);font-size:1rem;display:block}
-.certs{margin:0;padding:0;list-style:none}
-.certs li{padding:9px 0;border-top:1px solid var(--linea);font-size:1.0625rem}
-
-/* Cierre */
-.cierre{background:var(--amarillo);color:#000;padding:88px 0}
-.cierre .ancho{display:grid;grid-template-columns:1fr 300px;gap:64px;align-items:center}
-.cierre h2{font-size:clamp(3rem,8vw,6.5rem);margin-bottom:16px}
-.cierre p{font-size:1.3125rem;line-height:1.45}
-.cierre img{display:block;width:100%;height:auto;border:3px solid #000}
-.cierre .acciones a:not(.boton){font-weight:700}
-footer{padding:28px 0;font-size:1rem;color:var(--suave)}
-
-@media (max-width:820px){
-  section,.cierre{padding:56px 0}
-  .barra-sup a.nav{display:none}
-  .portada{grid-template-columns:1fr;gap:36px;padding:108px 0 48px}
-  .cifras{padding:40px 0}
-  .cifras ul{grid-template-columns:1fr 1fr;gap:30px 18px}
-  .cifras li{padding-left:14px}
-  .bajada{font-size:1.1875rem}
-  .retrato{max-width:340px}
-  .apps-grid,.columnas,.cierre .ancho{grid-template-columns:1fr;gap:40px}
-  .video{max-width:260px}
-  .app{grid-template-columns:72px 1fr;gap:16px;align-items:start}
-  .app img{width:72px;height:72px;border-radius:16px}
-  .servicio{grid-template-columns:1fr;gap:6px}
-  .intro{grid-template-columns:1fr;gap:20px}
-  .intro img{max-width:220px}
-  .intro p{font-size:1.1875rem}
-  .cierre img{max-width:240px}
-  .anim .proceso{height:320vh;padding:0}
-  .anim .escenario{grid-template-columns:1fr;grid-template-rows:auto auto;gap:44px;align-content:center}
-  .pila{width:min(190px,52vw);margin-top:60px}
-  .placa{transform:translateZ(calc(var(--n) * 28px));font-size:.875rem;padding:8px 10px}
-  .placa.arriba{transform:translateZ(calc(var(--n) * 28px + 92px))}
-  .anim .linea-paso{min-height:250px}
-  .anim .linea-paso .pix{height:48px;width:auto;margin-bottom:12px}
-  .anim .linea-paso p{font-size:1.125rem}
-  .anim .firma{position:absolute;left:16px;bottom:14px;margin:0}
-}
-@media (max-width:820px) and (max-height:720px){.pila{width:150px;margin-top:44px}.anim .linea-paso{min-height:170px}.anim .linea-paso .pix{display:none}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/sitio.css">
 </head>
 <body>
 
@@ -359,6 +187,29 @@ footer{padding:28px 0;font-size:1rem;color:var(--suave)}
           </ul>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="boletin" aria-labelledby="t-boletin">
+  <div class="ancho boletin-portada">
+    <div>
+      <p class="eyebrow">Boletín gratis</p>
+      <h2 id="t-boletin">IA para pymes, <em>con la fuente a la vista</em></h2>
+      <p>Tres casos reales de negocios pequeños que ya usan inteligencia artificial, cada lunes, miércoles y viernes. Un agente los busca en todo el mundo y yo reviso cada dato antes de que salga.</p>
+      <div class="suscribir">
+        <form action="https://app.kit.com/forms/10344629/subscriptions" method="post">
+          <label for="correo-portada">Tu correo</label>
+          <input id="correo-portada" name="email_address" type="email" required autocomplete="email" placeholder="nombre@tunegocio.cl">
+          <button type="submit">Suscribirme</button>
+        </form>
+        <small>Gratis. Te das de baja cuando quieras.</small>
+      </div>
+    </div>
+    <div class="ultima">
+      <p class="eyebrow">Última edición</p>
+      <!--ultima-edicion--><p><a href="boletin/2026-12-17.html">Una guía turística, una pastelería y una artesana que trabajan con IA</a></p><!--/ultima-edicion-->
+      <p><a href="boletin/">Ver todas las ediciones</a></p>
     </div>
   </div>
 </section>
