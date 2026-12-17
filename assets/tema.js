@@ -9,10 +9,12 @@
     var o = oscuroAhora();
     b.textContent = o ? "☀" : "☾";
     b.setAttribute("aria-label", o ? "Cambiar a modo claro" : "Cambiar a modo oscuro");
-    b.setAttribute("aria-pressed", o ? "true" : "false");
   }
   document.addEventListener("DOMContentLoaded", function () {
     var botones = document.querySelectorAll(".tema");
+    try {
+      matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function () { botones.forEach(pintar); });
+    } catch (e) {}
     botones.forEach(function (b) {
       pintar(b);
       b.addEventListener("click", function () {

@@ -1,7 +1,7 @@
 :root{
   --noche:#f7f3ec; --panel:#efe7da; --linea:#e2d8c8; --texto:#1f1c18; --suave:#615a50;
-  --papel:#efe7da; --tinta:#1f1c18; --tinta-suave:#615a50; --linea-clara:#dccfbc; --amarillo:#a4532b;
-  --cobre:#a4532b; --cobre-hondo:#7f3d1d; --crema:#fbf8f2; --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --papel:#efe7da; --tinta:#1f1c18; --tinta-suave:#615a50; --linea-clara:#dccfbc; --amarillo:#9c4e28;
+  --cobre:#9c4e28; --cobre-hondo:#7f3d1d; --crema:#fbf8f2; --serif:"Newsreader",Georgia,"Times New Roman",serif;
   --sans:"Atkinson Hyperlegible",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
@@ -331,3 +331,10 @@ section+section{border-top:1px solid var(--linea)}
 .mas{margin-top:32px}
 .creditos li{margin-bottom:14px}
 .creditos small{display:block;color:var(--suave);font-size:.95rem}
+
+/* cabecera de páginas interiores en pantallas angostas: el menú baja a su propia fila */
+@media (max-width:600px){
+  .cab .ancho{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:8px;row-gap:4px}
+  .cab nav{margin-left:0;width:100%;justify-content:space-between;align-items:center;gap:8px}
+}
+.creditos li,.creditos p{overflow-wrap:anywhere}
