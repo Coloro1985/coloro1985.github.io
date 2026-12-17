@@ -11,6 +11,9 @@ Dueñas y dueños de negocios pequeños en Chile: almacenes, talleres, peluquer�
 
 1. **Fecha.** `FECHA=$(TZ=America/Santiago date +%F)`. Si ya existe `boletin/ediciones/$FECHA.md` o la rama `boletin/$FECHA` en el remoto, detente: ya se hizo.
 2. **Buscar.** Recorre `boletin/fuentes.md` con WebFetch o `curl`. Busca casos de los últimos 60 días. No repitas una URL ni un negocio que ya salió: revisa `grep -rh "](http" boletin/ediciones/`.
+   - Los enlaces de Google Noticias (`news.google.com/rss/articles/…`) **no se abren**: son una página intermedia. Usa el RSS sólo para sacar título y medio, y encuentra el artículo original con **WebSearch** (`"<título>" <medio>`). Abre la URL del medio con WebFetch.
+   - Las portadas muestran pocas notas. Además de `fuentes.md`, busca con WebSearch frases como `pyme chilena inteligencia artificial`, `emprendedora usa IA`, `negocio familiar ChatGPT`, `almacén inteligencia artificial Chile`, y las mismas con «España» o «México».
+   - Revisa al menos 12 candidatos antes de concluir que no hay 3 casos.
 3. **Elegir 3 casos.** Cada caso:
    - es un negocio pequeño con nombre (o una persona con nombre y oficio), con ciudad y país;
    - cuenta una tarea concreta que hace con IA (qué tarea, con qué herramienta si se nombra);
@@ -48,7 +51,7 @@ Dueñas y dueños de negocios pequeños en Chile: almacenes, talleres, peluquer�
    python3 scripts/boletin.py kit-json boletin/ediciones/$FECHA.md > /dev/null
    ```
    Los tres deben terminar sin error. Si `pytest` no está, instala con `pip install pytest`.
-7. **Entregar.** Rama `boletin/$FECHA`, un commit `boletín: edición $FECHA` con la edición y lo que regeneró `construir`, push, y PR hacia `main` titulado `Boletín $FECHA: <asunto>`. En la descripción del PR: las 3 fuentes, qué fuentes fallaron, y cualquier duda sobre un dato. Si no puedes abrir el PR, deja la rama subida y escribe en tu respuesta final la URL `https://github.com/Coloro1985/coloro1985.github.io/compare/main...boletin/$FECHA`.
+7. **Entregar.** Rama `boletin/$FECHA` (si el push a esa rama es rechazado, usa la rama que te dio la sesión y dilo en el PR), un commit `boletín: edición $FECHA` con la edición y lo que regeneró `construir`, push, y PR hacia `main` titulado `Boletín $FECHA: <asunto>`. En la descripción del PR: las 3 fuentes, qué fuentes fallaron, y cualquier duda sobre un dato. Si no puedes abrir el PR, deja la rama subida y escribe en tu respuesta final la URL `https://github.com/Coloro1985/coloro1985.github.io/compare/main...boletin/$FECHA`.
 
 ## Lo que no haces
 - No haces merge ni push a `main`.
