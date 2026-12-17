@@ -11,88 +11,13 @@
 <meta name="description" content="Me mandas las planillas de tus ensayos SIMCE y te devuelvo un informe en PDF para la UTP, curso por curso y niño por niño.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --hoja:#f8fbfe; --cuadro:#d5e4f1; --tinta:#1b2a4a; --tinta-suave:#4a5a78;
-  --rojo:#c9271f; --verde:#17795a; --gris:#9aa7bd; --destacador:#ffe45c; --blanco:#fff;
-  --cuadro-tam:24px;
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{
-  margin:0; color:var(--tinta); background-color:var(--hoja);
-  background-image:linear-gradient(var(--cuadro) 1px,transparent 1px),linear-gradient(90deg,var(--cuadro) 1px,transparent 1px);
-  background-size:var(--cuadro-tam) var(--cuadro-tam);
-  font:400 1.125rem/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;
-}
-.pagina{max-width:1080px;margin:0 auto;padding:0 16px}
-h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:700;line-height:1.08;letter-spacing:-.015em;margin:0}
-h1{font-size:clamp(2.5rem,6.4vw,4.5rem)}
-h2{font-size:clamp(1.75rem,3.6vw,2.5rem);margin-bottom:.6em}
-p{margin:0 0 1em;max-width:62ch}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--rojo);outline-offset:3px}
-
-.portada{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:72px 0 64px}
-.bajada{font-size:1.3125rem;line-height:1.5;margin-top:24px}
-.boton{display:inline-block;margin-top:12px;padding:15px 24px;background:var(--tinta);color:var(--blanco);font-weight:700;text-decoration:none;border-radius:3px;overflow-wrap:anywhere}
-.boton:hover{background:var(--rojo)}
-
-.prueba{background:var(--blanco);border:2px solid var(--tinta);padding:24px;box-shadow:7px 7px 0 var(--tinta)}
-.prueba h2{font-size:1.375rem;margin-bottom:.35em}
-.prueba>p{font-size:1rem;margin-bottom:16px;color:var(--tinta-suave)}
-.cambiar{display:flex;gap:0;margin-bottom:22px;border:2px solid var(--tinta)}
-.cambiar button{flex:1;padding:11px 8px;border:0;background:var(--blanco);color:var(--tinta);font:700 .9375rem/1.25 "Atkinson Hyperlegible",sans-serif;cursor:pointer}
-.cambiar button[aria-pressed="true"]{background:var(--tinta);color:var(--blanco)}
-.barra{display:grid;grid-template-columns:96px 1fr 52px;align-items:center;gap:10px;margin-bottom:12px;font-size:1rem}
-.riel{height:26px;background:#e9eff6}
-.relleno{display:block;height:100%;background:var(--gris);transition:width .45s ease,background-color .45s ease}
-.corregido .relleno{background:var(--verde)}
-.valor{font-weight:700;text-align:right}
-.rindieron{display:block;grid-column:2/4;margin-top:-9px;font-size:.875rem;color:var(--tinta-suave)}
-.nota{font:600 2.125rem/1.1 "Caveat",cursive;color:var(--rojo);margin:18px 0 6px;min-height:2.2em;max-width:none}
-.aviso{font-size:.875rem;color:var(--tinta-suave);margin:0}
-
-section{padding:48px 0}
-.claro{background:var(--hoja);border:2px solid var(--tinta);padding:40px;margin-bottom:40px}
-.recibes{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
-.recibes ul{margin:0;padding:0;list-style:none}
-.recibes li{padding:14px 0;border-bottom:1px solid var(--cuadro)}
-.recibes li:last-child{border-bottom:0}
-.recibes strong{display:block}
-.fila-nino{display:grid;grid-template-columns:82px 1fr 44px;gap:8px;align-items:center;font-size:.9375rem;margin-bottom:10px}
-.tramo{position:relative;height:14px}
-.tramo i{position:absolute;top:6px;height:2px;background:var(--tinta)}
-.tramo b{position:absolute;top:1px;width:12px;height:12px;border-radius:50%;border:2px solid var(--tinta);background:var(--blanco);margin-left:-6px}
-.tramo b.fin{background:var(--tinta)}
-.sube{color:var(--verde);font-weight:700;text-align:right}
-.baja{color:var(--rojo);font-weight:700;text-align:right}
-.leyenda{font-size:.9375rem;color:var(--tinta-suave);margin-top:14px}
-
-.pasos{counter-reset:paso;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
-.pasos li{counter-increment:paso}
-.pasos li::before{content:counter(paso);display:block;font:600 2.75rem/1 "Caveat",cursive;color:var(--rojo);margin-bottom:6px}
-.pasos strong{display:block;margin-bottom:4px}
-
-.quien{display:grid;grid-template-columns:1fr 1fr;gap:40px}
-mark{background:var(--destacador);color:inherit;padding:0 3px}
-.final{padding:32px 0 88px}
-footer{padding-bottom:40px;font-size:.9375rem;color:var(--tinta-suave)}
-
-@media (max-width:820px){
-  .portada,.recibes,.quien{grid-template-columns:1fr;gap:32px}
-  .portada{padding:40px 0 32px}
-  .pasos{grid-template-columns:1fr;gap:20px}
-  .claro{padding:24px 18px}
-  .prueba{padding:18px;box-shadow:5px 5px 0 var(--tinta)}
-  .barra{grid-template-columns:82px 1fr 46px}
-  .bajada{font-size:1.1875rem}
-}
-@media (prefers-reduced-motion:reduce){.relleno{transition:none}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/sitio.css">
+<script src="/assets/tema.js"></script>
 </head>
-<body>
+<body class="simce">
+<header class="cab"><div class="ancho"><a class="marca" href="/"><i></i>Claudio Esteffan</a>
+<nav aria-label="Sitio"><a href="/boletin/">Boletín</a><a href="/videos/">Videos</a><a href="/#apps">Apps</a><a href="/#contacto">Escríbeme</a><button class="tema" type="button" aria-label="Cambiar a modo oscuro">☾</button></nav></div></header>
 <div class="pagina">
 
 <header class="portada">

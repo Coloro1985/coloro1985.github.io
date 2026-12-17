@@ -27,7 +27,7 @@ BAJADA = "Tres casos reales de IA en negocios pequeños, cada lunes, miércoles 
 RAIZ = Path(__file__).resolve().parents[1]
 
 CSP = (
-    "default-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+    "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
     "font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action {fa}"
 )
 
@@ -139,10 +139,11 @@ def _pagina(titulo: str, descripcion: str, cuerpo: str, form_action: str = "'non
 <link rel="alternate" type="application/rss+xml" title="{NOMBRE}" href="{BASE}/feed.xml">
 <link href="{FUENTES}" rel="stylesheet">
 <link rel="stylesheet" href="{ESTILO_URL}">
+<script src="/assets/tema.js"></script>
 </head>
 <body>
 <header class="cab"><div class="ancho"><a class="marca" href="/"><i></i>Claudio Esteffan</a>
-<nav aria-label="Sitio"><a href="/boletin/" aria-current="page">Boletín</a><a href="/videos/">Videos</a><a href="/#apps">Apps</a><a href="/#contacto">Escríbeme</a></nav></div></header>
+<nav aria-label="Sitio"><a href="/boletin/" aria-current="page">Boletín</a><a href="/videos/">Videos</a><a href="/#apps">Apps</a><a href="/#contacto">Escríbeme</a><button class="tema" type="button" aria-label="Cambiar a modo oscuro">☾</button></nav></div></header>
 <main class="texto">
 {cuerpo}
 </main>
