@@ -132,6 +132,7 @@ def _pagina(titulo: str, descripcion: str, cuerpo: str, form_action: str = "'non
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="{CSP.format(fa=form_action)}">
 <title>{html.escape(titulo)}</title>
 <meta name="description" content="{html.escape(descripcion)}">
