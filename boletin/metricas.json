@@ -1,0 +1,60 @@
+{
+  "medido_utc": "2026-12-21T19:48:57Z",
+  "plan": {
+    "tipo": "creator",
+    "en_prueba": true,
+    "fin_prueba": "2026-12-30T22:54:31Z"
+  },
+  "suscriptores_activos": 0,
+  "bajas": 0,
+  "ultimos_90_dias": {
+    "sent": 0,
+    "clicked": 0,
+    "opened": 0,
+    "open_rate": 0.0,
+    "click_rate": 0.0,
+    "unsubscribe_rate": 0.0,
+    "bounce_rate": 0.0,
+    "email_stats_mode": "last_90",
+    "open_tracking_enabled": true,
+    "click_tracking_enabled": true,
+    "starting": "2026-09-22T19:48:56Z",
+    "ending": "2026-12-21T19:48:56Z"
+  },
+  "envios": [
+    {
+      "id": 27697526,
+      "asunto": "Una empresa de camiones en Recoleta, una tienda de Fargo y una carnicería de Nueva Jersey usan IA",
+      "send_at": "2026-12-17T02:10:37Z",
+      "recipients": 0,
+      "open_rate": 0.0,
+      "emails_opened": 0,
+      "click_rate": 0.0,
+      "unsubscribe_rate": 0.0,
+      "unsubscribes": 0,
+      "total_clicks": 0,
+      "show_total_clicks": true,
+      "status": "completed",
+      "progress": 0.0,
+      "open_tracking_disabled": false,
+      "click_tracking_disabled": false
+    },
+    {
+      "id": 27695433,
+      "asunto": "Una guía turística, una pastelería y una artesana que trabajan con IA",
+      "send_at": "2026-12-16T23:25:15Z",
+      "recipients": 0,
+      "open_rate": 0.0,
+      "emails_opened": 0,
+      "click_rate": 0.0,
+      "unsubscribe_rate": 0.0,
+      "unsubscribes": 0,
+      "total_clicks": 0,
+      "show_total_clicks": true,
+      "status": "completed",
+      "progress": 0.0,
+      "open_tracking_disabled": false,
+      "click_tracking_disabled": false
+    }
+  ]
+}
