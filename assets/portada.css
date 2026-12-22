@@ -569,7 +569,8 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   .cara{display:none}
   .servicios,.servicio,.indice,.curriculo,.visto-bueno{grid-template-columns:minmax(0,1fr)}
   .visto-bueno .firma,.visto-bueno figure{grid-column:1;grid-row:auto}
-  .indice summary,.cuerpo,h2,h3{min-width:0;overflow-wrap:anywhere}
+  h1,h2,h3,summary,.cuerpo,.curriculo,.curriculo *{min-width:0;overflow-wrap:anywhere}
+  .ts-portrait>.title{font-size:13vw}
   .cuerpo{padding-left:0}
   .apps{grid-template-rows:auto}
   .apps>*{min-height:19rem}
