@@ -337,7 +337,7 @@ nav > button.ts-fold:focus-visible, nav[data-ts-menu] > a:focus-visible, nav > .
 .work{grid-area:work;position:relative;min-height:15rem}
 .work img,.work canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 30%}
 .lente{position:absolute;inset:0;overflow:hidden;display:none;z-index:2;pointer-events:none}
-.lente canvas{position:absolute;left:0;top:0;width:128px;height:128px;max-width:none;transform-origin:0 0}
+.lente canvas{pointer-events:auto;position:absolute;left:0;top:0;width:128px;height:128px;max-width:none;transform-origin:0 0}
 .empuje .ts-portrait{position:sticky;top:var(--barra);height:calc(100svh - var(--barra));min-height:0}
 .empuje .entrada{height:calc((100svh - var(--barra)) * 2.1)}
 .empuje .lente.lista{display:block}
@@ -574,4 +574,10 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   .cuerpo{padding-left:0}
   .apps{grid-template-rows:auto}
   .apps>*{min-height:19rem}
+}
+
+/* Sin JavaScript no hay menú plegable: los enlaces bajan de línea y la barra no se queda fija */
+@media (scripting:none) and (max-width:760px){
+  .barra{position:static;height:auto}
+  .barra nav{flex-wrap:wrap;height:auto}
 }
