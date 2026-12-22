@@ -12,519 +12,195 @@
 <meta name="description" content="Hago apps y programas a medida, y automatizo el trabajo que hoy se hace a mano. Tres apps publicadas en la App Store.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/sitio.css">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/portada.css">
 <script src="/assets/tema.js"></script>
+<script src="/assets/portada-menu.js" defer></script>
+<script src="/assets/portada.js" defer></script>
 </head>
 <body>
 
-<nav class="barra-sup" aria-label="Principal">
-  <div class="ancho">
-    <a class="marca" href="#inicio"><i aria-hidden="true"></i>Claudio Esteffan</a>
-    <a class="nav" href="#apps">Apps</a>
-    <a class="nav" href="#proceso">Cómo trabajo</a>
-    <a class="nav" href="#quien">Quién soy</a>
-    <a class="nav" href="boletin/">Boletín</a>
-    <a class="boton" href="#contacto">Escríbeme</a><button class="tema" type="button" aria-label="Cambiar a modo oscuro">☾</button>
-  </div>
-</nav>
+<header class="barra">
+  <nav data-ts-menu="Menú" aria-label="Principal">
+    <a rel="home" href="#inicio"><i class="cara" aria-hidden="true"></i>Claudio Esteffan</a>
+    <a href="#apps">Apps</a>
+    <a href="#proceso">Cómo trabajo</a>
+    <a href="#quien">Quién soy</a>
+    <a href="boletin/">Boletín</a>
+    <a href="#contacto">Escríbeme</a>
+  </nav>
+  <button class="tema" type="button" aria-label="Cambiar a modo oscuro">☾</button>
+</header>
 
 <main>
-<div class="ancho" id="inicio">
+<div id="inicio">
   <aside class="aviso-inercia" aria-label="Inercia, lista de espera">
     <p><strong>¿Vienes del video de Inercia?</strong> Inercia bloquea TikTok hasta que respondas 3 preguntas de tu propio apunte. Todavía no sale: anótate y te aviso.</p>
-    <a class="boton" id="lista-inercia" href="https://docs.google.com/forms/d/e/1FAIpQLSe-7sb_DSSwkLjhQtM7MHO1uJhmEHV90wmhpkoUnHHrbL3TsA/viewform?usp=pp_url&amp;entry.1607899098=A-es-tiktok">Anotarme en la lista de espera</a>
+    <a id="lista-inercia" href="https://docs.google.com/forms/d/e/1FAIpQLSe-7sb_DSSwkLjhQtM7MHO1uJhmEHV90wmhpkoUnHHrbL3TsA/viewform?usp=pp_url&amp;entry.1607899098=A-es-tiktok">Anotarme en la lista de espera</a>
   </aside>
   <script>(function(){var o=new URLSearchParams(location.search).get('o');if(o&&/^[A-Za-z0-9]{1,3}-[a-z]{2}-[a-z]{1,12}$/.test(o)){var a=document.getElementById('lista-inercia');a.href=a.href.replace(/A-es-tiktok$/,o);}})();</script>
-  <header class="portada">
-    <div>
-      <h1>Apps y programas que te devuelven <em>tiempo para tu negocio</em></h1>
-      <p class="bajada">Soy Claudio Esteffan, de Copiapó. Trabajo solo, con agentes de IA que programan lo que yo diseño, así que hablas directamente con quien hace el trabajo. ¿Necesitas ayuda con tu proyecto? Te puedo ayudar.</p>
-      <div class="acciones">
-        <a class="boton" href="mailto:claudioesteffan@gmail.com">Escribir a claudioesteffan@gmail.com</a>
-      </div>
-    </div>
-    <div class="retrato" id="retrato">
-      <img src="assets/yo-pixel.jpg" alt="Retrato en pixel art de Claudio Esteffan con el pulgar arriba" width="800" height="800">
-      <canvas aria-hidden="true"></canvas>
-    </div>
-  </header>
+  <div class="entrada">
+    <section class="ts-portrait" aria-labelledby="titulo">
+      <h1 class="title" id="titulo">Apps y programas que te devuelven tiempo para tu negocio</h1>
+      <p class="context">Soy Claudio Esteffan, de Copiapó. Trabajo solo, con agentes de IA que programan lo que yo diseño: hablas directamente con quien hace el trabajo.</p>
+      <div class="work" id="retrato"><img src="assets/yo-pixel.jpg" alt="Retrato en pixel art de Claudio Esteffan con el pulgar arriba, frente a una ventana al atardecer" width="800" height="800" fetchpriority="high"></div>
+      <div class="action"><a class="ts-button" href="mailto:claudioesteffan@gmail.com">Escribir a claudioesteffan@gmail.com</a></div>
+      <div class="lente" aria-hidden="true"><canvas></canvas></div>
+    </section>
+  </div>
 </div>
 
-<canvas class="escena-pix" id="c-escena" role="img" aria-label="Ilustración animada de un taller: una cinta lleva cajas por cinco máquinas, una pantalla muestra código y al final una persona las aprueba."></canvas>
-
-<section class="cifras" aria-label="En números">
-  <div class="ancho">
-    <ul>
-      <li><img class="pix" src="assets/pix/celular.png" alt="" width="48" height="72"><strong data-n="3">3</strong><span>apps publicadas en la App Store</span></li>
-      <li><img class="pix" src="assets/pix/libro.png" alt="" width="48" height="72"><strong data-n="3">3</strong><span>libros publicados en Kindle</span></li>
-      <li><img class="pix" src="assets/pix/casco-minero.png" alt="" width="72" height="72"><strong data-n="12" data-pre="+">+12</strong><span>años en proyectos mineros y evaluación de inversiones</span></li>
-      <li><img class="pix" src="assets/pix/birrete.png" alt="" width="72" height="72"><strong data-n="1000">1.000</strong><span>horas de diplomados en programación</span></li>
-    </ul>
-  </div>
-</section>
-
-<section class="claro" id="apps" aria-labelledby="t-apps">
-  <div class="ancho">
-    <h2 id="t-apps">Tres apps que ya están en la App Store</h2>
-    <div class="apps-grid">
-      <div>
-        <article class="app">
-          <img src="assets/cotizaya.jpg" alt="" width="104" height="104" loading="lazy">
-          <div><h3>CotizaYa</h3><p>Cotizaciones profesionales desde el celular, listas para WhatsApp. En español, inglés y portugués.</p><a href="https://apps.apple.com/cl/app/cotizaya-cotizador-y-ventas/id6808301154">Ver CotizaYa en la App Store</a></div>
-        </article>
-        <article class="app">
-          <img src="assets/turnopay.jpg" alt="" width="104" height="104" loading="lazy">
-          <div><h3>TurnoPay</h3><p>Si trabajas por turnos rotativos, calcula tu pago real con horas extra y recargos.</p><a href="https://apps.apple.com/cl/app/turnopay-horas-extras-turnos/id6809845561">Ver TurnoPay en la App Store</a></div>
-        </article>
-        <article class="app">
-          <img src="assets/geomin.jpg" alt="" width="104" height="104" loading="lazy">
-          <div><h3>GeoMin PRO</h3><p>Las concesiones mineras de Chile en el mapa, incluso sin señal en la cordillera.</p><a href="https://apps.apple.com/cl/app/geomin-pro-catastro-minero/id6826039534">Ver GeoMin PRO en la App Store</a></div>
-        </article>
-      </div>
-      <div>
-        <div class="video">
-          <video controls playsinline preload="none" poster="assets/fabrica.jpg" aria-label="Video de 39 segundos donde explico cómo trabajo"><source src="assets/fabrica.mp4" type="video/mp4"></video>
-        </div>
-        <p class="pie">Cómo trabajo, en 39 segundos.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="taller" aria-labelledby="t-taller">
-  <div class="ancho">
-    <h2 id="t-taller">Lo que estoy construyendo <em>ahora</em></h2>
-    <article class="destacado">
-      <div class="elenco"><img src="assets/grammarquest/elenco.png" alt="Los personajes de Grammar Quest en pixel art: Smithe, Lyra, el abuelo herrero, el gatito Aslan y cuatro criaturas de la mina" width="1088" height="164" loading="lazy"></div>
-      <div class="destacado-texto">
-        <p class="etiqueta">En desarrollo · iPhone</p>
-        <h3>Grammar Quest</h3>
-        <p>Un juego para niños que están aprendiendo a leer. Avanzan por una mina y en el camino resuelven mecanismos, como tocar runas de colores en orden o hacer sonar campanas grandes y chicas. No hay preguntas a la vista, ni reloj, ni castigo por equivocarse.</p>
-        <p>Los personajes los genera <strong>forja</strong>, un programa de pixel art que armé y que corre en mi propio computador.</p>
-      </div>
-      <div class="capturas">
-        <figure><img src="assets/grammarquest/galeria_mayor.jpg" alt="Escena del juego: Smithe y Aslan frente a cuatro campanas de distinto tamaño" width="960" height="540" loading="lazy"><figcaption>La galería de las campanas.</figcaption></figure>
-        <figure><img src="assets/grammarquest/taller_color.jpg" alt="Escena del juego: Smithe y Aslan en el taller iluminado" width="960" height="540" loading="lazy"><figcaption>El taller, cuando vuelve el color.</figcaption></figure>
-      </div>
-    </article>
-    <div class="otros">
-      <a class="otro" href="videos/"><img src="assets/videos/tj2z_Ifm7ic.jpg" alt="" width="480" height="270" loading="lazy"><span><strong>Aprendo con Claudy</strong>Aprendo Rust con IA, una lección por video, con los errores tal como salieron.</span></a>
-      <a class="otro" href="simce/"><span class="otro-pix"><img class="pix" src="assets/pix/grafico-barras.png" alt="" width="72" height="72"></span><span><strong>Informes SIMCE</strong>Las planillas de los ensayos, convertidas en un informe curso por curso y niño por niño.</span></a>
-      <a class="otro" href="boletin/"><span class="otro-pix"><img class="pix" src="assets/pix/campana.png" alt="" width="72" height="72"></span><span><strong>Boletín IA para pymes</strong>Un agente busca casos reales tres veces por semana y yo reviso cada dato.</span></a>
-    </div>
-  </div>
-</section>
-
-<section class="proceso" id="proceso" aria-labelledby="t-como">
-  <div class="ancho escenario">
-    <div>
-      <h2 id="t-como">Cómo trabajo</h2>
-      <p class="contador" id="contador" aria-hidden="true">1 de 5</p>
-      <ol class="linea-paso" id="linea">
-        <li><img class="pix" src="assets/pix/ampolleta.png" alt="" width="64" height="96"><h3>Idea</h3><p>Cada idea parte como una propuesta escrita, con lo que tiene que pasar para darla por terminada.</p></li>
-        <li><img class="pix" src="assets/pix/lapiz.png" alt="" width="96" height="96"><h3>Código</h3><p>Un agente de IA programa lo que yo diseño.</p></li>
-        <li><img class="pix" src="assets/pix/lupa.png" alt="" width="64" height="64"><h3>Revisión</h3><p>Otro agente, distinto del que lo escribió, busca errores y comprueba que cumpla lo definido en la propuesta.</p></li>
-        <li><img class="pix" src="assets/pix/sello-aprobado.png" alt="" width="96" height="96"><h3>Publicación</h3><p>Antes de entregar algo, lo uso yo mismo como lo va a usar quien lo recibe. Lo que falla se corrige antes de salir.</p></li>
-        <li><img class="pix" src="assets/pix/campana.png" alt="" width="64" height="64"><h3>Difusión</h3><p>El mismo sistema arma el material para dar a conocer lo que se hizo.</p></li>
-      </ol>
-      <p class="firma">Y yo apruebo cada paso.</p>
-    </div>
-    <div class="pila-caja" aria-hidden="true">
-      <div class="pila" id="pila">
-        <div class="placa" style="--n:4">Idea</div>
-        <div class="placa" style="--n:3">Código</div>
-        <div class="placa" style="--n:2">Revisión</div>
-        <div class="placa" style="--n:1">Publicación</div>
-        <div class="placa" style="--n:0">Difusión</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="claro" id="ayuda" aria-labelledby="t-ayuda">
-  <div class="ancho">
+<section id="ayuda" aria-labelledby="t-ayuda">
+  <div class="cielo">
+    <canvas data-celda="5,22,33,21" aria-hidden="true"></canvas>
     <h2 id="t-ayuda">En qué te puedo ayudar</h2>
+  </div>
+  <div class="servicios">
     <div class="servicio">
-      <h3><img class="pix" src="assets/pix/portapapeles.png" alt="" width="48" height="72"><span>Apps y programas a tu medida</span></h3>
-      <p>Si tu equipo lleva algo en papel o por WhatsApp, lo convierto en una app o en un programa chico que resuelva justo eso. No tiene que ser un proyecto grande.</p>
+      <div class="cambio" aria-hidden="true"><img class="pix" src="assets/pix/portapapeles.png" alt="" width="16" height="24"><img class="pix" src="assets/pix/celular.png" alt="" width="16" height="24"><canvas></canvas></div>
+      <div><h3>Apps y programas a tu medida</h3><p>Si tu equipo lleva algo en papel o por WhatsApp, lo convierto en una app o en un programa chico que resuelva justo eso. No tiene que ser un proyecto grande.</p></div>
     </div>
     <div class="servicio">
-      <h3><img class="pix" src="assets/pix/grafico-barras.png" alt="" width="72" height="72"><span>Automatizar lo repetitivo</span></h3>
-      <p>Esa planilla o ese informe que alguien arma a mano todas las semanas, aunque ya sepa de memoria cómo se hace.</p>
+      <div class="cambio" aria-hidden="true"><img class="pix" src="assets/pix/expediente.png" alt="" width="24" height="24"><img class="pix" src="assets/pix/grafico-barras.png" alt="" width="24" height="24"><canvas></canvas></div>
+      <div><h3>Automatizar lo repetitivo</h3><p>Esa planilla o ese informe que alguien arma a mano todas las semanas, aunque ya sepa de memoria cómo se hace.</p></div>
     </div>
+  </div>
+</section>
+
+<section id="apps" aria-labelledby="t-apps">
+  <h2 id="t-apps">Tres apps que ya están en la App Store</h2>
+  <div class="apps">
+    <article class="app cotizaya"><img src="assets/cotizaya.jpg" alt="" width="512" height="512" loading="lazy"><h3>CotizaYa</h3><p>Cotizaciones profesionales desde el celular, listas para WhatsApp. En español, inglés y portugués.</p><a href="https://apps.apple.com/cl/app/cotizaya-cotizador-y-ventas/id6808301154">Ver CotizaYa en la App Store</a></article>
+    <article class="app turnopay"><img src="assets/turnopay.jpg" alt="" width="512" height="512" loading="lazy"><h3>TurnoPay</h3><p>Si trabajas por turnos rotativos, calcula tu pago real con horas extra y recargos.</p><a href="https://apps.apple.com/cl/app/turnopay-horas-extras-turnos/id6809845561">Ver TurnoPay en la App Store</a></article>
+    <article class="app geomin"><img src="assets/geomin.jpg" alt="" width="512" height="512" loading="lazy"><h3>GeoMin PRO</h3><p>Las concesiones mineras de Chile en el mapa, incluso sin señal en la cordillera.</p><a href="https://apps.apple.com/cl/app/geomin-pro-catastro-minero/id6826039534">Ver GeoMin PRO en la App Store</a></article>
+  </div>
+</section>
+
+<section id="proceso" aria-labelledby="t-como">
+  <h2 id="t-como">Cómo trabajo</h2>
+  <canvas id="c-escena" role="img" aria-label="Taller en pixel art con cinco máquinas en fila. Claudio camina hasta la máquina del paso elegido y la caja avanza con él."></canvas>
+  <ol class="pasos">
+    <li class="activa"><img src="assets/pix/ampolleta.png" alt="" hidden><h3><button type="button" aria-pressed="true">Idea</button></h3><p>Cada idea parte como una propuesta escrita, con lo que tiene que pasar para darla por terminada.</p></li>
+    <li><img src="assets/pix/lapiz.png" alt="" hidden><h3><button type="button" aria-pressed="false">Código</button></h3><p>Un agente de IA programa lo que yo diseño.</p></li>
+    <li><img src="assets/pix/lupa.png" alt="" hidden><h3><button type="button" aria-pressed="false">Revisión</button></h3><p>Otro agente, distinto del que lo escribió, busca errores y comprueba que cumpla la propuesta.</p></li>
+    <li><img src="assets/pix/sello-aprobado.png" alt="" hidden><h3><button type="button" aria-pressed="false">Publicación</button></h3><p>Antes de entregar algo, lo uso yo mismo como lo va a usar quien lo recibe. Lo que falla se corrige antes de salir.</p></li>
+    <li><img src="assets/pix/campana.png" alt="" hidden><h3><button type="button" aria-pressed="false">Difusión</button></h3><p>El mismo sistema arma el material para dar a conocer lo que se hizo.</p></li>
+  </ol>
+  <div class="visto-bueno">
+    <canvas data-celda="40,16,88,88" role="img" aria-label="Claudio Esteffan en pixel art, sonriendo con el pulgar arriba"></canvas>
+    <p class="firma">Y yo apruebo cada paso.</p>
+    <figure>
+      <video controls playsinline preload="none" poster="assets/fabrica.jpg" aria-label="Video de 39 segundos donde explico cómo trabajo"><source src="assets/fabrica.mp4" type="video/mp4"></video>
+      <figcaption>Cómo trabajo, en 39 segundos.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="seccion" id="taller" aria-labelledby="t-taller">
+  <h2 id="t-taller">Lo que estoy construyendo ahora</h2>
+  <h3 class="nombre">Grammar Quest</h3>
+  <div class="elenco" role="img" aria-label="Los personajes de Grammar Quest en pixel art: Smithe, Lyra, el abuelo herrero, el gatito Aslan y cuatro criaturas de la mina"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i></div>
+  <div class="gq-texto">
+    <p>Un juego de iPhone, en desarrollo, para niños que están aprendiendo a leer. Avanzan por una mina y resuelven mecanismos, como tocar runas de colores en orden. No hay reloj, ni castigo por equivocarse.</p>
+    <p>Los personajes los genera <strong>forja</strong>, un programa de pixel art que armé y que corre en mi propio computador.</p>
+    <figure><img src="assets/grammarquest/galeria_mayor.jpg" alt="Escena del juego: Smithe y Aslan frente a cuatro campanas de distinto tamaño" width="960" height="540" loading="lazy"><figcaption>La galería de las campanas.</figcaption></figure>
+    <figure><img src="assets/grammarquest/taller_color.jpg" alt="Escena del juego: Smithe y Aslan en el taller iluminado" width="960" height="540" loading="lazy"><figcaption>El taller, cuando vuelve el color.</figcaption></figure>
+  </div>
+</section>
+
+<section class="seccion indice" aria-labelledby="t-otros">
+  <h2 id="t-otros">Otros proyectos</h2>
+  <div>
+      <details name="otros" open><summary><img class="pix" src="assets/pix/pizarra.png" alt="" width="48" height="48" loading="lazy">Aprendo con Claudy</summary><div class="cuerpo"><img src="assets/videos/tj2z_Ifm7ic.jpg" alt="" width="480" height="270" loading="lazy"><p>Una serie de videos donde aprendo a programar en Rust con IA, una lección por video, con los errores tal como salieron.</p><a href="videos/">Ver los videos</a></div></details>
+      <details name="otros"><summary><img class="pix" src="assets/pix/grafico-barras.png" alt="" width="48" height="48" loading="lazy">Informes SIMCE</summary><div class="cuerpo"><p>Las planillas de los ensayos, convertidas en un informe curso por curso y niño por niño.</p><a href="simce/">Ver los informes</a></div></details>
+      <details name="otros"><summary><img class="pix" src="assets/pix/casa.png" alt="" width="48" height="48" loading="lazy">Casa Abierta COANIQUEM</summary><div class="cuerpo"><p>Plataforma para gestionar solicitudes y alojamiento en centros de rehabilitación.</p></div></details>
+      <details name="otros"><summary><img class="pix" src="assets/pix/expediente.png" alt="" width="48" height="48" loading="lazy">Atalaya de Gareste</summary><div class="cuerpo"><p>Sigue de forma automática los pedimentos y manifestaciones mineras en los documentos judiciales.</p></div></details>
+      <details name="otros"><summary><img class="pix" src="assets/pix/boleta.png" alt="" width="48" height="48" loading="lazy">ProyectoOT</summary><div class="cuerpo"><p>Genera órdenes de trabajo, órdenes de compra y facturas con numeración propia para dos empresas.</p></div></details>
+      <details name="otros"><summary><img class="pix" src="assets/pix/cactus.png" alt="" width="48" height="48" loading="lazy">BioDesierto</summary><div class="cuerpo"><p>Mi proyecto de título: una plataforma para financiar proyectos sustentables de la región, con 336 pruebas automáticas.</p></div></details>
+      <details name="otros"><summary><img class="pix" src="assets/pix/sol.png" alt="" width="48" height="48" loading="lazy">Protectores solares Minerales (VÚ by Wenawave)</summary><div class="cuerpo"><p>Una línea inspirada en la flora del Desierto de Atacama, ya a la venta en un local de Copiapó. También programé el sistema que controla su producción.</p><a href="https://www.instagram.com/wenawavechile">Instagram @wenawavechile</a></div></details>
   </div>
 </section>
 
 <section id="quien" aria-labelledby="t-quien">
-  <div class="ancho">
-    <h2 id="t-quien">Quién soy</h2>
-    <div class="intro">
-      <img src="assets/yo.jpg" alt="Claudio Esteffan con el pulgar arriba" width="800" height="800" loading="lazy">
-      <div>
-        <p>Vivo en Copiapó. Llevo más de 12 años en proyectos mineros y evaluación de inversiones. En paralelo me formé como programador.</p>
-        <p>Hoy junto las dos cosas: entiendo cómo funciona un negocio y escribo el software que lo ordena.</p>
+  <div class="persona">
+    <div class="comparar">
+      <div class="marco">
+        <img src="assets/yo.jpg" alt="Foto de Claudio Esteffan con el pulgar arriba" width="800" height="800" loading="lazy">
+        <img class="encima" src="assets/yo-pixel.jpg" alt="" width="800" height="800" loading="lazy">
       </div>
+      <label class="control"><span>Pixel art</span><input id="corte" type="range" min="0" max="100" value="50" aria-label="Cuánto se ve del retrato en pixel art"><span>Foto</span></label>
     </div>
-    <div class="columnas">
-      <div>
-        <div class="bloque">
-          <h3>Experiencia</h3>
-          <div class="fila"><span class="cuando">2012 a hoy</span><strong>Director de Estrategia y Desarrollo, Gareste Ltda.</strong><p>Dirijo proyectos mineros y su evaluación económica, con modelos de riesgo Monte Carlo, y digitalicé la gestión interna de la empresa.</p></div>
-          <div class="fila"><span class="cuando">2016</span><strong>Docente, Instituto Profesional IPLACEX</strong><p>Álgebra Lineal y Nivelación de Matemáticas para estudiantes de primer año.</p></div>
-          <div class="fila"><span class="cuando">2011 a 2012</span><strong>Encargado de Marketing, Neumared S.A.</strong><p>Posicionamiento de una distribuidora de neumáticos de presencia nacional.</p></div>
-        </div>
-        <div class="bloque">
-          <h3>Formación</h3>
-          <div class="fila"><span class="cuando">2026</span><strong>Técnico de Nivel Superior en Informática, Distinción Máxima</strong><p>Instituto Profesional IACC</p></div>
-          <div class="fila"><span class="cuando">2016</span><strong>Licenciado en Ciencias de la Administración de Empresas, con Honor</strong><p>Universidad Mayor</p></div>
-        </div>
-        <div class="bloque">
-          <h3>Libros en Kindle</h3>
-          <div class="fila"><a href="https://www.amazon.com/dp/B0HHFZG6FG">Claude AI: El Manual del Profesional</a></div>
-          <div class="fila"><a href="https://www.amazon.com/dp/B0HL45PFS2">Claude AI: The Professional's Handbook</a></div>
-          <div class="fila"><a href="https://www.amazon.com/dp/B0HDMS6R9V">Compost mental</a></div>
-        </div>
-        <div class="bloque">
-          <h3>Productos digitales</h3>
-          <div class="fila"><a href="https://claudiovibes36.gumroad.com/">Mi tienda en Gumroad</a></div>
-        </div>
-      </div>
-      <div>
-        <div class="bloque">
-          <h3>Otros proyectos</h3>
-          <div class="fila con-pix"><img class="pix" src="assets/pix/pizarra.png" alt="" width="64" height="48"><div><strong>Aprendo con Claudy</strong><p>Una serie de videos donde aprendo a programar en Rust y explico cada lección con palabras simples.</p><a href="videos/">Ver los videos</a></div></div>
-          <div class="fila con-pix"><img class="pix" src="assets/pix/casa.png" alt="" width="48" height="48"><div><strong>Casa Abierta COANIQUEM</strong><p>Plataforma para gestionar solicitudes y alojamiento en centros de rehabilitación.</p></div></div>
-          <div class="fila con-pix"><img class="pix" src="assets/pix/expediente.png" alt="" width="48" height="48"><div><strong>Atalaya de Gareste</strong><p>Sigue de forma automática los pedimentos y manifestaciones mineras en los documentos judiciales.</p></div></div>
-          <div class="fila con-pix"><img class="pix" src="assets/pix/boleta.png" alt="" width="32" height="48"><div><strong>ProyectoOT</strong><p>Genera órdenes de trabajo, órdenes de compra y facturas con numeración propia para dos empresas.</p></div></div>
-          <div class="fila con-pix"><img class="pix" src="assets/pix/cactus.png" alt="" width="32" height="48"><div><strong>BioDesierto</strong><p>Mi proyecto de título: una plataforma para financiar proyectos sustentables de la región, con 336 pruebas automáticas.</p></div></div>
-          <div class="fila con-pix"><img class="pix" src="assets/pix/sol.png" alt="" width="48" height="48"><div><strong>Protectores solares Minerales (VÚ by Wenawave)</strong><p>Una línea inspirada en la flora del Desierto de Atacama, ya a la venta en un local de Copiapó. También programé el sistema que controla su producción.</p><a href="https://www.instagram.com/wenawavechile">Instagram @wenawavechile</a></div></div>
-        </div>
-        <div class="bloque">
-          <h3>Certificaciones</h3>
-          <ul class="certs">
-            <li>Claude Code in Action, Anthropic (2026)</li>
-            <li>Iniciación al Desarrollo con IA: de 0 a Producción, BIG School (2026)</li>
-            <li>Introduction to Python, Codefinity (2025)</li>
-            <li>Diplomado en Fundamentos de Programación y Bases de Datos, IACC (2024, 400 horas)</li>
-            <li>Diplomado en Programación Avanzada, IACC (2024, 300 horas)</li>
-            <li>Diplomado en Desarrollo Web, IACC (2024, 300 horas)</li>
-            <li>Ultimate Linux (2024)</li>
-          </ul>
-        </div>
-      </div>
+    <div class="relato">
+      <h2 id="t-quien">Quién soy</h2>
+      <p>Vivo en Copiapó. Trabajo en proyectos mineros y, en paralelo, me formé como programador.</p>
+      <p>Hoy junto las dos cosas: entiendo cómo funciona un negocio y escribo el software que lo ordena.</p>
+      <ul class="datos">
+        <li><strong>+12</strong><span>años en proyectos mineros y evaluación de inversiones</span></li>
+        <li><strong>1.000</strong><span>horas de diplomados en programación</span></li>
+        <li><strong>3</strong><span>libros publicados en Kindle</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="curriculo">
+    <figure class="libros" role="img" aria-label="Detalle del retrato: una taza y una pila de libros con los lomos Tech, Minería, Familia, Proyectos y Vida"></figure>
+    <div>
+      <details name="cv"><summary>Experiencia</summary><div class="cuerpo"><div class="fila"><span>2012 a hoy</span><strong>Director de Estrategia y Desarrollo, Gareste Ltda.</strong><p>Dirijo proyectos mineros y su evaluación económica, con modelos de riesgo Monte Carlo, y digitalicé la gestión interna de la empresa.</p></div><div class="fila"><span>2016</span><strong>Docente, Instituto Profesional IPLACEX</strong><p>Álgebra Lineal y Nivelación de Matemáticas para estudiantes de primer año.</p></div><div class="fila"><span>2011 a 2012</span><strong>Encargado de Marketing, Neumared S.A.</strong><p>Posicionamiento de una distribuidora de neumáticos de presencia nacional.</p></div></div></details>
+      <details name="cv"><summary>Formación</summary><div class="cuerpo"><div class="fila"><span>2026</span><strong>Técnico de Nivel Superior en Informática, Distinción Máxima</strong><p>Instituto Profesional IACC</p></div><div class="fila"><span>2016</span><strong>Licenciado en Ciencias de la Administración de Empresas, con Honor</strong><p>Universidad Mayor</p></div></div></details>
+      <details name="cv"><summary>Certificaciones</summary><div class="cuerpo"><ul>
+        <li>Claude Code in Action, Anthropic (2026)</li>
+        <li>Iniciación al Desarrollo con IA: de 0 a Producción, BIG School (2026)</li>
+        <li>Introduction to Python, Codefinity (2025)</li>
+        <li>Diplomado en Fundamentos de Programación y Bases de Datos, IACC (2024, 400 horas)</li>
+        <li>Diplomado en Programación Avanzada, IACC (2024, 300 horas)</li>
+        <li>Diplomado en Desarrollo Web, IACC (2024, 300 horas)</li>
+        <li>Ultimate Linux (2024)</li>
+      </ul></div></details>
+      <details name="cv"><summary>Libros en Kindle</summary><div class="cuerpo"><ul>
+        <li><a href="https://www.amazon.com/dp/B0HHFZG6FG">Claude AI: El Manual del Profesional</a></li>
+        <li><a href="https://www.amazon.com/dp/B0HL45PFS2">Claude AI: The Professional's Handbook</a></li>
+        <li><a href="https://www.amazon.com/dp/B0HDMS6R9V">Compost mental</a></li>
+      </ul></div></details>
+      <details name="cv"><summary>Productos digitales</summary><div class="cuerpo"><a href="https://claudiovibes36.gumroad.com/">Mi tienda en Gumroad</a></div></details>
     </div>
   </div>
 </section>
 
-<section id="boletin" aria-labelledby="t-boletin">
-  <div class="ancho boletin-portada">
-    <div>
-      <h2 id="t-boletin">IA para pymes, <em>con la fuente a la vista</em></h2>
-      <p>Tres casos reales de negocios pequeños que ya usan inteligencia artificial, cada lunes, miércoles y viernes. Un agente los busca en todo el mundo y yo reviso cada dato antes de que salga.</p>
-      <div class="suscribir">
-        <form action="https://app.kit.com/forms/10344629/subscriptions" method="post">
-          <label for="correo-portada">Tu correo</label>
-          <input id="correo-portada" name="email_address" type="email" required autocomplete="email" placeholder="nombre@tunegocio.cl">
-          <button type="submit">Suscribirme</button>
-        </form>
-        <small>Gratis. Te das de baja cuando quieras.</small>
-      </div>
-    </div>
-    <div class="ultima">
-      <p class="rotulo">Última edición</p>
-      <!--ultima-edicion--><p><a href="boletin/2026-12-17.html">Una guía turística, una pastelería y una artesana que trabajan con IA</a></p><!--/ultima-edicion-->
-      <p><a href="boletin/">Ver todas las ediciones</a></p>
-    </div>
+<section class="seccion" id="boletin" aria-labelledby="t-boletin">
+  <div>
+    <h2 id="t-boletin">IA para pymes, con la fuente a la vista</h2>
+    <p>Tres casos reales de negocios pequeños que ya usan inteligencia artificial, cada lunes, miércoles y viernes. Un agente los busca en todo el mundo y yo reviso cada dato antes de que salga.</p>
+    <form action="https://app.kit.com/forms/10344629/subscriptions" method="post">
+      <label for="correo-portada">Tu correo</label>
+      <input id="correo-portada" name="email_address" type="email" required autocomplete="email" placeholder="nombre@tunegocio.cl">
+      <button class="ts-button" type="submit">Suscribirme</button>
+    </form>
+    <small>Gratis. Te das de baja cuando quieras.</small>
+  </div>
+  <div class="ultima">
+    <!--ultima-edicion--><p><a href="boletin/2026-12-17.html">Una guía turística, una pastelería y una artesana que trabajan con IA</a></p><!--/ultima-edicion-->
+    <p>Es la última edición. <a href="boletin/">Ver todas las ediciones</a></p>
   </div>
 </section>
 
-<section class="cierre" id="contacto" aria-labelledby="t-final">
-  <div class="ancho">
-    <div>
-      <h2 id="t-final">Escríbeme</h2>
-      <p>Cuéntame lo que hoy te quita tiempo y te digo si se puede resolver.</p>
-      <div class="acciones">
-        <a class="boton oscuro-btn" href="mailto:claudioesteffan@gmail.com">Escribir a claudioesteffan@gmail.com</a>
-        <a href="https://www.linkedin.com/in/coloro1985">LinkedIn</a>
-        <a href="https://github.com/Coloro1985">GitHub</a>
-        <a href="https://www.tiktok.com/@coloro1985">TikTok @coloro1985</a>
-        <a href="https://www.youtube.com/@Coloro1985">YouTube</a>
-      </div>
+<section id="contacto" aria-labelledby="t-final">
+  <div class="carta">
+    <h2 id="t-final">Escríbeme</h2>
+    <p>Cuéntame lo que hoy te quita tiempo y te digo si se puede resolver.</p>
+    <a class="ts-button" href="mailto:claudioesteffan@gmail.com">Escribir a claudioesteffan@gmail.com</a>
+    <div class="redes">
+      <a href="https://www.linkedin.com/in/coloro1985">LinkedIn</a>
+      <a href="https://github.com/Coloro1985">GitHub</a>
+      <a href="https://www.tiktok.com/@coloro1985">TikTok @coloro1985</a>
+      <a href="https://www.youtube.com/@Coloro1985">YouTube</a>
     </div>
-    <picture>
-      <source media="(prefers-reduced-motion: no-preference)" srcset="assets/yo-programando.gif">
-      <img src="assets/yo-programando.jpg" alt="Ilustración en pixel art de Claudio Esteffan programando en su notebook" width="355" height="354" loading="lazy">
-    </picture>
   </div>
+  <picture>
+    <source media="(prefers-reduced-motion: no-preference)" srcset="assets/yo-programando.gif">
+    <img src="assets/yo-programando.jpg" alt="Ilustración en pixel art de Claudio Esteffan programando en su notebook" width="355" height="354" loading="lazy">
+  </picture>
 </section>
 </main>
 
-<footer><div class="ancho">Claudio Esteffan. Esta página también salió de la fábrica. <a href="boletin/">Boletín IA para pymes</a> · <a href="videos/">Videos</a> · <a href="creditos.html">Créditos del pixel art</a></div></footer>
-
-<div class="camino" id="camino" aria-hidden="true"><i></i><b></b></div>
-
-<script>
-/* La escena: se dibuja en baja resolución y el navegador la agranda sin suavizar */
-(function () {
-  var cv = document.getElementById('c-escena'), ctx = cv.getContext('2d');
-  var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var H = 136, W, esc, CINTA = 116;
-  var ICONOS = [
-    ['..###..', '.#####.', '.#####.', '.#####.', '..###..', '..###..', '...#...'],
-    ['###....', '.......', '#####..', '.......', '..####.', '.......', '####...'],
-    ['..###..', '.#...#.', '.#...#.', '.#...#.', '..###..', '....##.', '.....##'],
-    ['....#..', '...#...', '.#####.', '#######', '#######', '.#####.', '..#.#..'],
-    ['.#.....', '.###...', '.#####.', '.######', '.#####.', '.###...', '.#.....']
-  ];
-  var COLOR_CAJA = ['#c4c4cc', '#ffd98a', '#78dcaa', '#ff9c8f', '#9ac8ff', '#f5c84c'];
-  function r(c, x, y, w, h) { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); }
-  function semilla(n) { var x = Math.sin(n * 91.7) * 43758.5; return x - Math.floor(x); }
-
-  function medir() {
-    var ancho = cv.clientWidth || innerWidth;
-    esc = ancho < 560 ? 2 : (ancho < 1700 ? 3 : 4);
-    W = Math.ceil(ancho / esc);
-    cv.width = W; cv.height = H;
-    cv.style.height = (H * esc) + 'px';
-  }
-
-  function fondo(t) {
-    var x, y, i, chico = W < 260;
-    r('#17171d', 0, 0, W, H);                                         /* pared */
-    for (x = 0; x < W; x += 24) r('#1c1c23', x, 0, 12, 78);
-    r('#2b2b35', 0, 78, W, 3);
-    for (y = 81; y < CINTA; y += 6) for (x = (y - 81) % 12 ? 6 : 0; x < W; x += 12) r('#0f0f13', x, y, 6, 6);   /* piso */
-    for (y = 81; y < CINTA; y += 6) for (x = (y - 81) % 12 ? 0 : 6; x < W; x += 12) r('#24242c', x, y, 6, 6);
-    r('#000000', 0, 0, W, 4); r('#3c3c48', 0, 4, W, 1);               /* cielo raso */
-
-    var vx = 10, vy = 12, vw = chico ? 40 : 66, vh = 50;              /* ventana a la noche */
-    r('#000000', vx - 2, vy - 2, vw + 4, vh + 4);
-    r('#0b0b0f', vx, vy, vw, vh);
-    for (i = 0; i < vw / 3; i++) if ((t + i * 5) % 31 > 3) r(i % 3 ? '#8a8a96' : '#fff6e0', vx + Math.floor(semilla(i) * vw), vy + Math.floor(semilla(i + 40) * 26), 1, 1);
-    var mx = vx + vw - 13, my = vy + 12;
-    for (y = -5; y <= 5; y++) for (x = -5; x <= 5; x++) {             /* luna creciente */
-      if (x * x + y * y <= 25 && (x - 3) * (x - 3) + y * y > 20) r('#fff6e0', mx + x, my + y, 1, 1);
-    }
-    for (x = 0; x < vw; x++) {
-      var h = 36 + Math.round(Math.sin((x + 4) * .13) * 5 + Math.sin(x * .31) * 2);
-      r('#2b2b35', vx + x, vy + h, 1, vh - h);
-    }
-    r('#000000', vx + Math.floor(vw / 2), vy, 2, vh);
-
-    var pw = chico ? 66 : Math.min(150, Math.round(W * .32)), px = chico ? W - pw - 8 : Math.round(W / 2 - pw / 2), py = 12, ph = 50;   /* pantalla grande */
-    r('#000000', px - 3, py - 3, pw + 6, ph + 6);
-    r('#3c3c48', px - 2, py - 2, pw + 4, ph + 4);
-    r('#0a1a14', px, py, pw, ph);
-    var desde = Math.floor(t / 3);
-    for (i = 0; i < 8; i++) {
-      var n = desde + i, sang = Math.floor(semilla(n) * 4) * 4;
-      var largo = 12 + Math.floor(semilla(n + 7) * (pw - 34)), cy = py + 3 + i * 6;
-      r(semilla(n + 3) > .72 ? '#f5c84c' : '#78dcaa', px + 4 + sang, cy, Math.min(largo, pw - 8 - sang), 2);
-    }
-    if (t % 8 < 4) r('#fff6e0', px + 4, py + 3 + 8 * 6 - 3, 4, 2);
-    r('#000000', px + pw / 2 - 4, py + ph + 3, 8, 8);                 /* soporte */
-
-    if (!chico) {                                                     /* servidores y reloj */
-      var sx = W - 88;
-      [sx, sx + 26].forEach(function (rx, a) {
-        r('#000000', rx, 22, 22, 56); r('#2f2f3a', rx + 1, 23, 20, 54);
-        for (var f = 0; f < 6; f++) {
-          r('#0b0b0f', rx + 3, 26 + f * 8, 16, 6);
-          for (var l = 0; l < 3; l++) r((t + f * 3 + l * 5 + a * 2) % (7 + l) < 3 ? '#78dcaa' : '#2f7a5a', rx + 5 + l * 4, 28 + f * 8, 2, 2);
-          if ((t + f) % 23 < 2) r('#ff6a5c', rx + 16, 28 + f * 8, 2, 2);
-        }
-      });
-      var cx = px - 26, cy2 = 26;
-      for (y = -9; y <= 9; y++) for (x = -9; x <= 9; x++) {
-        var d = x * x + y * y; if (d <= 81) r(d > 64 ? '#000000' : '#fff6e0', cx + x, cy2 + y, 1, 1);
-      }
-      var ang = t * .05;
-      for (i = 0; i < 7; i++) r('#c9271f', cx + Math.round(Math.cos(ang) * i), cy2 + Math.round(Math.sin(ang) * i), 1, 1);
-      for (i = 0; i < 5; i++) r('#000000', cx + Math.round(Math.cos(ang / 12 - 1.2) * i), cy2 + Math.round(Math.sin(ang / 12 - 1.2) * i), 1, 1);
-    }
-    /* Reflejo verde de la pantalla sobre el piso */
-    for (y = 83; y < 95; y += 2) for (x = px + 8; x < px + pw - 8; x += 3) if ((x + y) % 5 === 0) r('#3f6e68', x, y, 1, 1);
-  }
-
-  function cinta(t) {
-    r('#08080b', 0, CINTA + 8, W, H - CINTA - 8);
-    r('#4a4a55', 0, CINTA, W, 2);
-    r('#1a1a21', 0, CINTA + 2, W, 5);
-    var d = Math.floor(t) % 6;
-    for (var x = -6 + d; x < W; x += 6) r('#8a8a96', x, CINTA + 3, 2, 3);
-  }
-
-  function maquina(i, cx, activa, t) {
-    var x = Math.round(cx) - 11, y = CINTA - 26 + (activa && t % 2 ? 1 : 0);
-    r('#000000', x - 1, y - 1, 24, 27);
-    r(activa ? '#7f8ea3' : '#46505f', x, y, 22, 26); r(activa ? '#aab8cc' : '#5f6b7d', x, y, 22, 2);
-    r((t + i * 4) % 10 < 5 || activa ? '#ff6a5c' : '#7a2f28', x + 9, y - 3, 4, 2);
-    r('#26262f', x + 4, y + 16, 14, 10);                           /* boca por donde pasa la caja */
-    var col = activa ? '#f5c84c' : '#d6d6de', ic = ICONOS[i];
-    for (var f = 0; f < ic.length; f++) for (var c = 0; c < 7; c++) {
-      if (ic[f][c] === '#') r(i === 3 ? (activa ? '#ff6a5c' : '#d6d6de') : col, x + 7 + c, y + 4 + f, 1, 1);
-    }
-    if (i === 3) r(activa ? '#78dcaa' : '#d6d6de', x + 11, y + 4, 1, 1);
-    if (activa) for (var s = 0; s < 3; s++) r('#fff6e0', x + 2 + (t * (s + 2)) % 18, y - 3 - (t + s) % 5, 1, 1);
-  }
-
-  function persona(x, alegre, t) {
-    var y = CINTA - 18;
-    r('#2b2140', x + 2, y, 6, 3);  r('#2b2140', x + 1, y + 1, 1, 3);  r('#2b2140', x + 8, y + 1, 1, 3);   /* pelo */
-    r('#f2c9a0', x + 2, y + 3, 6, 4);
-    r('#000000', x + 3, y + 4, 1, 1); r('#000000', x + 6, y + 4, 1, 1);
-    r('#2c3e6b', x + 2, y + 7, 6, 6);
-    r('#1b1830', x + 2, y + 13, 2, 5); r('#1b1830', x + 6, y + 13, 2, 5);
-    if (alegre) {
-      r('#2c3e6b', x + 8, y + 3, 2, 5); r('#f2c9a0', x + 8, y + 1, 2, 2);
-      var dy = t % 4 < 2 ? 0 : 1, cx = x + 2, cy = y - 12 + dy;       /* el visto bueno */
-      [[0, 4], [1, 5], [2, 6], [3, 5], [4, 4], [5, 3], [6, 2], [7, 1]].forEach(function (p) { r('#78dcaa', cx + p[0], cy + p[1], 2, 2); });
-    } else {
-      r('#2c3e6b', x + 8, y + 7, 2, 5);
-    }
-    r('#2c3e6b', x, y + 7, 2, 5);
-  }
-
-  function dibujar(t) {
-    fondo(t);
-    var margen = 40, finX = W - 26, sp = (finX - margen - 20) / 4, centros = [], i;
-    for (i = 0; i < 5; i++) centros.push(margen + i * sp);
-    cinta(t);
-    var largo = finX - 4, gap = Math.max(52, sp * .9), n = Math.ceil(largo / gap), alegre = false, activa = [0, 0, 0, 0, 0];
-    for (var k = 0; k < n; k++) {
-      var x = (t * 1.1 + k * gap) % largo;
-      var etapa = centros.filter(function (c) { return x > c; }).length;
-      centros.forEach(function (c, j) { if (Math.abs(x - c) < 11) activa[j] = 1; });
-      if (x > finX - 18) alegre = true;
-      var bx = Math.round(x) - 4, by = CINTA - 8;
-      r('#000000', bx - 1, by - 1, 10, 9);
-      r(COLOR_CAJA[etapa], bx, by, 8, 8);
-      r('#000000', bx + 3, by, 2, 8);
-    }
-    centros.forEach(function (c, j) { maquina(j, c, activa[j], Math.floor(t)); });
-    r('#3c3c48', finX - 3, CINTA - 1, 18, 3);
-    persona(finX, alegre, Math.floor(t));
-  }
-
-  cv.style.display = 'block';
-  medir();
-  var t = 90, visible = true, ultimo = 0;
-  dibujar(t);
-  addEventListener('resize', function () { medir(); dibujar(t); });
-  if (quieto) return;
-  function latido(ahora) {
-    if (!visible) return;
-    if (ahora - ultimo > 83) { ultimo = ahora; t += 1; dibujar(t); }
-    requestAnimationFrame(latido);
-  }
-  new IntersectionObserver(function (e) {
-    var antes = visible; visible = e[0].isIntersecting;
-    if (visible && !antes) requestAnimationFrame(latido);
-  }).observe(cv);
-  requestAnimationFrame(latido);
-})();
-</script>
-
-<script>
-/* Al cargar, el retrato aparece desde píxeles grandes hasta verse completo */
-(function () {
-  var caja = document.getElementById('retrato'), c = caja.querySelector('canvas'), img = caja.querySelector('img');
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { c.remove(); return; }
-  var x = c.getContext('2d'), tam = [6, 12, 24, 48, 96, 192], i = 0;
-  function paso() {
-    if (i >= tam.length) { c.remove(); return; }
-    c.width = c.height = tam[i++]; x.imageSmoothingEnabled = true;
-    x.drawImage(img, 0, 0, c.width, c.height);
-    setTimeout(paso, 130);
-  }
-  if (img.complete && img.naturalWidth) paso(); else img.addEventListener('load', paso);
-})();
-
-/* Cómo trabajo: al bajar se levanta una placa por vez */
-(function () {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  document.documentElement.classList.add('anim');
-  var sec = document.getElementById('proceso'), items = [].slice.call(document.querySelectorAll('#linea li'));
-  var placas = [].slice.call(document.querySelectorAll('#pila .placa')), cont = document.getElementById('contador'), actual = -1, pendiente = false;
-  function mostrar(n) {
-    if (n === actual) return; actual = n;
-    items.forEach(function (li, i) { li.classList.toggle('activa', i === n); });
-    placas.forEach(function (p, i) { p.classList.toggle('activa', i === n); p.classList.toggle('arriba', i < n); });
-    cont.textContent = (n + 1) + ' de ' + items.length;
-  }
-  function medir() {
-    var r = sec.getBoundingClientRect(), recorrido = r.height - innerHeight;
-    var p = recorrido > 0 ? Math.min(.999, Math.max(0, -r.top / recorrido)) : 0;
-    mostrar(Math.floor(p * items.length));
-  }
-  addEventListener('scroll', function () {
-    if (pendiente) return; pendiente = true;
-    requestAnimationFrame(function () { pendiente = false; medir(); });
-  }, { passive: true });
-  addEventListener('resize', medir);
-  medir();
-})();
-
-/* Cifras que cuentan y bloques que aparecen al entrar en pantalla */
-(function () {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  function miles(n) { return String(n).replace(/\B(?=(\d{3})+$)/g, '.'); }
-  function contar(el) {
-    var fin = +el.getAttribute('data-n'), pre = el.getAttribute('data-pre') || '', paso = 0, pasos = 14;
-    (function tic() {
-      paso++;
-      el.textContent = pre + miles(Math.round(fin * paso / pasos));
-      if (paso < pasos) setTimeout(tic, 55);
-    })();
-  }
-  var bloques = [].slice.call(document.querySelectorAll('.cifras li, .app, .servicio, .bloque'));
-  bloques.forEach(function (b) { b.classList.add('rev'); });
-  var ojo = new IntersectionObserver(function (entradas) {
-    entradas.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      ojo.unobserve(e.target);
-      e.target.classList.add('visto');
-      var num = e.target.querySelector('strong[data-n]');
-      if (num) contar(num);
-    });
-  }, { threshold: .15 });
-  bloques.forEach(function (b) { ojo.observe(b); });
-})();
-
-/* Mi avatar camina por el borde de abajo según cuánto se ha bajado */
-(function () {
-  if (!document.documentElement.classList.contains('anim')) return;
-  var c = document.getElementById('camino'), barra = c.firstChild, yo = c.lastChild;
-  var k, cuadro = 0, fila = 3, ultY = scrollY, acum = 0, reposo, festejo;
-  function pintar() { yo.style.backgroundPosition = (-cuadro * k) + 'px ' + (-fila * k) + 'px'; }
-  function progreso() { var m = document.documentElement.scrollHeight - innerHeight; return m > 0 ? Math.min(1, Math.max(0, scrollY / m)) : 0; }
-  function colocar() {
-    k = yo.offsetWidth;
-    var x = Math.round(progreso() * (innerWidth - k));
-    yo.style.transform = 'translateX(' + x + 'px)';
-    barra.style.width = (x + k / 2) + 'px';
-  }
-  function parar() {
-    clearInterval(festejo);
-    cuadro = 0;
-    if (progreso() > .985) { fila = 2; festejo = setInterval(function () { cuadro = (cuadro + 1) % 7; pintar(); }, 110); }
-    else fila = 3;
-    pintar();
-  }
-  addEventListener('scroll', function () {
-    var d = scrollY - ultY; ultY = scrollY;
-    if (!d) return;
-    clearInterval(festejo);
-    fila = d > 0 ? 0 : 1;
-    acum += Math.abs(d);
-    if (acum > 26) { acum = 0; cuadro = (cuadro + 1) % 9; }
-    colocar(); pintar();
-    clearTimeout(reposo); reposo = setTimeout(parar, 160);
-  }, { passive: true });
-  addEventListener('resize', function () { colocar(); pintar(); });
-  colocar(); parar();
-})();
-</script>
+<footer><i class="festejo" aria-hidden="true"></i><p>Claudio Esteffan. Esta página también salió de la fábrica. <a href="boletin/">Boletín IA para pymes</a> · <a href="videos/">Videos</a> · <a href="creditos.html">Créditos del pixel art</a></p></footer>
 </body>
 </html>
