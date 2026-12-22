@@ -36,11 +36,11 @@ section{padding:88px 0}
 .boton:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 rgba(31,28,24,.18)}
 .boton:active{transform:translate(4px,4px);box-shadow:0 0 0 rgba(31,28,24,.18)}
 .barra-sup .boton{padding:9px 16px;font-size:1rem}
-.aviso-inercia{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:84px 0 0;padding:12px 18px;border:1px solid var(--linea-clara);border-left:3px solid var(--cobre);border-radius:12px;background:var(--crema);color:var(--texto);box-shadow:var(--sombra-suave)}
+.aviso-inercia{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:84px 0 0;padding:12px 18px;border:1px solid var(--linea-clara);border-radius:12px;background:var(--crema);color:var(--texto);box-shadow:var(--sombra-suave)}
 .aviso-inercia p{margin:0;flex:1 1 280px;font-size:.98rem;line-height:1.45;color:var(--suave)}
 .aviso-inercia strong{color:var(--cobre)}
 .aviso-inercia .boton{padding:10px 18px;font-size:.95rem;white-space:nowrap}
-.aviso-inercia + .portada{padding-top:44px}
+.aviso-inercia ~ .portada{padding-top:44px}
 .oscuro-btn{background:#000;color:#fff;box-shadow:4px 4px 0 rgba(31,28,24,.18)}
 .oscuro-btn:hover{box-shadow:2px 2px 0 rgba(31,28,24,.18)}
 .oscuro-btn:active{box-shadow:0 0 0 rgba(31,28,24,.18)}
@@ -74,7 +74,7 @@ section{padding:88px 0}
 .camino{display:none}
 .anim .camino{display:block;position:fixed;left:0;right:0;bottom:0;height:4px;background:var(--linea);z-index:9;pointer-events:none}
 .camino i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--amarillo)}
-.camino b{position:absolute;left:0;bottom:1px;width:64px;height:64px;background:url(assets/yo-camina.png) 0 -192px/900% 400% no-repeat;image-rendering:pixelated}
+.camino b{position:absolute;left:0;bottom:1px;width:64px;height:64px;background:url(yo-camina.png) 0 -192px/900% 400% no-repeat;image-rendering:pixelated}
 @media (min-width:1000px){.camino b{width:128px;height:128px}}
 .anim footer{padding-bottom:96px}
 @media (min-width:1000px){.anim footer{padding-bottom:150px}}
@@ -156,7 +156,7 @@ footer{padding:28px 0;font-size:1rem;color:var(--suave)}
   .barra-sup .boton{padding:8px 14px;font-size:.92rem;white-space:nowrap}
   .aviso-inercia{margin-top:78px;padding:14px 16px;gap:10px}
   .aviso-inercia .boton{white-space:normal;text-align:center;width:100%}
-  .aviso-inercia + .portada{padding-top:32px}
+  .aviso-inercia ~ .portada{padding-top:32px}
   .portada{grid-template-columns:1fr;gap:32px;padding:100px 0 48px}
   .acciones .boton{font-size:.95rem;padding:13px 20px;text-align:center}
   .cifras{padding:40px 0}
@@ -188,9 +188,9 @@ footer{padding:28px 0;font-size:1rem;color:var(--suave)}
 
 /* ---------- capa editorial (2026-12) ---------- */
 body{background:radial-gradient(ellipse 90% 420px at 50% 0,color-mix(in oklab,var(--cobre) 6%,transparent),transparent 70%),var(--noche);font-family:var(--sans)}
-h1{font-size:clamp(2.4rem,5vw,4.35rem);line-height:1.04}
+h1{font-size:clamp(2.4rem,5vw,4rem);line-height:1.04}
 h1,h2{font-weight:500;letter-spacing:-.026em;text-wrap:balance}
-h1 em,h2 em{font-style:italic;color:var(--cobre);font-weight:400}
+h1 em,h2 em{font-style:normal;color:var(--cobre);font-weight:inherit}
 h3{font-family:var(--serif);font-weight:600;text-wrap:balance}
 p,li{text-wrap:pretty}
 a{text-underline-offset:3px;text-decoration-thickness:1.5px;transition:color .15s ease,text-decoration-color .15s ease}
@@ -203,7 +203,7 @@ section+section{border-top:1px solid color-mix(in oklab,var(--linea) 75%,transpa
 .cierre .boton{background:var(--crema);color:var(--tinta);box-shadow:none}
 .cierre .boton:hover{background:#fff}
 .cierre :focus-visible{outline-color:var(--crema)}
-.cifras strong{color:var(--cobre);font-weight:400;font-style:italic}
+.cifras strong{color:var(--cobre);font-weight:400}
 .bloque h3,.firma,.contador,.linea-paso h3::before{color:var(--cobre)}
 .retrato{border-radius:14px;border-color:var(--linea-clara)}
 .intro img{border-radius:12px;border-color:var(--linea-clara);box-shadow:var(--sombra-suave)}
@@ -287,6 +287,8 @@ section+section{border-top:1px solid color-mix(in oklab,var(--linea) 75%,transpa
 
 .barra-sup,.cab{background:color-mix(in oklab,var(--noche) 88%,transparent)}
 .suscribir input{background:var(--noche);color:var(--texto)}
+.suscribir input::placeholder{color:var(--suave);opacity:1}
+.rotulo{color:var(--suave);font-size:1rem;margin:0 0 8px}
 .cierre{background:#1f1c18;color:#fbf8f2}
 .cierre .boton{background:#fbf8f2;color:#1f1c18}
 :root[data-tema="oscuro"] .cierre{background:#0c0a08}
@@ -372,7 +374,6 @@ section+section{border-top:1px solid color-mix(in oklab,var(--linea) 75%,transpa
 
 /* ---------- en el taller: proyectos en curso ---------- */
 #taller{padding:88px 0}
-#taller h2 em{font-style:italic;color:var(--cobre)}
 .destacado{margin-top:28px;border:1px solid var(--linea-clara);border-radius:18px;overflow:hidden;background:var(--crema);box-shadow:var(--sombra-card)}
 .elenco{background:radial-gradient(ellipse at 50% 120%,#5a3a22 0%,#1f1813 55%,#14100c 100%);padding:44px 24px 30px;overflow-x:auto;text-align:center;border-bottom:1px solid rgba(255,255,255,.06)}
 .elenco img{width:min(100%,1088px);height:auto;image-rendering:pixelated;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
@@ -403,3 +404,8 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased;-moz-osx-font-smooth
 .tema:hover{transform:rotate(-15deg)}
 @media (prefers-reduced-motion:reduce){body,.tema{transition:none}.tema:hover,.boton:hover,.suscribir button:hover,.casos li:hover,.otro:hover,.grilla .video:hover{transform:none}}
 @media (forced-colors:active){.boton,.suscribir button,.simce .cambiar button[aria-pressed="true"]{border:1px solid ButtonText}.aviso-inercia,.suscribir,.casos li,.destacado,.otro,.grilla .video,.simce .prueba{border:1px solid CanvasText}}
+
+/* objetivos táctiles de 44 px en la barra */
+.barra-sup .boton{display:inline-flex;align-items:center;min-height:44px;padding-block:0}
+.tema{width:44px;height:44px}
+@media (max-width:360px){.barra-sup .ancho{gap:8px}.barra-sup .marca{font-size:1rem;gap:8px}.barra-sup .boton{padding-inline:12px}}
