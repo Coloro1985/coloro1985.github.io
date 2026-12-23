@@ -502,7 +502,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   .visto-bueno>canvas{grid-column:1}
   .visto-bueno .firma{grid-column:1;grid-row:2;padding:2rem var(--espacio)}
   .visto-bueno figure{grid-column:2;grid-row:1/3}
-  .apps{grid-template-columns:minmax(0,1fr);grid-template-rows:42rem 23rem 23rem}
+  .apps{grid-template-columns:minmax(0,1fr);grid-template-rows:clamp(46rem,92vw,58rem) 23rem 23rem}
   .app.cotizaya{grid-row:auto}
   .curriculo{grid-template-columns:1fr}
   .curriculo figure{order:0}
