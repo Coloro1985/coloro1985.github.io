@@ -359,25 +359,28 @@ nav > button.ts-fold:focus-visible, nav[data-ts-menu] > a:focus-visible, nav > .
 .anim .cambio img{display:none}
 .anim .cambio canvas{display:block}
 
-/* Apps: cada icono se funde con su propio color */
+/* Apps: la pantalla real de cada una, que sale por abajo de su propio color */
 #apps>h2{padding:clamp(2rem,4vw,4rem) var(--espacio) clamp(2rem,3.4vw,3.5rem);max-width:12.5em}
-.apps{display:grid;grid-template-columns:7fr 6fr;grid-template-rows:repeat(2,minmax(21rem,25vw))}
-.app{position:relative;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:clamp(1.5rem,3vw,3.25rem) var(--espacio);isolation:isolate}
-.app::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,var(--c) 18%,transparent 62%)}
-.app h3{font-size:clamp(2.25rem,4vw,4rem)}
-.app p{margin:.5rem 0 .35rem;font-size:clamp(1.0625rem,1.25vw,1.25rem);max-width:28ch;font-weight:500}
+.apps{display:grid;grid-template-columns:7fr 6fr;grid-template-rows:repeat(2,clamp(23rem,27vw,34rem))}
+.app{position:relative;overflow:hidden;color:#fff;background:var(--c);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(1.25rem,2vw,2.5rem);padding:clamp(1.75rem,3vw,3.25rem) var(--espacio) 0}
+.ficha>img{width:56px;height:56px;border-radius:13px;margin-bottom:1rem;box-shadow:0 0 0 1px #ffffff38}
+.app h3{font-size:clamp(2.25rem,3.6vw,3.75rem)}
+.app p{margin:.6rem 0 .35rem;font-size:clamp(1.0625rem,1.25vw,1.25rem);max-width:28ch;font-weight:500}
 .app a{font-weight:700;min-height:44px;display:inline-flex;align-items:center}
-.app a::before{content:"";position:absolute;inset:0}
+.app a::before{content:"";position:absolute;inset:0;z-index:1}
 .app a:hover{text-decoration-thickness:.16em}
-.app>img{position:absolute;z-index:-2;height:auto;max-width:none;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.pantallas{display:flex;align-items:flex-start;gap:clamp(1rem,1.8vw,2rem);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.pantallas img{width:clamp(12.5rem,16.5vw,19rem);height:auto;flex:none;border:7px solid #0b0a14;border-radius:clamp(26px,2.4vw,40px);box-shadow:0 0 0 1px #ffffff40}
+.app.cotizaya{--c:#b75121;grid-row:1/3;grid-template-columns:minmax(0,1fr);align-content:start}
 .app.cotizaya p{max-width:36ch}
-.cotizaya{--c:#b75121;background:var(--c);grid-row:1/3}
-.cotizaya>img{width:92%;right:-10%;top:-15%}
-.turnopay{--c:#1b6c5a;background:var(--c)}
-.turnopay>img{width:92%;right:-38%;top:-24%}
-.geomin{--c:#0a1119;background:var(--c)}
-.geomin>img{width:80%;right:-20%;top:-22%;-webkit-mask-image:linear-gradient(to right,transparent,#000 28%);mask-image:linear-gradient(to right,transparent,#000 28%)}
-@media (prefers-reduced-motion:no-preference) and (hover:hover){.app:hover>img{transform:scale(1.045)}}
+.app:not(.cotizaya) h3{font-size:clamp(2rem,2.7vw,3.25rem)}
+.cotizaya .pantallas img{width:calc(50% - clamp(.5rem,.9vw,1rem));max-width:28rem}
+.cotizaya .pantallas img+img{margin-top:clamp(2.5rem,5vw,5rem)}
+.turnopay{--c:#1b6c5a}
+.geomin{--c:#0a1119}
+.geomin .pantallas{align-self:end}
+.geomin .pantallas img{width:clamp(12.5rem,16.5vw,20rem);border-bottom:0;border-radius:clamp(26px,2.4vw,40px) clamp(26px,2.4vw,40px) 0 0}
+@media (prefers-reduced-motion:no-preference) and (hover:hover){.app:not(.geomin):hover .pantallas{transform:translateY(-12px)}}
 
 /* Cómo trabajo: el taller */
 #proceso{padding-top:clamp(4rem,6.6vw,7rem)}
@@ -499,6 +502,8 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   .visto-bueno>canvas{grid-column:1}
   .visto-bueno .firma{grid-column:1;grid-row:2;padding:2rem var(--espacio)}
   .visto-bueno figure{grid-column:2;grid-row:1/3}
+  .apps{grid-template-columns:minmax(0,1fr);grid-template-rows:42rem 23rem 23rem}
+  .app.cotizaya{grid-row:auto}
   .curriculo{grid-template-columns:1fr}
   .curriculo figure{order:0}
 }
@@ -520,11 +525,11 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   .servicios{grid-template-columns:1fr}
   .servicio{grid-template-columns:1fr;gap:1.25rem}
   .cambio canvas{width:9.5rem}
-  .apps{grid-template-columns:1fr;grid-template-rows:28rem 19rem 19rem}
-  .cotizaya{grid-row:auto}
-  .cotizaya>img{width:92%;right:-12%;top:-14%}
-  .turnopay>img{width:80%;right:-38%;top:-26%}
-  .geomin>img{width:84%;top:-20%}
+  .apps{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+  .app,.app.cotizaya{grid-row:auto;grid-template-columns:minmax(0,1fr)}
+  .app{padding-top:2.25rem}
+  .pantallas,.cotizaya .pantallas{max-height:19rem}
+  .pantallas img,.geomin .pantallas img{width:min(68%,17rem)}
   #c-escena{height:336px}
   .visto-bueno{grid-template-columns:5fr 6fr}
   .visto-bueno>canvas{grid-column:1/-1;grid-row:auto;height:auto;aspect-ratio:5/4;object-position:50% 0;min-height:0}
@@ -556,6 +561,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 }
 @keyframes festejo-chico{to{background-position:-448px -128px}}
 @media (max-width:360px){
+  .cotizaya .pantallas{max-height:15rem}
   .cara{display:none}
   .barra{padding-inline:1rem}
   .barra nav{min-width:0}
@@ -572,8 +578,6 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   h1,h2,h3,summary,.cuerpo,.curriculo,.curriculo *{min-width:0;overflow-wrap:anywhere}
   .ts-portrait>.title{font-size:13vw}
   .cuerpo{padding-left:0}
-  .apps{grid-template-rows:auto}
-  .apps>*{min-height:19rem}
 }
 
 /* Sin JavaScript no hay menú plegable: los enlaces bajan de línea y la barra no se queda fija */
