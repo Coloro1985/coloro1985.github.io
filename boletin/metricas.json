@@ -1,5 +1,5 @@
 {
-  "medido_utc": "2026-12-21T19:48:57Z",
+  "medido_utc": "2026-12-28T20:48:18Z",
   "plan": {
     "tipo": "creator",
     "en_prueba": true,
@@ -18,8 +18,8 @@
     "email_stats_mode": "last_90",
     "open_tracking_enabled": true,
     "click_tracking_enabled": true,
-    "starting": "2026-09-22T19:48:56Z",
-    "ending": "2026-12-21T19:48:56Z"
+    "starting": "2026-09-29T20:48:18Z",
+    "ending": "2026-12-28T20:48:18Z"
   },
   "envios": [
     {
