@@ -43,6 +43,7 @@
       var W = escena.clientWidth, H = escena.clientHeight, w0 = marco.offsetWidth;
       var p = lim((escena.offsetTop) / (H * A));
       lente.style.visibility = p > 0 ? 'visible' : 'hidden';
+      if (window.portadaViva) window.portadaViva.atardecer(p > 0, c);
       if (!p) return;
       var q = lim(p / .52), e = q * q * (3 - 2 * q);
       /* escala de portada (cover) y su encuadre, igual que object-position 62% 30% */
