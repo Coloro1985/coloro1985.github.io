@@ -137,6 +137,50 @@
     correo.addEventListener('input', function () { if (!invitado && correo.value.indexOf('.') > 0 && correo.validity.valid) { invitado = true; if (quieto.matches) fijo(); else andar(); } });
   })();
 
+  /* ---------- Videos: la sala de cine ---------- */
+  (function () {
+    var cv = $('#butacas'); if (!cv) return;
+    var c = cv.getContext('2d'), yo = new Image(), espalda = document.createElement('canvas'), H = 84, W, x = -30, t = 0, baja = 0, asiento, PASO = 26;
+    function r(color, a, b, w, h) { c.fillStyle = color; c.fillRect(Math.round(a), Math.round(b), Math.round(w), Math.round(h)); }
+    function medir() {
+      var w = cv.clientWidth, esc = w < 761 ? 2 : Math.max(3, Math.round(w / 480));
+      W = Math.ceil(w / esc); cv.width = W; cv.height = H; cv.style.height = H * esc + 'px';
+      asiento = Math.round(W * (w < 901 ? .5 : .68) / PASO) * PASO + 13;
+    }
+    function butaca(a, b, luz) {
+      r('#0d0a26', a + 1, b, 22, 30); r(mezcla('#5c1f38', '#c9484a', luz), a + 2, b + 1, 20, 29);
+      r(mezcla('#8a2f48', '#ff8a6a', luz), a + 3, b + 1, 18, 2); r(mezcla('#3f1530', '#8f2f45', luz), a + 11, b + 6, 2, 20);
+      r('#0d0a26', a - 2, b + 13, 5, 17); r(mezcla('#4a3a2c', '#c98a4a', luz), a - 1, b + 14, 3, 2);
+    }
+    function dibujar() {
+      var foco = W * (asiento > W * .6 ? .7 : .5), brillo = .72 + azar(Math.floor(t * 5)) * .1, i, a;
+      c.clearRect(0, 0, W, H);
+      /* la luz de la pantalla cae sobre el piso */
+      r('#0f0b2b', 0, 34, W, H);
+      for (i = 0; i < 10; i++) { a = W * (.42 - i * .034); c.globalAlpha = .075; r('#8f7bf0', foco - a, 34, a * 2, 50); } c.globalAlpha = 1;
+      var fila = function (y, des, tenue) { for (a = -des; a < W + PASO; a += PASO) butaca(a, y, lim(1 - Math.abs(a + 12 - foco) / (W * .5)) * brillo * tenue); };
+      fila(34, 13, .6);
+      if (yo.complete && yo.naturalWidth) {
+        var anda = x < asiento, cu = anda ? Math.floor(t * 13) % 9 : 0; c.imageSmoothingEnabled = false;
+        c.drawImage(anda ? yo : espalda, anda ? cu * 64 : 0, 0, 64, 64, Math.round(x) - 32, 8 + Math.round(baja * 13), 64, 64);
+      }
+      fila(56, 0, .95);
+    }
+    /* Sentado mira la pantalla: el mismo personaje de frente, con el pelo tapando la cara */
+    function volver() {
+      espalda.width = espalda.height = 64; var e = espalda.getContext('2d'); e.imageSmoothingEnabled = false;
+      e.drawImage(yo, 0, 192, 64, 64, 0, 0, 64, 64);
+      [[21, 0, 22], [26, 0, 22], [30, 1, 20], [33, 4, 14]].forEach(function (h) { e.drawImage(yo, 21 + h[1], 192 + 16, h[2], 5, 21 + h[1], h[0], h[2], h[0] === 33 ? 2 : 5); });
+    }
+    function paso(dt) {
+      t += dt; if (x < asiento) x = Math.min(asiento, x + (W < 260 ? 40 : 84) * dt); else if (baja < 1) baja = Math.min(1, baja + dt * 3.2);
+      dibujar(); return x < asiento || baja < 1 || t < 40;
+    }
+    function fijo() { if (quieto.matches) { x = asiento; baja = 1; } dibujar(); }
+    medir(); escena(cv, .3, paso); yo.onload = function () { volver(); fijo(); }; yo.src = '/assets/yo-camina.png'; fijo();
+    addEventListener('resize', function () { var antes = W; medir(); if (antes !== W && x > 0) x = baja ? asiento : Math.min(asiento, x * W / antes); fijo(); });
+  })();
+
   /* ---------- Escríbeme ---------- */
   (function () {
     var cv = $('#noche'); if (!cv) return;

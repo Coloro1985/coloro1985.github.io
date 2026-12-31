@@ -4,39 +4,63 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <title>Videos · Claudio Esteffan</title>
 <meta name="description" content="Explicaciones gratis: aprendo a programar en Rust con IA, una lección a la vez, y muestro cómo trabajo con Claude.">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/sitio.css">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/portada.css">
+<link rel="stylesheet" href="/assets/boletin.css">
+<link rel="stylesheet" href="/assets/videos.css">
 <script src="/assets/tema.js"></script>
+<script src="/assets/portada-menu.js" defer></script>
+<script src="/assets/cierre.js" defer></script>
 </head>
-<body>
-<header class="cab"><div class="ancho"><a class="marca" href="/"><i></i>Claudio Esteffan</a>
-<nav aria-label="Sitio"><a href="/boletin/">Boletín</a><a href="/videos/" aria-current="page">Videos</a><a href="/#apps">Apps</a><a href="/#contacto">Escríbeme</a><button class="tema" type="button" aria-label="Cambiar a modo oscuro">☾</button></nav></div></header>
-<main class="texto ancha">
-<h1>Videos</h1>
+<body class="bol">
+<header class="barra">
+  <nav data-ts-menu="Menú" aria-label="Principal">
+    <a rel="home" href="/"><i class="cara" aria-hidden="true"></i>Claudio Esteffan</a>
+    <a href="/#apps">Apps</a>
+    <a href="/boletin/">Boletín</a>
+    <a href="/articulos/">Artículos</a>
+    <a href="/videos/" aria-current="page">Videos</a>
+    <a href="/#contacto">Escríbeme</a>
+  </nav>
+  <button class="tema" type="button" aria-label="Cambiar a modo oscuro">☾</button>
+</header>
+<main>
+<section class="sala">
+<div class="saludo"><h1>Videos para aprender conmigo</h1>
 <p>Explicaciones gratis, en español. Cada video se abre en YouTube.</p>
-
+<p><a class="ts-button" href="https://www.youtube.com/watch?v=tj2z_Ifm7ic">Empezar por la lección 1</a></p></div>
+<a class="telon" href="https://www.youtube.com/watch?v=YXAtsI_D0iE"><span class="cuadro"><img src="/assets/videos/YXAtsI_D0iE.jpg" alt="" width="960" height="540" fetchpriority="high"><b class="dur">6:33</b></span><span class="funcion"><strong>Lo último:</strong> Le enseñé a tocar a mi guitarra y no compiló</span></a>
+<canvas id="butacas" role="img" aria-label="Sala de cine en pixel art. Claudio camina entre las butacas y se sienta a ver el video."></canvas>
+</section>
+<section class="serie">
 <h2>Aprendo con Claudy</h2>
 <p>Aprendo a programar en Rust con IA, una lección a la vez, y muestro los errores tal como me salieron.</p>
-<div class="grilla">
-  <a class="video" href="https://www.youtube.com/watch?v=tj2z_Ifm7ic"><img src="/assets/videos/tj2z_Ifm7ic.jpg" alt="" width="480" height="270" loading="lazy"><div><h3>1. Leí un libro entero de Rust y no supe escribir dos líneas</h3><p>Cómo empezar a programar desde cero con IA.</p><span class="dur">6:18</span></div></a>
-  <a class="video" href="https://www.youtube.com/watch?v=gckC_FCACwY"><img src="/assets/videos/gckC_FCACwY.jpg" alt="" width="480" height="270" loading="lazy"><div><h3>2. Mi programa compilaba, pero la respuesta estaba mala</h3><p>Variables, constantes, tipos y operadores.</p><span class="dur">9:05</span></div></a>
-  <a class="video" href="https://www.youtube.com/watch?v=jCNPJu9-3zI"><img src="/assets/videos/jCNPJu9-3zI.jpg" alt="" width="480" height="270" loading="lazy"><div><h3>3. El while es una puerta, no un techo</h3><p>Decidir y repetir: <code>if</code>, <code>for</code> y <code>while</code>.</p><span class="dur">6:48</span></div></a>
-  <a class="video" href="https://www.youtube.com/watch?v=3MLS5LS_6VQ"><img src="/assets/videos/3MLS5LS_6VQ.jpg" alt="" width="480" height="270" loading="lazy"><div><h3>4. En Rust, prestar no es copiar</h3><p>La memoria en Rust: dueños y préstamos.</p><span class="dur">6:24</span></div></a>
-</div>
-
+<ol class="lecciones">
+<li><a href="https://www.youtube.com/watch?v=tj2z_Ifm7ic"><span class="cuadro"><img src="/assets/videos/tj2z_Ifm7ic.jpg" alt="" width="960" height="540" loading="lazy"><b class="dur">6:18</b></span><h3>1. Leí un libro entero de Rust y no supe escribir dos líneas</h3></a><p>Cómo empezar a programar desde cero con IA.</p></li>
+<li><a href="https://www.youtube.com/watch?v=gckC_FCACwY"><span class="cuadro"><img src="/assets/videos/gckC_FCACwY.jpg" alt="" width="960" height="540" loading="lazy"><b class="dur">9:05</b></span><h3>2. Mi programa compilaba, pero la respuesta estaba mala</h3></a><p>Variables, constantes, tipos y operadores.</p></li>
+<li><a href="https://www.youtube.com/watch?v=jCNPJu9-3zI"><span class="cuadro"><img src="/assets/videos/jCNPJu9-3zI.jpg" alt="" width="960" height="540" loading="lazy"><b class="dur">6:48</b></span><h3>3. El while es una puerta, no un techo</h3></a><p>Decidir y repetir: <code>if</code>, <code>for</code> y <code>while</code>.</p></li>
+<li><a href="https://www.youtube.com/watch?v=3MLS5LS_6VQ"><span class="cuadro"><img src="/assets/videos/3MLS5LS_6VQ.jpg" alt="" width="960" height="540" loading="lazy"><b class="dur">6:24</b></span><h3>4. En Rust, prestar no es copiar</h3></a><p>La memoria en Rust: dueños y préstamos.</p></li>
+<li><a href="https://www.youtube.com/watch?v=sCTW8cReoi4"><span class="cuadro"><img src="/assets/videos/sCTW8cReoi4.jpg" alt="" width="960" height="540" loading="lazy"><b class="dur">5:31</b></span><h3>5. Le pedí el producto cinco de una lista de tres</h3></a><p>Qué pasa cuando un dato no está: <code>.get()</code> y <code>match</code>.</p></li>
+<li><a href="https://www.youtube.com/watch?v=YXAtsI_D0iE"><span class="cuadro"><img src="/assets/videos/YXAtsI_D0iE.jpg" alt="" width="960" height="540" loading="lazy"><b class="dur">6:33</b></span><h3>6. Le enseñé a tocar a mi guitarra y no compiló</h3></a><p>Tus propios tipos: <code>struct</code>, <code>impl</code> y <code>trait</code>.</p></li>
+</ol>
+</section>
+<section class="trabajo">
 <h2>Cómo trabajo</h2>
 <p>Lo que hago con Claude en mis propias apps, con los tropiezos incluidos.</p>
-<div class="grilla">
-  <a class="video" href="https://www.youtube.com/watch?v=W1OFpoNP9V0"><img src="/assets/videos/W1OFpoNP9V0.jpg" alt="" width="480" height="270" loading="lazy"><div><h3>Mi fábrica con IA: 14 videos en una mañana</h3><p>Cómo trabajo con Claude, paso a paso.</p><span class="dur">5:11</span></div></a>
-  <a class="video" href="https://www.youtube.com/watch?v=WMIerco2tlk"><img src="/assets/videos/WMIerco2tlk.jpg" alt="" width="480" height="270" loading="lazy"><div><h3>Le agregué dictado a mi app y la primera prueba falló</h3><p>Por qué hay que probar con la voz real, no sólo con los tests.</p><span class="dur">3:03</span></div></a>
-</div>
-
-<p class="mas"><a href="https://www.youtube.com/@Coloro1985">Ver el canal completo en YouTube</a></p>
+<ul class="lecciones dos">
+<li><a href="https://www.youtube.com/watch?v=W1OFpoNP9V0"><span class="cuadro"><img src="/assets/videos/W1OFpoNP9V0.jpg" alt="" width="960" height="540" loading="lazy"><b class="dur">5:11</b></span><h3>Mi fábrica con IA: 14 videos en una mañana</h3></a><p>Cómo trabajo con Claude, paso a paso.</p></li>
+<li><a href="https://www.youtube.com/watch?v=WMIerco2tlk"><span class="cuadro"><img src="/assets/videos/WMIerco2tlk.jpg" alt="" width="960" height="540" loading="lazy"><b class="dur">3:03</b></span><h3>Le agregué dictado a mi app y la primera prueba falló</h3></a><p>Por qué hay que probar con la voz real, no sólo con los tests.</p></li>
+</ul>
+<p class="mas"><a class="ts-button" href="https://www.youtube.com/@Coloro1985">Ver el canal completo en YouTube</a></p>
+</section>
 </main>
-<footer class="pie-sitio"><div class="ancho">Hago apps y programas a medida para negocios pequeños. <a href="/">Inicio</a> · <a href="/boletin/">Boletín IA para pymes</a> · <a href="/videos/">Videos</a> · <a href="/creditos.html">Créditos del pixel art</a></div></footer>
+<footer><i class="festejo" aria-hidden="true"></i><p>Hago apps y programas a medida para negocios pequeños. Si algo de esto te sirve y no sabes por dónde partir, <a href="https://coloro1985.github.io/#t-final">escríbeme</a>. <a href="/creditos.html">Créditos del pixel art</a></p></footer>
 </body>
 </html>
