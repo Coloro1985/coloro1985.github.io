@@ -336,6 +336,14 @@ nav > button.ts-fold:focus-visible, nav[data-ts-menu] > a:focus-visible, nav > .
 .ts-portrait>.action{grid-area:action;margin-top:1.75rem}
 .work{grid-area:work;position:relative;min-height:15rem}
 .work img,.work canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 30%}
+/* Escritorio animado (assets/escritorio.js) */
+#escritorio{image-rendering:auto}
+.pausa{position:absolute;left:12px;bottom:12px;width:44px;height:44px;padding:0;border:0;border-radius:.16em;background:#13102ecc;color:#ffc07a;cursor:pointer}
+.empuje .pausa{bottom:84px}
+.pausa::before{content:"";position:absolute;left:15px;top:14px;width:14px;height:16px;background:linear-gradient(90deg,currentColor 5px,transparent 5px 9px,currentColor 9px)}
+.pausa.quieta::before{background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.pausa:hover{background:#13102e}
+.pausa:focus-visible{outline-color:#ffc07a}
 .lente{position:absolute;inset:0;overflow:hidden;display:none;z-index:2;pointer-events:none}
 .lente canvas{pointer-events:auto;position:absolute;left:0;top:0;width:128px;height:128px;max-width:none;transform-origin:0 0}
 .empuje .ts-portrait{position:sticky;top:var(--barra);height:calc(100svh - var(--barra));min-height:0}
