@@ -477,13 +477,14 @@ form .ts-button,.carta .ts-button{--button-color:#ffa64d;--button-text:#1a1540}
 form .ts-button{font-size:1.0625rem}
 #boletin small{display:block;margin-top:.9rem;font-size:1rem}
 .diario{--ink:#1a1540;background:#f6f1ff;color:#1a1540;padding:clamp(1.25rem,2vw,2rem);box-shadow:10px 10px 0 #120e38}
-.diario .cabezal{font-weight:750;padding-bottom:.7rem;border-bottom:4px solid #1a1540}
+.diario .cabezal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem 1rem;font-weight:750;padding-bottom:.7rem;border-bottom:4px solid #1a1540}
 .diario p:not(.cabezal,.mas){margin:1.1rem 0 .9rem;font-size:clamp(1.5rem,2.4vw,2.25rem);font-weight:780;line-height:1.12;letter-spacing:-.015em}
+.diario .cabezal span{font-weight:500}
 .diario .mas a{display:inline-flex;min-height:44px;align-items:center;font-weight:700}
-#reparto{grid-column:1/-1;width:calc(100% + 2*var(--espacio));max-width:none;margin:0 calc(-1*var(--espacio));height:510px}
+#reparto{grid-column:1/-1;width:calc(100% + 2*var(--espacio));max-width:none;margin:0 calc(-1*var(--espacio));height:552px}
 
 /* Contacto: de noche, Claudio levanta la vista cuando le escriben */
-#contacto{background:#120e30;color:var(--hueso);display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+#contacto{background:#120e30;color:var(--hueso);display:grid;grid-template-columns:10fr 12fr;align-items:stretch}
 .carta{--ink:#ffa64d;--paper:#120e30;padding:clamp(3rem,6vw,6rem) clamp(1.5rem,4vw,5rem) clamp(2.5rem,5vw,5rem) var(--espacio);align-self:center}
 .carta h2{font-size:clamp(3rem,7.4vw,8.5rem);line-height:.92;color:#ffc07a}
 .papel{--ink:#a83a10;margin:1.75rem 0 1.5rem;padding:clamp(1rem,1.6vw,1.5rem);background:#f6f1ff;color:#1a1540;box-shadow:8px 8px 0 #2b2370}
@@ -493,7 +494,7 @@ form .ts-button{font-size:1.0625rem}
 .papel textarea:focus-visible{outline:3px solid #a83a10;outline-offset:4px}
 .ideas{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
 .ideas button{min-height:44px;padding:0 .9rem;border:2px solid #1a1540;border-radius:.16em;background:none;font-weight:650;font-size:1rem;cursor:pointer}
-.ideas button:hover{background:#1a1540;color:#f6f1ff}
+.ideas button:hover,.ideas button[aria-pressed=true]{background:#1a1540;color:#f6f1ff}
 .carta .nota{margin-top:1.4rem;font-size:1.0625rem;line-height:1.5;max-width:46ch}
 .nota a{font-weight:700;overflow-wrap:anywhere}
 .redes{display:flex;flex-wrap:wrap;gap:.25rem 1.75rem;margin-top:1.1rem;font-weight:600}
@@ -574,7 +575,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   form{grid-template-columns:1fr}
   #contacto{grid-template-columns:minmax(0,1fr)}
   .diario{box-shadow:6px 6px 0 #120e38}
-  #reparto{height:340px}
+  #reparto{height:368px}
   .carta{display:contents}
   #contacto{padding-bottom:2.5rem}
   .carta>*{order:3;margin-inline:var(--espacio)!important}
