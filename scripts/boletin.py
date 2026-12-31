@@ -225,7 +225,7 @@ def casos(e: dict) -> list[tuple[str, str]]:
         parrafo = md[m.end():fin].strip().split("\n\n")[0]
         plano = re.sub(r"\*\*|\[([^\]]+)\]\([^)]+\)", lambda x: x.group(1) or "", parrafo).strip()
         if len(plano) > 170:
-            plano = plano[:170].rsplit(" ", 1)[0] + "…"
+            plano = plano[:170].rsplit(" ", 1)[0].rstrip(".,;: ") + "…"
         titulo = re.sub(r"^\d+\.\s*", "", m.group(1)).strip()
         salida.append((titulo, plano))
     return salida

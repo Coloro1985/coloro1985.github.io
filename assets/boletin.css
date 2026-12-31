@@ -53,8 +53,8 @@
 
 /* Lectura: titular de noche, texto en papel */
 .titular{background:#231c5c;color:#f6f1ff;padding:clamp(3rem,6vw,6rem) var(--espacio) clamp(6rem,10vw,10rem)}
-.titular>*{max-width:62rem;margin-inline:auto}
-.titular h1{font-size:clamp(2.25rem,5vw,4.75rem);color:#ffc07a;line-height:1;overflow-wrap:anywhere}
+.titular>*{max-width:43rem;margin-inline:auto}
+.titular h1{font-size:clamp(2.25rem,4.4vw,4rem);color:#ffc07a;line-height:1;overflow-wrap:anywhere}
 .titular .fecha{margin-bottom:1.1rem}
 .titular h1+p{margin-top:1.2rem;font-size:1.25rem}
 .titular+.archivo{padding-top:4rem}
@@ -65,7 +65,7 @@
 .hoja p{max-width:62ch}
 .hoja a{color:var(--acento);font-weight:600}
 .hoja .tu{background:var(--paper-2);padding:1.1rem 1.35rem;max-width:none}
-.hoja .tu strong{display:block;color:var(--acento)}
+.hoja .tu strong{color:var(--acento)}
 .hoja ul,.hoja ol{padding-left:1.4em;list-style:disc}
 .hoja ol{list-style:decimal}
 .hoja li+li{margin-top:.7rem}
