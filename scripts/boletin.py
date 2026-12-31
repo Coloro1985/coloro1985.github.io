@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Arma el boletín «IA para pymes»: una página por edición, la portada con el
+"""Arma el boletín «IA para pymes» y los artículos semanales: una página por edición, la portada con el
 formulario de suscripción, el feed RSS y el cuerpo JSON para la API de Kit.
 
 Uso:
-  python3 scripts/boletin.py construir            # boletin/ediciones/*.md -> boletin/
+  python3 scripts/boletin.py construir            # boletin/ediciones/*.md -> boletin/ y articulos/textos/*.md -> articulos/
   python3 scripts/boletin.py kit-json ARCHIVO.md [--send-at ISO8601]
 
 Sólo biblioteca estándar: corre igual en el Mac y en GitHub Actions.
@@ -43,6 +43,7 @@ PIE_SERVICIO = (
 )
 
 _FECHA = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 
 # ---------- lectura ----------
@@ -105,6 +106,9 @@ def md_a_html(md: str) -> str:
         if all(l.startswith("- ") for l in lineas):
             salida.append("<ul>" + "".join(f"<li>{_en_linea(l[2:])}</li>" for l in lineas) + "</ul>")
             continue
+        if all(re.match(r"\d+\. ", l) for l in lineas):
+            salida.append("<ol>" + "".join(f"<li>{_en_linea(l.split('. ', 1)[1])}</li>" for l in lineas) + "</ol>")
+            continue
         parrafo = []
         for l in lineas:
             if l.startswith("## "):
@@ -117,16 +121,22 @@ def md_a_html(md: str) -> str:
                     salida.append(f"<p>{_en_linea(' '.join(parrafo))}</p>")
                     parrafo = []
                 salida.append(f"<ul><li>{_en_linea(l[2:])}</li></ul>")
+            elif re.match(r"\d+\. ", l):
+                if parrafo:
+                    salida.append(f"<p>{_en_linea(' '.join(parrafo))}</p>")
+                    parrafo = []
+                salida.append(f"<ol><li>{_en_linea(l.split('. ', 1)[1])}</li></ol>")
             else:
                 parrafo.append(l.strip())
         if parrafo:
             salida.append(f"<p>{_en_linea(' '.join(parrafo))}</p>")
-    return "\n".join(salida).replace("</ul>\n<ul>", "")
+    return "\n".join(salida).replace("</ul>\n<ul>", "").replace("</ol>\n<ol>", "")
 
 
 # ---------- páginas ----------
 
-def _pagina(titulo: str, descripcion: str, cuerpo: str, form_action: str = "'none'") -> str:
+def _pagina(titulo: str, descripcion: str, cuerpo: str, form_action: str = "'none'", seccion: str = "boletin") -> str:
+    aqui = {s: ' aria-current="page"' if s == seccion else "" for s in ("boletin", "articulos")}
     return f"""<!doctype html>
 <html lang="es">
 <head>
@@ -144,7 +154,7 @@ def _pagina(titulo: str, descripcion: str, cuerpo: str, form_action: str = "'non
 </head>
 <body>
 <header class="cab"><div class="ancho"><a class="marca" href="/"><i></i>Claudio Esteffan</a>
-<nav aria-label="Sitio"><a href="/boletin/" aria-current="page">Boletín</a><a href="/videos/">Videos</a><a href="/#apps">Apps</a><a href="/#contacto">Escríbeme</a><button class="tema" type="button" aria-label="Cambiar a modo oscuro">☾</button></nav></div></header>
+<nav aria-label="Sitio"><a href="/boletin/"{aqui["boletin"]}>Boletín</a><a href="/articulos/"{aqui["articulos"]}>Artículos</a><a href="/videos/">Videos</a><a href="/#apps">Apps</a><a href="/#contacto">Escríbeme</a><button class="tema" type="button" aria-label="Cambiar a modo oscuro">☾</button></nav></div></header>
 <main class="texto">
 {cuerpo}
 </main>
@@ -154,9 +164,9 @@ def _pagina(titulo: str, descripcion: str, cuerpo: str, form_action: str = "'non
 """
 
 
-def formulario(titulo: str = "Recíbelo en tu correo.", sufijo: str = "a") -> str:
+def formulario(titulo: str = "¿Lo quieres en tu correo?", sufijo: str = "a") -> str:
     return f"""<div class="suscribir">
-<p><strong>{titulo}</strong> Tres casos cortos los lunes, miércoles y viernes.</p>
+<p><strong>{titulo}</strong> El envío por correo todavía no parte: deja el tuyo y serás de los primeros. Mientras, cada edición sale aquí.</p>
 <form action="{FORM_ACTION}" method="post">
 <label for="correo-{sufijo}">Tu correo</label>
 <input id="correo-{sufijo}" name="email_address" type="email" required autocomplete="email" placeholder="nombre@tunegocio.cl">
@@ -169,7 +179,7 @@ def formulario(titulo: str = "Recíbelo en tu correo.", sufijo: str = "a") -> st
 def pagina_edicion(e: dict) -> str:
     cuerpo = (
         f'<p class="fecha">{e["fecha"]}</p>\n<h1>{html.escape(e["titulo"])}</h1>\n'
-        f'{md_a_html(e["cuerpo_md"])}\n{formulario("¿Te sirvió? Recibe el próximo en tu correo.")}'
+        f'{md_a_html(e["cuerpo_md"])}\n{formulario("¿Te sirvió?")}'
     )
     return _pagina(f'{e["titulo"]} · {NOMBRE}', e["resumen"], cuerpo, "https://app.kit.com")
 
@@ -205,7 +215,7 @@ def portada(ediciones: list[dict]) -> str:
         '<p class="eyebrow">Boletín gratis</p>',
         f'<h1>{NOMBRE}, <em>con la fuente a la vista</em></h1>',
         f"<p>{BAJADA}</p>",
-        formulario("Recíbelo en tu correo.", "arriba"),
+        formulario("¿Lo quieres en tu correo?", "arriba"),
     ]
     if ediciones and casos(ediciones[0]):
         u = ediciones[0]
@@ -219,9 +229,9 @@ def portada(ediciones: list[dict]) -> str:
         ]
     partes.append(
         "<h2>Cómo se hace</h2>\n<ol class=\"pasos\">"
-        "<li><p>Un agente de IA busca casos de negocios pequeños en medios de Chile, Latinoamérica y el mundo.</p></li>"
-        "<li><p>Reviso cada nombre y cada cifra contra su fuente. Lo que no está en la fuente, no sale.</p></li>"
-        "<li><p>Te llega al correo: tres casos, una idea para probar esta semana y el enlace para leer más.</p></li></ol>"
+        "<li><p>Un agente de IA busca casos de negocios pequeños en medios de Chile, Latinoamérica y el mundo, y escribe la edición.</p></li>"
+        "<li><p>Otro agente la revisa y un programa abre cada fuente: comprueba que estén el negocio, las cifras y las frases que respaldan el caso. Si algo no calza, no sale.</p></li>"
+        "<li><p>Se publica aquí sola: tres casos, una idea para probar esta semana y el enlace para leer más. Si ves un error, <a href=\"/#contacto\">escríbeme</a> y lo corrijo.</p></li></ol>"
     )
     items = "\n".join(
         f'<li><span class="fecha">{e["fecha"]}</span><br><a href="{e["fecha"]}.html">{html.escape(e["titulo"])}</a></li>'
@@ -271,8 +281,8 @@ def construir(ediciones_dir: Path, salida_dir: Path) -> list[dict]:
         _pagina(
             f"Listo · {NOMBRE}",
             "Suscripción confirmada.",
-            "<h1>Listo, estás dentro</h1>\n<p>Te llega una edición corta cada lunes, miércoles y viernes. "
-            'Mientras, puedes leer las <a href="/boletin/">ediciones anteriores</a>.</p>',
+            "<h1>Listo, estás dentro</h1>\n<p>Te escribo cuando parta el envío por correo. "
+            'Mientras, puedes leer las <a href="/boletin/">ediciones publicadas</a>.</p>',
         ),
         encoding="utf-8",
     )
@@ -293,6 +303,41 @@ def actualizar_portada_sitio(ruta: Path, e: dict) -> None:
              f'{html.escape(e["titulo"])}</a></p><!--/ultima-edicion-->')
     if _ULTIMA.search(texto):
         ruta.write_text(_ULTIMA.sub(lambda _: nuevo, texto, count=1), encoding="utf-8")
+
+
+# ---------- artículos ----------
+
+BAJADA_ARTICULOS = "Un caso real por semana, explicado paso a paso para que lo pruebes en tu negocio."
+_ARTICULO = re.compile(r"<!--ultimo-articulo-->.*?<!--/ultimo-articulo-->", re.S)
+
+
+def construir_articulos(textos_dir: Path, salida_dir: Path) -> list[dict]:
+    """articulos/textos/AAAA-MM-DD.md -> articulos/<slug>.html, el índice y el enlace en la portada del sitio."""
+    textos_dir, salida_dir = Path(textos_dir), Path(salida_dir)
+    salida_dir.mkdir(parents=True, exist_ok=True)
+    arts = [leer_edicion(p) for p in sorted(textos_dir.glob("????-??-??.md"), reverse=True)]
+    for a in arts:
+        if not SLUG.match(a.get("slug", "")) or a["slug"] == "index":
+            raise ValueError(f'{a["fecha"]}: slug no válido')
+        cuerpo = (f'<p class="fecha">{a["fecha"]}</p>\n<h1>{html.escape(a["titulo"])}</h1>\n{md_a_html(a["cuerpo_md"])}\n'
+                  '<p><small>Lo escribió un agente de IA y otro lo revisó contra sus fuentes. '
+                  'Si ves un error, <a href="/#contacto">escríbeme</a>.</small></p>\n'
+                  '<p><a href="/articulos/">Ver todos los artículos</a></p>')
+        (salida_dir / f'{a["slug"]}.html').write_text(
+            _pagina(f'{a["titulo"]} · Claudio Esteffan', a["resumen"], cuerpo, seccion="articulos"), encoding="utf-8")
+    items = "\n".join(
+        f'<li><span class="fecha">{a["fecha"]}</span><br><a href="{a["slug"]}.html">{html.escape(a["titulo"])}</a><br>{html.escape(a["resumen"])}</li>'
+        for a in arts)
+    lista = f'<ul class="lista">\n{items}\n</ul>' if arts else "<p>El primero sale pronto.</p>"
+    (salida_dir / "index.html").write_text(
+        _pagina("Artículos · Claudio Esteffan", BAJADA_ARTICULOS,
+                f"<h1>Artículos</h1>\n<p>{BAJADA_ARTICULOS}</p>\n{lista}\n{QUIEN}", seccion="articulos"), encoding="utf-8")
+    raiz = salida_dir.resolve().parent / "index.html"
+    if arts and raiz.exists():
+        nuevo = (f'<!--ultimo-articulo--><p class="mas">Artículo de la semana: <a href="articulos/{arts[0]["slug"]}.html">'
+                 f'{html.escape(arts[0]["titulo"])}</a></p><!--/ultimo-articulo-->')
+        raiz.write_text(_ARTICULO.sub(lambda _: nuevo, raiz.read_text(encoding="utf-8"), count=1), encoding="utf-8")
+    return arts
 
 
 # ---------- correo ----------
@@ -334,7 +379,8 @@ def main(argv: list[str] | None = None) -> int:
     a = p.parse_args(argv)
     if a.orden == "construir":
         eds = construir(RAIZ / "boletin" / "ediciones", RAIZ / "boletin")
-        print(f"{len(eds)} ediciones -> boletin/")
+        arts = construir_articulos(RAIZ / "articulos" / "textos", RAIZ / "articulos")
+        print(f"{len(eds)} ediciones -> boletin/ · {len(arts)} artículos -> articulos/")
     else:
         print(cuerpo_kit(Path(a.archivo), a.send_at))
     return 0

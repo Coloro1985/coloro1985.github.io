@@ -1,0 +1,160 @@
+"""Tests de scripts/control.py: qué sale solo y qué se queda afuera."""
+import hashlib
+import sys
+from datetime import date
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import boletin  # noqa: E402
+import control  # noqa: E402
+
+HOY = date(2027, 1, 4)
+RELLENO = "Esta frase sólo hace bulto para llegar al largo que pide el control de cada edición publicada. " * 7
+PAGINAS = {
+    "https://a.cl/uno": "La Panadería Ñuñoa atiende pedidos con ChatGPT y ahorra 2 horas al día, cuenta su dueña Ana Pérez.",
+    "https://b.cl/dos": "Taller Rojas ordenó 1,200 repuestos con una planilla y Gemini durante twenty days.",
+    "https://c.cl/tres": "Contadora Sur usa Claude para leer facturas. Paga 21 dólares al mes por la herramienta.",
+}
+CASOS = [
+    ("Panadería Ñuñoa", "Panadería Ñuñoa contesta pedidos y cuenta que ahorra 2 horas.", "https://a.cl/uno", "atiende pedidos con ChatGPT y ahorra 2 horas"),
+    ("Taller Rojas", "Taller Rojas ordenó 1.200 repuestos en 20 días.", "https://b.cl/dos", "ordenó 1,200 repuestos con una planilla"),
+    ("Contadora Sur", "Contadora Sur paga 21 dólares al mes.", "https://c.cl/tres", "Paga 21 dólares al mes por la herramienta"),
+]
+
+
+def edicion(casos=CASOS, fecha="2027-01-04"):
+    cuerpo = "\n\n".join(
+        f"## {n}. Caso {t}\n{x} {RELLENO}[Medio, enero de 2027]({u})\n\n**Qué harías tú:** prueba con 99 productos."
+        for n, (t, x, u, _) in enumerate(casos, 1))
+    return (f"---\nfecha: {fecha}\nnegocios: {'; '.join(c[0] for c in casos)}\nasunto: Tres casos\nresumen: Tres.\n---\n"
+            f"# Tres casos\n\nHoy, tres negocios.\n\n{cuerpo}\n")
+
+
+def leer(url):
+    if url not in PAGINAS:
+        raise OSError("404")
+    return PAGINAS[url]
+
+
+def correr(tmp_path, texto=None, cambio=None, previas=(), tipo="boletin", hoy=HOY, casos=CASOS, **kw):
+    pub = tmp_path / "publicados"
+    pub.mkdir()
+    for nombre, t in previas:
+        (pub / nombre).write_text(t, encoding="utf-8")
+    ruta = tmp_path / "2027-01-04.md"
+    ruta.write_text(texto or edicion(casos), encoding="utf-8")
+    rev = {"sha256": hashlib.sha256(ruta.read_bytes()).hexdigest(), "veredicto": "aprobado", "motivos": [],
+           "datos": [{"dato": c[0], "cita": c[3], "url": c[2]} for c in casos]}
+    if cambio:
+        cambio(rev)
+    return control.controlar(tipo, ruta, rev, pub, hoy, leer=leer, **kw)
+
+
+def test_edicion_buena_pasa(tmp_path):
+    assert correr(tmp_path) == []
+
+
+@pytest.mark.parametrize("cambio,motivo", [
+    (lambda r: r.update(veredicto="rechazado", motivos=["dato inflado"]), "dato inflado"),
+    (lambda r: r.update(sha256="0"), "cambió después"),
+    (lambda r: r["datos"][0].update(cita="una frase inventada que nadie dijo"), "no está en https://a.cl/uno"),
+    (lambda r: r["datos"][0].update(url="https://otra.cl/x"), "no está en el texto"),
+    (lambda r: r.update(datos=r["datos"][:2]), "menos de 3"),
+    (lambda r: r.update(datos="todo bien"), "menos de 3"),
+])
+def test_revision_mala_no_sale(tmp_path, cambio, motivo):
+    assert any(motivo in f for f in correr(tmp_path, cambio=cambio))
+
+
+def test_sin_revision_no_sale(tmp_path):
+    ruta = tmp_path / "2027-01-04.md"
+    ruta.write_text(edicion(), encoding="utf-8")
+    assert control.controlar("boletin", ruta, None, tmp_path / "p", HOY, leer=leer) == ["falta la segunda revisión"]
+    assert control.controlar("boletin", ruta, None, tmp_path / "p", HOY, False, leer=leer) == []
+
+
+def _con(n, **k):
+    casos = list(CASOS)
+    t, x, u, c = casos[n]
+    casos[n] = (k.get("t", t), k.get("x", x), k.get("u", u), c)
+    return casos
+
+
+@pytest.mark.parametrize("casos,motivo", [
+    (_con(0, x="Panadería Ñuñoa ahorra 14 horas."), "la cifra 14 no está"),
+    (_con(1, t="Taller Inventado", x="Taller Inventado ordenó repuestos."), "no nombra a «Taller Inventado»"),
+    (_con(2, u="https://d.cl/caida"), "no pude leer https://d.cl/caida"),
+    (CASOS[:2], "tiene 2 casos"),
+])
+def test_texto_malo_no_sale(tmp_path, casos, motivo):
+    assert any(motivo in f for f in correr(tmp_path, casos=casos))
+
+
+def test_negocio_y_fuente_repetidos_no_salen(tmp_path):
+    fallas = correr(tmp_path, previas=[("2027-01-01.md", edicion(fecha="2027-01-01"))])
+    assert any("«Taller Rojas» ya salió" in f for f in fallas) and any("https://a.cl/uno ya se usó" in f for f in fallas)
+
+
+def test_edicion_vieja_no_sale(tmp_path):
+    assert any("últimos 3 días" in f for f in correr(tmp_path, hoy=date(2027, 1, 20)))
+
+
+ARTICULO = f"""---
+fecha: 2027-01-04
+slug: contesta-pedidos-con-ia
+negocios: Panadería Ñuñoa
+asunto: Contesta pedidos con IA
+resumen: Paso a paso.
+---
+# Contesta pedidos con IA
+
+{RELLENO}
+
+## El caso
+Panadería Ñuñoa ahorra 2 horas al día. [Medio](https://a.cl/uno)
+
+## Paso a paso
+1. Abre la herramienta. {RELLENO}
+2. Pega tu lista. {RELLENO}
+
+## Qué revisar
+{RELLENO * 3}[Precios](https://c.cl/tres)
+"""
+
+
+def _citas(r):
+    r["datos"] = [{"dato": "x", "cita": CASOS[i][3], "url": CASOS[i][2]} for i in (0, 0, 2)]
+
+
+def test_articulo_bueno_pasa(tmp_path):
+    assert correr(tmp_path, texto=ARTICULO, tipo="articulo", cambio=_citas) == []
+
+
+@pytest.mark.parametrize("de,a,motivo", [
+    ("ahorra 2 horas", "ahorra 45% del tiempo", "la cifra 45"),
+    ("slug: contesta-pedidos-con-ia", "slug: ../index", "falta «slug:»"),
+    ("[Precios](https://c.cl/tres)", "", "al menos 2 fuentes"),
+])
+def test_articulo_malo_no_sale(tmp_path, de, a, motivo):
+    assert any(motivo in f for f in correr(tmp_path, texto=ARTICULO.replace(de, a), tipo="articulo", cambio=_citas))
+
+
+def test_construir_articulos(tmp_path):
+    (tmp_path / "textos").mkdir()
+    (tmp_path / "index.html").write_text("a<!--ultimo-articulo--><!--/ultimo-articulo-->b", encoding="utf-8")
+    (tmp_path / "textos" / "2027-01-04.md").write_text(ARTICULO, encoding="utf-8")
+    boletin.construir_articulos(tmp_path / "textos", tmp_path / "articulos")
+    pagina = (tmp_path / "articulos" / "contesta-pedidos-con-ia.html").read_text(encoding="utf-8")
+    assert "<ol><li>Abre la herramienta." in pagina and "form-action 'none'" in pagina
+    assert "contesta-pedidos-con-ia.html" in (tmp_path / "articulos" / "index.html").read_text(encoding="utf-8")
+    assert 'href="articulos/contesta-pedidos-con-ia.html"' in (tmp_path / "index.html").read_text(encoding="utf-8")
+
+
+def test_publicaciones_del_repo_declaran_sus_negocios():
+    raiz = Path(__file__).resolve().parents[1]
+    for ruta in (raiz / "boletin" / "ediciones").glob("*.md"):
+        e = boletin.leer_edicion(ruta)
+        assert len(control.negocios_de(e)) == 3, ruta.name
+        assert all(control.normal(n) in control.normal(e["cuerpo_md"]) for n in control.negocios_de(e)), ruta.name

@@ -1,0 +1,79 @@
+# Publica solo una edición o un artículo cuando el segundo agente sube su revisión a la rama.
+# De la rama toma ÚNICAMENTE el texto y la revisión; el control y el armado son siempre los de main.
+# Para detener todo: crear el archivo boletin/PAUSA en main.
+name: publicar
+
+on:
+  push:
+    branches: ["boletin/20*", "articulo/20*"]
+    paths: ["boletin/revisiones/*.json", "articulos/revisiones/*.json"]
+  workflow_dispatch:
+    inputs:
+      rama:
+        description: "Rama a publicar (ej. boletin/2027-01-04 o articulo/2027-01-07)"
+        required: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RAMA: ${{ inputs.rama || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Traer el texto y la revisión
+        run: |
+          if [[ "$RAMA" =~ ^boletin/([0-9]{4}-[0-9]{2}-[0-9]{2})$ ]]; then
+            TIPO=boletin; F="${BASH_REMATCH[1]}"; TEXTO="boletin/ediciones/$F.md"; REV="boletin/revisiones/$F.json"
+          elif [[ "$RAMA" =~ ^articulo/([0-9]{4}-[0-9]{2}-[0-9]{2})$ ]]; then
+            TIPO=articulo; F="${BASH_REMATCH[1]}"; TEXTO="articulos/textos/$F.md"; REV="articulos/revisiones/$F.json"
+          else
+            echo "Rama no válida"; exit 1
+          fi
+          test ! -e boletin/PAUSA || { echo "En pausa: existe boletin/PAUSA"; exit 1; }
+          test ! -e "$TEXTO" || { echo "$TEXTO ya está publicado"; exit 1; }
+          git fetch --depth 1 origin "refs/heads/$RAMA"
+          for f in "$TEXTO" "$REV"; do
+            # sólo archivos normales: nada de enlaces simbólicos
+            git ls-tree FETCH_HEAD -- "$f" | grep -q '^100644 blob' || { echo "Falta $f en la rama"; exit 1; }
+            mkdir -p "$(dirname "$f")"; git show "FETCH_HEAD:$f" > "$f"
+          done
+          { echo "TIPO=$TIPO"; echo "F=$F"; echo "TEXTO=$TEXTO"; echo "REV=$REV"; } >> "$GITHUB_ENV"
+
+      - name: Control
+        run: |
+          set -o pipefail
+          python3 scripts/control.py "$TIPO" "$TEXTO" --revision "$REV" | tee control.txt
+
+      - name: Armar y probar
+        run: |
+          python3 scripts/boletin.py construir
+          pip install -q pytest
+          python3 -m pytest tests -q -p no:cacheprovider
+
+      - name: Publicar
+        run: |
+          git config user.name "publicador"
+          git config user.email "actions@users.noreply.github.com"
+          git add boletin articulos index.html
+          git commit -m "publica: $TIPO $F"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh pr close "$RAMA" --comment "Publicado: pasó la segunda revisión y el control." || true
+
+      - name: Avisar si no salió
+        if: failure()
+        run: |
+          { echo "**No se publicó.** Motivo:"; echo; cat control.txt 2>/dev/null || echo "Falló antes o después del control: ver $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; } > aviso.md
+          gh pr comment "$RAMA" --body-file aviso.md || cat aviso.md
