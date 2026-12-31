@@ -18,6 +18,7 @@
 <script src="/assets/portada-menu.js" defer></script>
 <script src="/assets/portada.js" defer></script>
 <script src="/assets/escritorio.js" defer></script>
+<script src="/assets/cierre.js" defer></script>
 </head>
 <body>
 
@@ -175,10 +176,10 @@
   </div>
 </section>
 
-<section class="seccion" id="boletin" aria-labelledby="t-boletin">
-  <div>
+<section id="boletin" aria-labelledby="t-boletin">
+  <div class="aviso-boletin">
     <h2 id="t-boletin">IA para pymes, con la fuente a la vista</h2>
-    <p>Tres casos reales de negocios pequeños que ya usan inteligencia artificial, cada lunes, miércoles y viernes. Un agente los busca en todo el mundo y yo reviso cada dato antes de que salga.</p>
+    <p>Cada lunes, miércoles y viernes, tres casos reales de negocios chicos que ya usan inteligencia artificial. Un agente los busca y yo reviso cada dato antes de que salga.</p>
     <form action="https://app.kit.com/forms/10344629/subscriptions" method="post">
       <label for="correo-portada">Tu correo</label>
       <input id="correo-portada" name="email_address" type="email" required autocomplete="email" placeholder="nombre@tunegocio.cl">
@@ -186,17 +187,29 @@
     </form>
     <small>Gratis. Te das de baja cuando quieras.</small>
   </div>
-  <div class="ultima">
+  <div class="diario">
+    <p class="cabezal">La última edición</p>
     <!--ultima-edicion--><p><a href="boletin/2026-12-17.html">Una guía turística, una pastelería y una artesana que trabajan con IA</a></p><!--/ultima-edicion-->
-    <p>Es la última edición. <a href="boletin/">Ver todas las ediciones</a></p>
+    <p class="mas"><a href="boletin/">Ver todas las ediciones</a></p>
   </div>
+  <canvas id="reparto" role="img" aria-label="Calle de Copiapó al amanecer, en pixel art. Claudio reparte el boletín en tres locales, lunes, miércoles y viernes, y cada uno se enciende. El cuarto local es el tuyo y espera el suyo."></canvas>
 </section>
 
 <section id="contacto" aria-labelledby="t-final">
   <div class="carta">
     <h2 id="t-final">Escríbeme</h2>
-    <p>Cuéntame lo que hoy te quita tiempo y te digo si se puede resolver.</p>
-    <a class="ts-button" href="mailto:claudioesteffan@gmail.com">Escribir a claudioesteffan@gmail.com</a>
+    <div class="papel">
+      <label for="mensaje">¿Qué te quita tiempo hoy?</label>
+      <textarea id="mensaje" rows="4" maxlength="600" placeholder="Todas las semanas pierdo horas en…"></textarea>
+      <div class="ideas" role="group" aria-label="Ejemplos para empezar" hidden>
+        <button type="button" data-texto="Hago las cotizaciones a mano y me quitan horas todas las semanas.">Cotizaciones</button>
+        <button type="button" data-texto="Llevo todo en una planilla que sólo entiendo yo.">Planillas</button>
+        <button type="button" data-texto="Anoto los turnos en papel y después los paso en limpio.">Turnos</button>
+        <button type="button" data-texto="Armo a mano el mismo informe todas las semanas.">Informes</button>
+      </div>
+    </div>
+    <a class="ts-button" id="enviar" href="mailto:claudioesteffan@gmail.com">Escribirme por correo</a>
+    <p class="nota">Se abre tu correo con el mensaje listo. Lo leo yo y te digo si se puede resolver. Si prefieres, escribe directo a <a href="mailto:claudioesteffan@gmail.com">claudioesteffan@gmail.com</a>.</p>
     <div class="redes">
       <a href="https://www.linkedin.com/in/coloro1985">LinkedIn</a>
       <a href="https://github.com/Coloro1985">GitHub</a>
@@ -204,10 +217,10 @@
       <a href="https://www.youtube.com/@Coloro1985">YouTube</a>
     </div>
   </div>
-  <picture>
-    <source media="(prefers-reduced-motion: no-preference)" srcset="assets/yo-programando.gif">
-    <img src="assets/yo-programando.jpg" alt="Ilustración en pixel art de Claudio Esteffan programando en su notebook" width="355" height="354" loading="lazy">
-  </picture>
+  <div class="turno-noche">
+    <img src="assets/yo-noche.jpg" alt="Claudio Esteffan en pixel art, de noche, trabajando en su notebook" width="355" height="354" loading="lazy">
+    <canvas id="noche" width="355" height="354" aria-hidden="true" hidden></canvas>
+  </div>
 </section>
 </main>
 
