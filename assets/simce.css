@@ -1,0 +1,57 @@
+/* Informes SIMCE con el mundo de la portada. Se carga después de portada.css y boletin.css */
+.entrada-simce{background:#231c5c;color:#f6f1ff;display:grid;grid-template-columns:7fr 6fr;gap:clamp(2.5rem,5vw,6rem);align-items:center;padding:clamp(3rem,5.5vw,6rem) var(--espacio)}
+.simce h1{font-size:clamp(2.5rem,5vw,5.25rem);line-height:.98;margin-top:1rem}
+.simce h1 em{font-style:normal;color:#ffc07a}
+.bajada{margin-top:1.4rem;font-size:clamp(1.125rem,1.4vw,1.375rem);font-weight:500}
+.simce mark{background:none;color:inherit;font-weight:780}
+.entrada-simce mark{color:#ffc07a}
+.entrada-simce .ts-button{--button-color:#ffa64d;--button-text:#1a1540;margin-top:1.75rem}
+.prueba{background:#f6f1ff;color:#1a1540;padding:clamp(1.25rem,2.6vw,2.5rem)}
+.prueba h2{font-size:clamp(1.5rem,2.3vw,2.125rem);line-height:1.1}
+.prueba>p{margin-top:.6rem}
+.cambiar{display:grid;grid-template-columns:1fr 1fr;margin:1.4rem 0;background:#dcd5f0;padding:4px}
+.cambiar button{min-height:48px;padding:.5rem .75rem;border:0;background:none;color:#1a1540;font:650 1rem/1.2 inherit;font-family:inherit;cursor:pointer}
+.cambiar button[aria-pressed="true"]{background:#1a1540;color:#fff}
+.cambiar button:focus-visible{outline:3px solid #a83a10;outline-offset:2px}
+.medida{display:grid;grid-template-columns:6.5rem 1fr 3.5rem;align-items:center;gap:.2rem .75rem;margin-bottom:.9rem;font-weight:600}
+.riel{height:26px;background:#dcd5f0}
+.relleno{display:block;height:100%;background:#8e82b8;transition:width .45s steps(9),background-color .45s}
+.corregido .relleno{background:#1f7a5c}
+.valor{text-align:right;font-weight:780;font-variant-numeric:tabular-nums}
+.rindieron{grid-column:2/4;font-size:1rem;font-weight:450}
+.prueba>.nota{font-size:clamp(1.25rem,1.7vw,1.6rem);font-weight:740;line-height:1.2;color:#a83a10;min-height:2.4em;margin-top:1.2rem}
+.aviso,.leyenda{font-size:1rem}
+.simce main>section:not(.entrada-simce){padding:clamp(3.5rem,6.6vw,7rem) var(--espacio)}
+.simce main>section:not(.entrada-simce)>h2,.recibes>div:first-child>h2{font-size:clamp(2.25rem,4.6vw,4.5rem)}
+.claro{background:var(--sol);color:var(--sol-texto);display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,3vw,2.5rem) clamp(2rem,5vw,6rem)}
+.claro h2{grid-column:1/-1;max-width:18ch}
+.claro strong{display:block;font-size:clamp(1.3rem,1.9vw,1.75rem);font-weight:780;line-height:1.15;margin-bottom:.6rem}
+.recibes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2.5rem,5vw,6rem);align-items:start}
+.recibes ul{margin-top:1.75rem;border-top:2px solid var(--ink)}
+.recibes li{padding:1.1rem 0;border-bottom:2px solid var(--ink)}
+.recibes li strong,.etapas strong{display:block;font-size:1.3rem;font-weight:740;line-height:1.2;margin-bottom:.3rem}
+.recibes .prueba{background:var(--paper-2);color:var(--ink)}
+.fila-nino{display:grid;grid-template-columns:5.5rem 1fr 3rem;gap:.6rem;align-items:center;margin-top:1rem;font-weight:560}
+.fila-nino>span:first-child{white-space:nowrap}
+.tramo{position:relative;height:16px}
+.tramo i{position:absolute;top:6px;height:4px;background:currentColor}
+.tramo b{position:absolute;top:0;width:16px;height:16px;margin-left:-8px;border:4px solid var(--ink);background:var(--paper-2)}
+.tramo b.fin{background:var(--ink)}
+.sube,.baja{text-align:right;font-weight:780;font-variant-numeric:tabular-nums}
+.sube{color:#14664a}.baja{color:var(--acento)}
+@media (prefers-color-scheme:dark){:root:not([data-tema="claro"]) .sube{color:#74dba6}}
+:root[data-tema="oscuro"] .sube{color:#74dba6}
+.leyenda{margin-top:1.4rem!important}
+.simce main>section[aria-labelledby="t-como"]{background:var(--paper-2)}
+.etapas{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,4vw,4.5rem);margin-top:clamp(2rem,3.5vw,3.5rem)}
+.etapas img{width:96px;height:96px;object-fit:contain;object-position:0 100%;margin-bottom:1.1rem}
+.quien{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,6rem)}
+.quien h2{font-size:clamp(1.75rem,3vw,2.75rem)}
+.quien p{margin-top:1rem}
+.final{background:#231c5c;color:#f6f1ff}
+.final h2{color:#ffc07a}
+.final p{margin-top:1.2rem;font-size:clamp(1.125rem,1.4vw,1.375rem)}
+.final .ts-button{--button-color:#ffa64d;--button-text:#1a1540;margin-top:1.75rem}
+@media (max-width:900px){.entrada-simce,.claro,.recibes,.quien{grid-template-columns:1fr}.etapas{grid-template-columns:1fr}}
+@media (max-width:420px){.medida{grid-template-columns:5.6rem 1fr 3rem}.fila-nino{grid-template-columns:5.2rem 1fr 2.6rem}}
+@media (prefers-reduced-motion:reduce){.relleno{transition:none}}

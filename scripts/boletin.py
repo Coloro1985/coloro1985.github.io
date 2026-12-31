@@ -371,7 +371,7 @@ def construir_articulos(textos_dir: Path, salida_dir: Path) -> list[dict]:
     lista = f'<ul class="lista">\n{items}\n</ul>' if arts else "<p>El primero sale pronto.</p>"
     (salida_dir / "index.html").write_text(
         _pagina("Artículos · Claudio Esteffan", BAJADA_ARTICULOS,
-                f'<div class="titular"><h1>Artículos</h1><p>{BAJADA_ARTICULOS}</p></div>\n<section class="archivo">{lista}</section>\n{QUIEN}', seccion="articulos"), encoding="utf-8")
+                f'<div class="titular ancho"><h1>Artículos</h1><p>{BAJADA_ARTICULOS}</p></div>\n<section class="archivo">{lista}</section>\n{QUIEN}', seccion="articulos"), encoding="utf-8")
     raiz = salida_dir.resolve().parent / "index.html"
     if arts and raiz.exists():
         nuevo = (f'<!--ultimo-articulo--><p class="mas">Artículo de la semana: <a href="articulos/{arts[0]["slug"]}.html">'

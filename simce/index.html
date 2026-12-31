@@ -6,28 +6,39 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Informes SIMCE para colegios</title>
+<meta name="description" content="Me mandas las planillas de tus ensayos SIMCE y te devuelvo un informe en PDF para la UTP, curso por curso y niño por niño.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="description" content="Me mandas las planillas de tus ensayos SIMCE y te devuelvo un informe en PDF para la UTP, curso por curso y niño por niño.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/sitio.css">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/portada.css">
+<link rel="stylesheet" href="/assets/boletin.css">
+<link rel="stylesheet" href="/assets/simce.css">
 <script src="/assets/tema.js"></script>
+<script src="/assets/portada-menu.js" defer></script>
+<script src="/assets/cierre.js" defer></script>
 </head>
-<body class="simce">
-<header class="cab"><div class="ancho"><a class="marca" href="/"><i></i>Claudio Esteffan</a>
-<nav aria-label="Sitio"><a href="/boletin/">Boletín</a><a href="/videos/">Videos</a><a href="/#apps">Apps</a><a href="/#contacto">Escríbeme</a><button class="tema" type="button" aria-label="Cambiar a modo oscuro">☾</button></nav></div></header>
-<div class="pagina">
-
-<header class="portada">
+<body class="bol simce">
+<header class="barra">
+  <nav data-ts-menu="Menú" aria-label="Principal">
+    <a rel="home" href="/"><i class="cara" aria-hidden="true"></i>Claudio Esteffan</a>
+    <a href="/#apps">Apps</a>
+    <a href="/boletin/">Boletín</a>
+    <a href="/articulos/">Artículos</a>
+    <a href="/videos/">Videos</a>
+    <a href="/#contacto">Escríbeme</a>
+  </nav>
+  <button class="tema" type="button" aria-label="Cambiar a modo oscuro">☾</button>
+</header>
+<main>
+<section class="entrada-simce">
   <div>
-    <p class="eyebrow">Informes para colegios</p>
+    <p class="fecha">Informes para colegios</p>
     <h1>Tus ensayos SIMCE, explicados <em>curso por curso y niño por niño</em></h1>
     <p class="bajada">Me mandas las planillas de Excel y te devuelvo un informe en PDF para la UTP: qué avanzó, qué no, qué alumnos necesitan apoyo y qué hacer antes de la prueba.</p>
     <p class="bajada"><mark>El informe de tu primer curso es gratis.</mark></p>
-    <a class="boton" href="mailto:claudioesteffan@gmail.com?subject=Informe%20SIMCE%20para%20mi%20colegio">Escribir a claudioesteffan@gmail.com</a>
+    <a class="ts-button" href="mailto:claudioesteffan@gmail.com?subject=Informe%20SIMCE%20para%20mi%20colegio">Escribir a claudioesteffan@gmail.com</a>
   </div>
 
   <aside class="prueba" id="prueba" aria-labelledby="prueba-titulo">
@@ -38,14 +49,14 @@
       <button type="button" id="b-real" aria-pressed="true">Sólo quienes rindieron</button>
     </div>
     <div id="barras" class="corregido">
-      <div class="barra"><span>Diagnóstico</span><span class="riel"><span class="relleno" data-p="58" data-r="58"></span></span><span class="valor"></span><span class="rindieron">Rindieron 30 de 30</span></div>
-      <div class="barra"><span>Ensayo 3</span><span class="riel"><span class="relleno" data-p="58" data-r="62"></span></span><span class="valor"></span><span class="rindieron">Rindieron 28 de 30</span></div>
-      <div class="barra"><span>Ensayo 4</span><span class="riel"><span class="relleno" data-p="51" data-r="66"></span></span><span class="valor"></span><span class="rindieron">Rindieron 23 de 30</span></div>
+      <div class="medida"><span>Diagnóstico</span><span class="riel"><span class="relleno" data-p="58" data-r="58"></span></span><span class="valor"></span><span class="rindieron">Rindieron 30 de 30</span></div>
+      <div class="medida"><span>Ensayo 3</span><span class="riel"><span class="relleno" data-p="58" data-r="62"></span></span><span class="valor"></span><span class="rindieron">Rindieron 28 de 30</span></div>
+      <div class="medida"><span>Ensayo 4</span><span class="riel"><span class="relleno" data-p="51" data-r="66"></span></span><span class="valor"></span><span class="rindieron">Rindieron 23 de 30</span></div>
     </div>
     <p class="nota" id="nota" aria-live="polite"></p>
     <p class="aviso">Ejemplo con datos inventados.</p>
   </aside>
-</header>
+</section>
 
 <section class="claro" aria-labelledby="t-por-que">
   <h2 id="t-por-que">Dos errores que cambian lo que crees de tu curso</h2>
@@ -63,7 +74,7 @@
       <li><strong>Recomendaciones para la UTP</strong>Qué reforzar y cómo, escrito como un colega le explica a otro.</li>
     </ul>
   </div>
-  <div class="prueba" style="box-shadow:none">
+  <div class="prueba">
     <h2>Una fila por niño</h2>
     <p>Del primer ensayo (punto vacío) al último (punto lleno), de quien más sube a quien más baja.</p>
     <div class="fila-nino"><span>Alumno A</span><span class="tramo"><i style="left:30%;width:42%"></i><b style="left:30%"></b><b class="fin" style="left:72%"></b></span><span class="sube">+21</span></div>
@@ -77,10 +88,10 @@
 
 <section aria-labelledby="t-como">
   <h2 id="t-como">Cómo funciona</h2>
-  <ol class="pasos">
-    <li><strong>Me mandas tus planillas</strong>Las de cada ensayo, por curso, y la tabla de especificaciones si la tienes.</li>
-    <li><strong>Revisamos la nómina</strong>Te pregunto quién se retiró y quién llegó. Así cada cifra parte de la lista real.</li>
-    <li><strong>Recibes el informe en PDF</strong>Listo para leerlo en la reunión de profesores, sin tener que explicar fórmulas.</li>
+  <ol class="etapas">
+    <li><img class="pix" src="/assets/pix/portapapeles.png" alt="" loading="lazy"><strong>Me mandas tus planillas</strong>Las de cada ensayo, por curso, y la tabla de especificaciones si la tienes.</li>
+    <li><img class="pix" src="/assets/pix/lupa.png" alt="" loading="lazy"><strong>Revisamos la nómina</strong>Te pregunto quién se retiró y quién llegó. Así cada cifra parte de la lista real.</li>
+    <li><img class="pix" src="/assets/pix/libro.png" alt="" loading="lazy"><strong>Recibes el informe en PDF</strong>Listo para leerlo en la reunión de profesores, sin tener que explicar fórmulas.</li>
   </ol>
 </section>
 
@@ -99,12 +110,10 @@
 <section class="final" aria-labelledby="t-final">
   <h2 id="t-final">Prueba con un curso, sin costo</h2>
   <p>Me mandas las planillas de un curso y te entrego su informe gratis. Si le sirve a tu UTP, conversamos sobre los demás cursos y te digo cuánto cuesta.</p>
-  <a class="boton" href="mailto:claudioesteffan@gmail.com?subject=Informe%20SIMCE%20para%20mi%20colegio">Escribir a claudioesteffan@gmail.com</a>
+  <a class="ts-button" href="mailto:claudioesteffan@gmail.com?subject=Informe%20SIMCE%20para%20mi%20colegio">Escribir a claudioesteffan@gmail.com</a>
 </section>
-
-<footer><a href="../">Claudio Esteffan</a>. Informes SIMCE para colegios de Chile.</footer>
-</div>
-
+</main>
+<footer><i class="festejo" aria-hidden="true"></i><p>Hago apps y programas a medida para negocios pequeños. Si algo de esto te sirve y no sabes por dónde partir, <a href="https://coloro1985.github.io/#t-final">escríbeme</a>. <a href="/creditos.html">Créditos del pixel art</a></p></footer>
 <script>
 (function () {
   var barras = document.getElementById('barras');
@@ -119,7 +128,7 @@
     barras.classList.toggle('corregido', modo === 'r');
     bPlanilla.setAttribute('aria-pressed', String(modo === 'p'));
     bReal.setAttribute('aria-pressed', String(modo === 'r'));
-    barras.querySelectorAll('.barra').forEach(function (f) {
+    barras.querySelectorAll('.medida').forEach(function (f) {
       var r = f.querySelector('.relleno');
       var v = r.dataset[modo];
       r.style.width = v + '%';

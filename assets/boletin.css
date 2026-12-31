@@ -90,3 +90,15 @@
   .lista li{grid-template-columns:1fr}
   .autor{grid-template-columns:1fr}
 }
+/* Títulos que encabezan una lista a todo el ancho */
+.titular.ancho{padding-bottom:clamp(3rem,5vw,5rem)}
+.titular.ancho>*{max-width:none;margin-inline:0}
+.titular.ancho p{max-width:44ch}
+/* Páginas cortas: el pie queda abajo */
+.bol{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.bol>main{flex:1 0 auto;min-width:0}
+/* Créditos */
+.creditos ul{list-style:none;padding:0}
+.creditos li{padding:1.1rem 0;border-top:2px solid var(--paper-2);overflow-wrap:anywhere}
+.creditos li+li{margin-top:0}
+.creditos small{display:block;font-size:1rem;margin-top:.3rem}
