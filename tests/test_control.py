@@ -26,7 +26,7 @@ CASOS = [
 
 def edicion(casos=CASOS, fecha="2027-01-04"):
     cuerpo = "\n\n".join(
-        f"## {n}. Caso {t}\n{x} {RELLENO}[Medio, enero de 2027]({u})\n\n**Qué harías tú:** prueba con 99 productos."
+        f"## {n}. Caso {t}\n{x} {RELLENO}[Medio, enero de 2027]({u})\n\n**Qué harías tú:** prueba con 9 productos durante 10 minutos."
         for n, (t, x, u, _) in enumerate(casos, 1))
     return (f"---\nfecha: {fecha}\nnegocios: {'; '.join(c[0] for c in casos)}\nasunto: Tres casos\nresumen: Tres.\n---\n"
             f"# Tres casos\n\nHoy, tres negocios.\n\n{cuerpo}\n")
@@ -102,8 +102,12 @@ def test_negocio_y_fuente_repetidos_no_salen(tmp_path):
     ("asunto: Tres casos", "asunto: Gana 700 clientes", "asunto: la cifra 700"),
     ("resumen: Tres.", "resumen: Ahorra 40 horas.", "resumen: la cifra 40"),
     ("[Medio, enero de 2027](https://a.cl/uno)", "[vende 500% más](https://a.cl/uno)", "caso 1: la cifra 500"),
-    ("prueba con 99 productos.", "Taller Rojas facturó 80.000.000 y despidió a 7 personas.", "el consejo habla de un negocio"),
-    ("prueba con 99 productos.", "vas a vender 80% más.", "consejo: la cifra 80"),
+    ("prueba con 9 productos durante 10 minutos.", "Taller Rojas facturó 80.000.000 y despidió a 7 personas.", "el consejo habla de un negocio"),
+    ("prueba con 9 productos durante 10 minutos.", "vas a vender 80% más.", "consejo: la cifra 80"),
+    ("prueba con 9 productos durante 10 minutos.", "ahorrarás 40 horas.", "consejo: la cifra 40"),
+    ("prueba con 9 productos durante 10 minutos.", "ganarás 90 pacientes.", "consejo: la cifra 90"),
+    ("prueba con 9 productos durante 10 minutos.", "harás 30 Mil ventas.", "consejo: la cifra 30000"),
+    ("[Medio, enero de 2027](https://a.cl/uno)", "[clientes llegaron a 2090](https://a.cl/uno)", "caso 1: la cifra 2090"),
     ("ahorra 2 horas.", "gana noventa millones.", "habla de millones"),
 ])
 def test_ataques_del_verificador_no_salen(tmp_path, de, a, motivo):
@@ -123,6 +127,19 @@ def test_no_rechaza_lo_normal():
     assert control.numeros("20 mil") == control.numeros("20.000") == {"20000"}
     assert not control.PROHIBIDAS.search("hazlo sin dudar")
     assert not control._mismo("Panadería Ñuñoa", "Panadería Sur")
+    assert not control._mismo("Café Central", "Central")
+    assert control._mismo("Taller Rojas", "TallerRojas")
+    yt = "https://www.youtube.com/watch?v="
+    assert control._clave_url(yt + "aaa") != control._clave_url(yt + "bbb")
+    assert control._clave_url("https://m.a.cl:443/x/?utm_source=z") == control._clave_url("http://a.cl/x")
+
+
+@pytest.mark.parametrize("de,a", [
+    ("[Medio, enero de 2027]", "[Medio, 3 de marzo de 2026]"), ("[Medio, enero de 2027]", "[Medio (2026)]"),
+    ("Hoy, tres negocios.", "Hoy, 3 negocios."), ("# Tres casos", "# 3 casos"),
+])
+def test_edicion_normal_no_se_rechaza(tmp_path, de, a):
+    assert correr(tmp_path, texto=edicion().replace(de, a)) == []
 
 
 def test_edicion_vieja_no_sale(tmp_path):
@@ -165,6 +182,8 @@ def test_articulo_bueno_pasa(tmp_path):
     ("ahorra 2 horas", "ahorra 45% del tiempo", "la cifra 45"),
     ("ahorra 2 horas", "sumó 80 clientes en 14 días", "la cifra 14"),
     ("# Contesta pedidos con IA", "# Gana $9.000.000 al mes", "titulo: la cifra 9000000"),
+    ("## El caso", "**Qué harías tú:** ganar 900 clientes y $800.\n\n## El caso", "entrada: la cifra 900"),
+    ("1. Abre la herramienta.", "1. Ahorrarás 40 horas.", "la cifra 40"),
     ("1. Abre la herramienta.", "1. Panadería Ñuñoa creció 10 veces.", "la cifra 10"),
     ("slug: contesta-pedidos-con-ia", "slug: ../index", "falta «slug:»"),
     ("[Precios](https://c.cl/tres)", "", "al menos 2 fuentes"),

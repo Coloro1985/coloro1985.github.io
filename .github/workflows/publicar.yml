@@ -47,7 +47,8 @@ jobs:
           git fetch --depth 50 origin "refs/heads/$RAMA"
           # El texto y la revisión llegan en commits distintos: quien escribe no se revisa en el mismo paso
           CT=$(git log -1 --format=%H FETCH_HEAD -- "$TEXTO"); CR=$(git log -1 --format=%H FETCH_HEAD -- "$REV")
-          test -n "$CR" -a "$CT" != "$CR" || { echo "- el texto y la revisión vienen en el mismo commit" | tee control.txt; exit 1; }
+          test -n "$CR" || { echo "- falta la segunda revisión" | tee control.txt; exit 1; }
+          test "$CT" != "$CR" || { echo "- el texto y la revisión vienen en el mismo commit" | tee control.txt; exit 1; }
           for f in "$TEXTO" "$REV"; do
             # sólo archivos normales: nada de enlaces simbólicos
             git ls-tree FETCH_HEAD -- "$f" | grep -q '^100644 blob' || { echo "Falta $f en la rama"; exit 1; }

@@ -17,6 +17,7 @@ import re
 import sys
 import unicodedata
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import date, datetime
 from html.parser import HTMLParser
@@ -48,7 +49,7 @@ def normal(texto: str) -> str:
 
 def numeros(texto: str) -> set[str]:
     # «20 mil» y «20.000» son la misma cifra
-    texto = re.sub(r"\b(\d{1,3}) mil\b", lambda m: m.group(1) + "000", texto)
+    texto = re.sub(r"\b(\d{1,3}) mil\b", lambda m: m.group(1) + "000", texto, flags=re.I)
     salida = set()
     for n in _NUM.findall(texto):
         if re.fullmatch(r"\d{1,3}(?:[.,]\d{3})+", n):
@@ -110,27 +111,42 @@ def secciones(cuerpo: str) -> tuple[str, list[str]]:
     return trozos[0], trozos[1:]
 
 
-def _parrafos(texto: str) -> tuple[str, str]:
-    """(lo que afirma, lo que aconseja). Se quita el número del subtítulo y de las listas."""
+def _parrafos(texto: str) -> tuple[str, str, str]:
+    """(lo que afirma, lo que aconseja, las guías). Se quita el número del subtítulo y de las listas."""
     texto = re.sub(r"^\d+\.\s+", "", texto, flags=re.M)
-    hechos, consejos = [], []
+    hechos, consejos, guias = [], [], []
     for p in re.split(r"\n\s*\n", texto):
-        (consejos if p.lstrip().startswith("**Qué harías tú:**") else hechos).append(p)
-    return "\n\n".join(hechos), "\n\n".join(consejos)
+        inicio = p.lstrip()
+        (consejos if inicio.startswith("**Qué harías tú:**") else guias if inicio.startswith("**Para profundizar") else hechos).append(p)
+    return "\n\n".join(hechos), "\n\n".join(consejos), "\n\n".join(guias)
+
+
+_FECHA_MEDIO = re.compile(
+    r"(?:\b\d{1,2} de )?\b(?:" + "|".join(boletin.MESES) + r")(?: de)? 20\d\d$|\(20\d\d\)$", re.I)
 
 
 def _sin_fechas(texto: str) -> str:
-    """Deja el texto visible de los enlaces; sólo perdona el año de «Medio, mes de AAAA»."""
-    return _LINK.sub(lambda m: re.sub(r"\b20\d\d$", "", m.group(1).strip()), texto)
+    """Deja el texto visible de los enlaces; sólo perdona la fecha del medio: «mes de AAAA» o «(AAAA)» al final."""
+    return _LINK.sub(lambda m: _FECHA_MEDIO.sub("", m.group(1).strip()), texto)
+
+
+def _sin_conteo(texto: str) -> str:
+    """«Hoy, 3 negocios» cuenta los casos de la edición, no afirma nada de la fuente."""
+    return re.sub(r"\b[123] (?:negocios?|casos?|pymes?|tareas?|empresas?)\b", "", texto, flags=re.I)
+
+
+_SUELTO = re.compile(
+    r"\s(?:minutos?|días?|semanas?|versiones|ideas|preguntas|productos|fotos|opciones|ejemplos|pasos|líneas|palabras|filas|"
+    r"columnas|mensajes|correos|frases|títulos|pruebas|veces al (?:día|mes|año))\b", re.I)
 
 
 def _serias(texto: str) -> set[str]:
-    """En consejos y pasos se permiten números sueltos («cinco versiones», «10 minutos»), no plata, porcentajes ni cifras grandes."""
+    """En consejos y pasos sólo se permite un número chico delante de algo que la persona va a hacer («10 minutos», «5 versiones»)."""
     salida = set()
-    for m in re.finditer(r"\d+(?:[.,]\d+)*(?: mil\b)?", texto):
-        antes, despues = texto[max(0, m.start() - 5):m.start()], texto[m.end():m.end() + 14]
-        grande = "mil" in m.group() or len(re.sub(r"\D", "", m.group())) >= 3
-        if grande or re.search(r"[$€]|USD|CLP", antes) or re.match(r"\s?(?:%|€|por ciento|pesos|dólares|euros|veces|clientes|ventas|personas)", despues):
+    for m in re.finditer(r"\d+(?:[.,]\d+)*(?: mil\b)?", texto, re.I):
+        chico = re.fullmatch(r"\d{1,2}", m.group())
+        plata = re.search(r"[$€]\s?$", texto[:m.start()])
+        if not chico or plata or not _SUELTO.match(texto[m.end():]):
             salida |= numeros(m.group())
     return salida
 
@@ -142,8 +158,11 @@ def _magnitudes(texto: str, fuente: str) -> list[str]:
 
 
 def _clave_url(u: str) -> str:
-    u = re.sub(r"^https?://(?:www\.)?", "", u.split("#")[0].split("?")[0].lower())
-    return u.rstrip("/")
+    x = urllib.parse.urlsplit(u.lower())
+    host = re.sub(r"^(?:www|m|amp)\.", "", x.hostname or "")
+    util = sorted((k, v) for k, v in urllib.parse.parse_qsl(x.query)
+                  if not k.startswith("utm") and k not in ("fbclid", "gclid", "ref", "amp", "output"))
+    return f"{host}{x.path.rstrip('/')}?{urllib.parse.urlencode(util)}"
 
 
 def _clave_negocio(n: str) -> frozenset[str]:
@@ -154,7 +173,9 @@ def _clave_negocio(n: str) -> frozenset[str]:
 
 def _mismo(a: str, b: str) -> bool:
     x, y = _clave_negocio(a), _clave_negocio(b)
-    return x <= y or y <= x
+    if x == y or "".join(sorted(x)) == "".join(sorted(y)) or normal(a).replace(" ", "") == normal(b).replace(" ", ""):
+        return True
+    return min(len(x), len(y)) >= 2 and (x <= y or y <= x)
 
 
 def negocios_de(e: dict) -> list[str]:
@@ -230,10 +251,10 @@ def controlar(tipo: str, ruta: Path, revision: dict | None, publicados: Path, ho
 
     # Lo que más se ve: título, asunto y resumen
     for campo in ("titulo", "asunto", "resumen"):
-        contra(campo, e[campo], union, numeros(e[campo]))
+        contra(campo, e[campo], union, numeros(_sin_conteo(e[campo])))
     if tipo == "boletin":
-        hechos, consejos = _parrafos(_sin_fechas(entrada))
-        contra("entrada", hechos + consejos, union, numeros(hechos + " " + consejos))
+        inicio = _sin_conteo(_sin_fechas(entrada))
+        contra("entrada", inicio, union, numeros(inicio))
         for n, parte in enumerate(partes, 1):
             propias = [u for _, u in _LINK.findall("\n\n".join(
                 p for p in re.split(r"\n\s*\n", parte) if not p.lstrip().startswith("**Para profundizar")))]
@@ -242,7 +263,8 @@ def controlar(tipo: str, ruta: Path, revision: dict | None, publicados: Path, ho
                 continue
             texto = " ".join(paginas[u] for u in propias)
             nombre = negocios[n - 1] if n <= len(negocios) else ""
-            hechos, consejos = _parrafos(_sin_fechas(parte))
+            hechos, consejos, guias = _parrafos(_sin_fechas(parte))
+            contra(f"caso {n}, para profundizar", guias, union, numeros(guias))
             if nombre and normal(nombre) not in normal(hechos):
                 fallas.append(f"caso {n}: el texto no nombra a «{nombre}»")
             if any(normal(x) in normal(consejos) for x in negocios):
@@ -256,7 +278,7 @@ def controlar(tipo: str, ruta: Path, revision: dict | None, publicados: Path, ho
     else:
         if negocios and not any(normal(negocios[0]) in normal(t) for t in paginas.values()):
             fallas.append(f"ninguna fuente nombra a «{negocios[0]}»")
-        contra("entrada", _sin_fechas(entrada), union, numeros(_parrafos(_sin_fechas(entrada))[0]))
+        contra("entrada", _sin_fechas(entrada), union, numeros(_sin_fechas(entrada)))
         for parte in partes:
             nombre_sec = parte.splitlines()[0].strip()
             limpio = "\n\n".join(_parrafos(_sin_fechas(parte)))
