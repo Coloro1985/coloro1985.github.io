@@ -45,7 +45,7 @@ Dueñas y dueños de negocios pequeños en Chile: almacenes, talleres, peluquer�
    ## 3. …
    ```
 
-   Cifras: escríbelas como en la fuente. No conviertas monedas ni calcules porcentajes: el control busca cada cifra en la página enlazada.
+   Cifras: escríbelas como en la fuente. No conviertas monedas ni calcules porcentajes: el control busca cada cifra en la página enlazada, también las del título, el asunto y el resumen. En «Qué harías tú» no nombres al negocio ni pongas plata, porcentajes o cifras grandes.
 
    Estilo: español de Chile, tuteo, frases cortas, verbos concretos. Sin «revolucionar», «potenciar», «en la era de», «sin duda», guiones largos ni listas de adjetivos. Entretenido por lo concreto, no por el tono. Entre 350 y 600 palabras en total.
 6. **Construir y probar.**

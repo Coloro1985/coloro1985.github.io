@@ -61,8 +61,8 @@ def test_edicion_buena_pasa(tmp_path):
     (lambda r: r.update(sha256="0"), "cambió después"),
     (lambda r: r["datos"][0].update(cita="una frase inventada que nadie dijo"), "no está en https://a.cl/uno"),
     (lambda r: r["datos"][0].update(url="https://otra.cl/x"), "no está en el texto"),
-    (lambda r: r.update(datos=r["datos"][:2]), "menos de 3"),
-    (lambda r: r.update(datos="todo bien"), "menos de 3"),
+    (lambda r: r.update(datos=r["datos"][:2]), "menos de 3 citas"),
+    (lambda r: r.update(datos="todo bien"), "menos de 3 citas"),
 ])
 def test_revision_mala_no_sale(tmp_path, cambio, motivo):
     assert any(motivo in f for f in correr(tmp_path, cambio=cambio))
@@ -97,6 +97,34 @@ def test_negocio_y_fuente_repetidos_no_salen(tmp_path):
     assert any("«Taller Rojas» ya salió" in f for f in fallas) and any("https://a.cl/uno ya se usó" in f for f in fallas)
 
 
+@pytest.mark.parametrize("de,a,motivo", [
+    ("# Tres casos", "# Vende 900% más y gana $50.000.000", "titulo: la cifra 900"),
+    ("asunto: Tres casos", "asunto: Gana 700 clientes", "asunto: la cifra 700"),
+    ("resumen: Tres.", "resumen: Ahorra 40 horas.", "resumen: la cifra 40"),
+    ("[Medio, enero de 2027](https://a.cl/uno)", "[vende 500% más](https://a.cl/uno)", "caso 1: la cifra 500"),
+    ("prueba con 99 productos.", "Taller Rojas facturó 80.000.000 y despidió a 7 personas.", "el consejo habla de un negocio"),
+    ("prueba con 99 productos.", "vas a vender 80% más.", "consejo: la cifra 80"),
+    ("ahorra 2 horas.", "gana noventa millones.", "habla de millones"),
+])
+def test_ataques_del_verificador_no_salen(tmp_path, de, a, motivo):
+    assert de in edicion()
+    assert any(motivo in f for f in correr(tmp_path, texto=edicion().replace(de, a)))
+
+
+def test_repetidos_disfrazados_no_salen(tmp_path):
+    previa = (edicion(fecha="2027-01-01").replace("Taller Rojas", "Talleres Rojas").replace("Contadora Sur", "La Contadora Sur SpA")
+              .replace("https://a.cl/uno", "http://www.a.cl/uno/?utm=x#p"))
+    fallas = correr(tmp_path, previas=[("2027-01-01.md", previa)])
+    assert any("«Taller Rojas» ya" in f for f in fallas) and any("«Contadora Sur» ya" in f for f in fallas)
+    assert any("https://a.cl/uno ya se usó" in f for f in fallas)
+
+
+def test_no_rechaza_lo_normal():
+    assert control.numeros("20 mil") == control.numeros("20.000") == {"20000"}
+    assert not control.PROHIBIDAS.search("hazlo sin dudar")
+    assert not control._mismo("Panadería Ñuñoa", "Panadería Sur")
+
+
 def test_edicion_vieja_no_sale(tmp_path):
     assert any("últimos 3 días" in f for f in correr(tmp_path, hoy=date(2027, 1, 20)))
 
@@ -125,7 +153,8 @@ Panadería Ñuñoa ahorra 2 horas al día. [Medio](https://a.cl/uno)
 
 
 def _citas(r):
-    r["datos"] = [{"dato": "x", "cita": CASOS[i][3], "url": CASOS[i][2]} for i in (0, 0, 2)]
+    r["datos"] = [{"dato": "x", "cita": CASOS[i][3], "url": CASOS[i][2]} for i in (0, 2)]
+    r["datos"].append({"dato": "x", "cita": "cuenta su dueña Ana Pérez", "url": CASOS[0][2]})
 
 
 def test_articulo_bueno_pasa(tmp_path):
@@ -134,6 +163,9 @@ def test_articulo_bueno_pasa(tmp_path):
 
 @pytest.mark.parametrize("de,a,motivo", [
     ("ahorra 2 horas", "ahorra 45% del tiempo", "la cifra 45"),
+    ("ahorra 2 horas", "sumó 80 clientes en 14 días", "la cifra 14"),
+    ("# Contesta pedidos con IA", "# Gana $9.000.000 al mes", "titulo: la cifra 9000000"),
+    ("1. Abre la herramienta.", "1. Panadería Ñuñoa creció 10 veces.", "la cifra 10"),
     ("slug: contesta-pedidos-con-ia", "slug: ../index", "falta «slug:»"),
     ("[Precios](https://c.cl/tres)", "", "al menos 2 fuentes"),
 ])
