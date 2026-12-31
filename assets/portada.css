@@ -614,4 +614,4 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   .barra nav{flex-wrap:wrap;height:auto}
 }
 /* Entre celular y computador el menú de la portada deja sólo lo que lleva a otra parte */
-@media (min-width:761px) and (max-width:1000px){.barra nav>a[href="#proceso"],.barra nav>a[href="#quien"]{display:none}}
+@media (min-width:761px) and (max-width:1000px){.barra nav[data-ts-menu] a:is([href="#proceso"],[href="#quien"]){display:none}}
