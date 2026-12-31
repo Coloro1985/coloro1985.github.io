@@ -1,0 +1,58 @@
+{
+  "archivo": "articulos/textos/2026-12-31.md",
+  "sha256": "8baaa67a1f2850f3c811055ca8481bc5d79e45125daea9a68709306b8496728a",
+  "veredicto": "aprobado",
+  "datos": [
+    {
+      "dato": "Josefina Pizarro y Jo Ceramic, joyas de cerámica, Quilicura",
+      "cita": "Josefina Pizarro y su emprendimiento de artesanía y joyas de cerámica",
+      "url": "https://blog.google/intl/es-419/actualizaciones-de-producto/informacion/la-artesana-que-llevo-sus-joyas-a-la-ny-fashion-week-con-la-ayuda-de-la-ia"
+    },
+    {
+      "dato": "Emprendedoras Conectadas entrega habilidades digitales",
+      "cita": "Su objetivo es entregar habilidades digitales (en marketing digital, venta online y educación financiera)",
+      "url": "https://blog.google/intl/es-419/actualizaciones-de-producto/informacion/la-artesana-que-llevo-sus-joyas-a-la-ny-fashion-week-con-la-ayuda-de-la-ia"
+    },
+    {
+      "dato": "Para postular a un fondo le contaba todo a la IA y le pedía resumir y mejorar",
+      "cita": "le contaba todo a la IA, con detalles, y luego le pedía que lo resumiera y lo dejara en una mejor versión",
+      "url": "https://blog.google/intl/es-419/actualizaciones-de-producto/informacion/la-artesana-que-llevo-sus-joyas-a-la-ny-fashion-week-con-la-ayuda-de-la-ia"
+    },
+    {
+      "dato": "Luego le pidió ayuda con estrategia de posicionamiento",
+      "cita": "como que me ayude a diseñar una estrategia para posicionar mejor mi emprendimiento",
+      "url": "https://blog.google/intl/es-419/actualizaciones-de-producto/informacion/la-artesana-que-llevo-sus-joyas-a-la-ny-fashion-week-con-la-ayuda-de-la-ia"
+    },
+    {
+      "dato": "Sin cuenta hay funciones; para guardar historial se necesita Cuenta de Google",
+      "cita": "Para usar funciones adicionales o guardar tu historial de Gemini, debes acceder con una Cuenta de Google.",
+      "url": "https://support.google.com/gemini/answer/13278668?hl=es-419"
+    },
+    {
+      "dato": "Existe app web y app para móviles",
+      "cita": "también puedes usar la app de Gemini para dispositivos móviles",
+      "url": "https://support.google.com/gemini/answer/13278668?hl=es-419"
+    },
+    {
+      "dato": "Máximo de 10 archivos por instrucción",
+      "cita": "Puedes agregar hasta 10 archivos (con sujeción a disponibilidad) de cualquier tipo de archivo compatible en la misma instrucción",
+      "url": "https://support.google.com/gemini/answer/14903178?hl=es-419"
+    },
+    {
+      "dato": "100 MB para archivos que no son video",
+      "cita": "Todos los demás tipos de archivos admitidos pueden tener un tamaño de hasta 100 MB.",
+      "url": "https://support.google.com/gemini/answer/14903178?hl=es-419"
+    },
+    {
+      "dato": "Si falla el análisis de un archivo, volver a adjuntarlo",
+      "cita": "Si recibes un error que indica que Gemini no pudo analizar tu archivo correctamente, vuelve a adjuntarlo.",
+      "url": "https://support.google.com/gemini/answer/14903178?hl=es-419"
+    },
+    {
+      "dato": "Existen planes Google AI con límites más altos",
+      "cita": "puedes actualizar a un plan Google AI",
+      "url": "https://support.google.com/gemini/answer/14903178?hl=es-419"
+    }
+  ],
+  "motivos": []
+}
