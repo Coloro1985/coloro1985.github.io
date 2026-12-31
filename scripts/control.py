@@ -113,7 +113,7 @@ def secciones(cuerpo: str) -> tuple[str, list[str]]:
 
 def _parrafos(texto: str) -> tuple[str, str, str]:
     """(lo que afirma, lo que aconseja, las guías). Se quita el número del subtítulo y de las listas."""
-    texto = re.sub(r"^\d+\.\s+", "", texto, flags=re.M)
+    texto = re.sub(r"^\d{1,2}\.\s+", "", texto, flags=re.M)
     hechos, consejos, guias = [], [], []
     for p in re.split(r"\n\s*\n", texto):
         inicio = p.lstrip()

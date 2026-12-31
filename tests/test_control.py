@@ -108,6 +108,7 @@ def test_negocio_y_fuente_repetidos_no_salen(tmp_path):
     ("prueba con 9 productos durante 10 minutos.", "ganarás 90 pacientes.", "consejo: la cifra 90"),
     ("prueba con 9 productos durante 10 minutos.", "harás 30 Mil ventas.", "consejo: la cifra 30000"),
     ("[Medio, enero de 2027](https://a.cl/uno)", "[clientes llegaron a 2090](https://a.cl/uno)", "caso 1: la cifra 2090"),
+    ("ahorra 2 horas.", "gana\n5000000. pesos.", "la cifra 5000000"),
     ("ahorra 2 horas.", "gana noventa millones.", "habla de millones"),
 ])
 def test_ataques_del_verificador_no_salen(tmp_path, de, a, motivo):
