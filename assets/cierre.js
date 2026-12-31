@@ -26,7 +26,8 @@
 
   /* ---------- Boletín ---------- */
   (function () {
-    var cv = $('#reparto'), c = cv.getContext('2d'), correo = $('#correo-portada'), H = 184, W, esc, ancho, PISO = 152;
+    var cv = $('#reparto'); if (!cv) return;
+    var c = cv.getContext('2d'), correo = $('#correo-portada, #correo-arriba'), H = 184, W, esc, ancho, PISO = 152;
     var yo = new Image(), x = -30, parada = 0, espera = 0, t = 0, luz = [0, 0, 0, 0], papel = null, invitado = false, fiesta = 0;
     var LOCAL = [['LUN', '#b4502a', '#ffd36b'], ['MIÉ', '#2c7a70', '#f6f1ff'], ['VIE', '#a8443f', '#ffc07a'], ['TÚ', '#5a539a', '#74dba6']];
     var LETRA = { L: '100100100100111', U: '101101101101111', N: '10011101101110011001', M: '1000111011101011000110001', I: '111010010010111', E: '111100110100111', V: '101101101101010', T: '111010010010010' };
@@ -138,7 +139,8 @@
 
   /* ---------- Escríbeme ---------- */
   (function () {
-    var cv = $('#noche'), c = cv.getContext('2d'), area = $('#mensaje'), enviar = $('#enviar'), ideas = $('.ideas'), tira = new Image(), W = 355, H = 354;
+    var cv = $('#noche'); if (!cv) return;
+    var c = cv.getContext('2d'), area = $('#mensaje'), enviar = $('#enviar'), ideas = $('.ideas'), tira = new Image(), W = 355, H = 354;
     var cuadro = 0, meta = 0, reloj = 0, t = 0, trabaja = 12, tecla = 0;
     var ESTRELLAS = [[34, 8], [66, 22], [124, 9], [52, 36], [30, 62], [72, 47], [84, 74], [40, 88], [112, 23]], LUCES = [[63, 134], [67, 140], [94, 135], [98, 142], [63, 146], [80, 146], [108, 146]];
     function dibujar() {

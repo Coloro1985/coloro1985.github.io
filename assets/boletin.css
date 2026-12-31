@@ -1,0 +1,92 @@
+/* Boletín y artículos: el mismo mundo de la portada. Se carga después de portada.css */
+.barra nav>a[aria-current]{text-decoration:underline;text-decoration-thickness:.16em;text-underline-offset:.4em}
+.bol .fecha{font-weight:600}
+
+/* Portada del boletín: la calle al amanecer */
+.calle{background:#231c5c;color:#f6f1ff;display:grid;grid-template-columns:7fr 5fr;gap:clamp(2rem,5vw,6rem);align-items:end;padding:clamp(3rem,6vw,6rem) var(--espacio) 0;overflow:hidden}
+.calle h1{font-size:clamp(2.75rem,6.6vw,7rem);color:#ffc07a;line-height:.96}
+.saludo p{margin-top:1.4rem;font-size:clamp(1.125rem,1.4vw,1.375rem);font-weight:500;max-width:44ch}
+.calle #reparto{grid-column:1/-1;width:calc(100% + 2*var(--espacio));max-width:none;margin:0 calc(-1*var(--espacio));height:552px}
+.suscribir form{margin-top:1rem}
+.suscribir form button{--button-color:#ffa64d;--button-text:#1a1540}
+.suscribir small{display:block;margin-top:.8rem;font-size:1rem}
+.suscribir p{max-width:44ch}
+.suscribir strong{display:block;font-weight:780;font-size:1.25rem;margin-bottom:.25rem}
+
+/* La última edición, como la plana de un diario */
+.portada-diario{background:var(--sol);padding:clamp(3rem,6vw,6rem) var(--espacio)}
+.plana{background:#f6f1ff;color:#1a1540;padding:clamp(1.25rem,3vw,3rem)}
+.cabecera{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.4rem 2rem;padding-bottom:1rem;border-bottom:6px solid #1a1540}
+.cabecera h2{font-size:clamp(2rem,4.6vw,4.5rem)}
+.cabecera p{font-weight:600}
+.casos{display:grid;grid-template-columns:1.35fr 1fr 1fr;margin-top:1.75rem}
+.casos li{padding-inline:clamp(1rem,1.8vw,2rem);border-left:2px solid #c9c0e6}
+.casos li:first-child{padding-left:0;border:0}
+.casos li:last-child{padding-right:0}
+.casos li:first-child h3{font-size:clamp(1.75rem,3vw,3rem);line-height:1.02}
+.casos h3 a{text-decoration-color:#a83a10;text-decoration-thickness:.07em}
+.casos h3 a:hover{color:#a83a10}
+.casos p{margin-top:.9rem}
+.plana .mas{margin-top:2rem}
+.plana .ts-button{--button-color:#1a1540;--button-text:#fff}
+
+/* Cómo se hace */
+.oficio,.archivo,.autor{padding:clamp(3.5rem,6.6vw,7rem) var(--espacio)}
+.oficio ol{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,4vw,4.5rem);margin-top:clamp(2rem,3.5vw,3.5rem)}
+.oficio img{width:96px;height:96px;object-fit:contain;object-position:0 100%}
+.oficio h3{margin:1.1rem 0 .6rem}
+
+/* Archivo */
+.archivo{background:var(--paper-2)}
+.lista{margin-top:1.75rem;border-top:2px solid var(--ink)}
+.archivo .lista:first-child{margin-top:0}
+.lista li{display:grid;grid-template-columns:1fr auto;gap:.3rem 2rem;align-items:baseline;padding:1.25rem 0;border-bottom:2px solid var(--ink)}
+.lista a{font-weight:740;font-size:clamp(1.25rem,2vw,1.75rem);line-height:1.18;text-decoration:none;text-wrap:balance}
+.lista a:hover{text-decoration:underline;color:var(--acento)}
+.lista p{grid-column:1/-1}
+
+/* Quién */
+.autor{display:grid;grid-template-columns:auto 1fr;gap:clamp(1.5rem,4vw,4rem);align-items:center}
+.autor img{width:clamp(9rem,17vw,15rem);height:auto;aspect-ratio:1;object-fit:cover}
+.autor h2{font-size:clamp(1.75rem,3.4vw,3rem)}
+.autor p{margin-top:1rem;font-size:clamp(1.125rem,1.4vw,1.375rem)}
+
+/* Lectura: titular de noche, texto en papel */
+.titular{background:#231c5c;color:#f6f1ff;padding:clamp(3rem,6vw,6rem) var(--espacio) clamp(6rem,10vw,10rem)}
+.titular>*{max-width:43rem;margin-inline:auto}
+.titular h1{font-size:clamp(2.25rem,4.4vw,4rem);color:#ffc07a;line-height:1;overflow-wrap:anywhere}
+.titular .fecha{margin-bottom:1.1rem}
+.titular h1+p{margin-top:1.2rem;font-size:1.25rem}
+.titular+.archivo{padding-top:4rem}
+.hoja{max-width:52rem;margin:clamp(-7rem,-7vw,-4rem) auto 0;background:var(--paper);padding:clamp(1.75rem,4.5vw,4rem) clamp(1.25rem,5vw,4.5rem) clamp(3rem,5vw,5rem);font-size:clamp(1.125rem,1.35vw,1.25rem);line-height:1.6}
+.hoja>*+*{margin-top:1.15rem}
+.hoja>p:first-child{font-size:1.2em;font-weight:560;line-height:1.45}
+.hoja h2{font-size:clamp(1.625rem,3vw,2.5rem);line-height:1.06;margin-top:3.25rem}
+.hoja p{max-width:62ch}
+.hoja a{color:var(--acento);font-weight:600}
+.hoja .tu{background:var(--paper-2);padding:1.1rem 1.35rem;max-width:none}
+.hoja .tu strong{color:var(--acento)}
+.hoja ul,.hoja ol{padding-left:1.4em;list-style:disc}
+.hoja ol{list-style:decimal}
+.hoja li+li{margin-top:.7rem}
+.hoja li::marker{font-weight:780;color:var(--acento)}
+.hoja .nota{font-size:1rem;margin-top:3rem;padding-top:1.1rem;border-top:2px solid var(--ink)}
+.hoja .mas{margin-top:2.25rem}
+.pide{background:#231c5c;color:#f6f1ff;padding:clamp(2.5rem,5vw,5rem) var(--espacio)}
+.pide .suscribir{max-width:44rem;margin-inline:auto}
+
+@media (max-width:900px){
+  .calle{grid-template-columns:1fr}
+  .casos{grid-template-columns:1fr}
+  .casos li,.casos li:first-child,.casos li:last-child{padding:1.5rem 0;border:0;border-bottom:2px solid #c9c0e6}
+  .casos li:first-child{padding-top:0}
+  .oficio ol{grid-template-columns:1fr}
+  .oficio li{display:grid;grid-template-columns:72px 1fr;gap:.2rem 1.25rem}
+  .oficio img{width:72px;height:72px;grid-row:1/3}
+  .oficio h3{margin:0}
+}
+@media (max-width:760px){
+  .calle #reparto{height:368px}
+  .lista li{grid-template-columns:1fr}
+  .autor{grid-template-columns:1fr}
+}

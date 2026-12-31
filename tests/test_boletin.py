@@ -136,7 +136,7 @@ def test_portada_trae_tarjetas_de_la_ultima_edicion_y_frecuencia_real(tmp_path):
     assert "La panadería que responde sola" in portada
     assert "Contesta pedidos por WhatsApp. Ahorro: 2 horas al día. Fuente" in portada
     assert "cada mañana" not in portada
-    assert 'href="/assets/sitio.css"' in portada
+    assert 'href="/assets/boletin.css"' in portada
 
 
 def test_construir_actualiza_el_bloque_de_la_portada_del_sitio(tmp_path):

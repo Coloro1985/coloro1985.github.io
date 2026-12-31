@@ -31,16 +31,20 @@ CSP = (
     "font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action {fa}"
 )
 
-ESTILO_URL = "/assets/sitio.css"
-FUENTES = (
-    "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500"
-    "&family=Atkinson+Hyperlegible:wght@400;700&display=swap"
-)
+FUENTES = "https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&display=swap"
 
 PIE_SERVICIO = (
     "Hago apps y programas a medida para negocios pequeños. "
     f'Si algo de esto te sirve y no sabes por dónde partir, <a href="{SITIO}/#t-final">escríbeme</a>.'
 )
+
+MESES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
+
+
+def fecha_larga(f: str) -> str:
+    a, m, d = f.split("-")
+    return f"{int(d)} de {MESES[int(m) - 1]} de {a}"
+
 
 _FECHA = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -147,21 +151,45 @@ def _pagina(titulo: str, descripcion: str, cuerpo: str, form_action: str = "'non
 <title>{html.escape(titulo)}</title>
 <meta name="description" content="{html.escape(descripcion)}">
 <link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="{NOMBRE}" href="{BASE}/feed.xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FUENTES}" rel="stylesheet">
-<link rel="stylesheet" href="{ESTILO_URL}">
+<link rel="stylesheet" href="/assets/portada.css">
+<link rel="stylesheet" href="/assets/boletin.css">
 <script src="/assets/tema.js"></script>
+<script src="/assets/portada-menu.js" defer></script>
+<script src="/assets/cierre.js" defer></script>
 </head>
-<body>
-<header class="cab"><div class="ancho"><a class="marca" href="/"><i></i>Claudio Esteffan</a>
-<nav aria-label="Sitio"><a href="/boletin/"{aqui["boletin"]}>Boletín</a><a href="/articulos/"{aqui["articulos"]}>Artículos</a><a href="/videos/">Videos</a><a href="/#apps">Apps</a><a href="/#contacto">Escríbeme</a><button class="tema" type="button" aria-label="Cambiar a modo oscuro">☾</button></nav></div></header>
-<main class="texto">
+<body class="bol">
+<header class="barra">
+  <nav data-ts-menu="Menú" aria-label="Principal">
+    <a rel="home" href="/"><i class="cara" aria-hidden="true"></i>Claudio Esteffan</a>
+    <a href="/#apps">Apps</a>
+    <a href="/boletin/"{aqui["boletin"]}>Boletín</a>
+    <a href="/articulos/"{aqui["articulos"]}>Artículos</a>
+    <a href="/videos/">Videos</a>
+    <a href="/#contacto">Escríbeme</a>
+  </nav>
+  <button class="tema" type="button" aria-label="Cambiar a modo oscuro">☾</button>
+</header>
+<main>
 {cuerpo}
 </main>
-<footer class="pie-sitio"><div class="ancho">{PIE_SERVICIO}</div></footer>
+<footer><i class="festejo" aria-hidden="true"></i><p>{PIE_SERVICIO} <a href="/creditos.html">Créditos del pixel art</a></p></footer>
 </body>
 </html>
 """
+
+
+def _hoja(cabeza: str, cuerpo: str) -> str:
+    """Una página de lectura: el título de noche y el texto sobre papel."""
+    return f'<div class="titular">{cabeza}</div>\n<article class="hoja">\n{cuerpo}\n</article>'
+
+
+def _marcar_consejos(h: str) -> str:
+    return h.replace("<p><strong>Qué harías tú:</strong>", '<p class="tu"><strong>Qué harías tú:</strong>')
 
 
 def formulario(titulo: str = "¿Lo quieres en tu correo?", sufijo: str = "a") -> str:
@@ -170,17 +198,17 @@ def formulario(titulo: str = "¿Lo quieres en tu correo?", sufijo: str = "a") ->
 <form action="{FORM_ACTION}" method="post">
 <label for="correo-{sufijo}">Tu correo</label>
 <input id="correo-{sufijo}" name="email_address" type="email" required autocomplete="email" placeholder="nombre@tunegocio.cl">
-<button type="submit">Suscribirme</button>
+<button class="ts-button" type="submit">Suscribirme</button>
 </form>
 <small>Gratis. Te das de baja cuando quieras.</small>
 </div>"""
 
 
 def pagina_edicion(e: dict) -> str:
-    cuerpo = (
-        f'<p class="fecha">{e["fecha"]}</p>\n<h1>{html.escape(e["titulo"])}</h1>\n'
-        f'{md_a_html(e["cuerpo_md"])}\n{formulario("¿Te sirvió?")}'
-    )
+    cuerpo = _hoja(
+        f'<p class="fecha">{NOMBRE} · {fecha_larga(e["fecha"])}</p>\n<h1>{html.escape(e["titulo"])}</h1>',
+        f'{_marcar_consejos(md_a_html(e["cuerpo_md"]))}\n<p class="mas"><a href="/boletin/">Ver todas las ediciones</a></p>',
+    ) + f'\n<div class="pide">{formulario("¿Te sirvió?")}</div>'
     return _pagina(f'{e["titulo"]} · {NOMBRE}', e["resumen"], cuerpo, "https://app.kit.com")
 
 
@@ -197,48 +225,57 @@ def casos(e: dict) -> list[tuple[str, str]]:
         parrafo = md[m.end():fin].strip().split("\n\n")[0]
         plano = re.sub(r"\*\*|\[([^\]]+)\]\([^)]+\)", lambda x: x.group(1) or "", parrafo).strip()
         if len(plano) > 170:
-            plano = plano[:170].rsplit(" ", 1)[0] + "…"
+            plano = plano[:170].rsplit(" ", 1)[0].rstrip(".,;: ") + "…"
         titulo = re.sub(r"^\d+\.\s*", "", m.group(1)).strip()
         salida.append((titulo, plano))
     return salida
 
 
-QUIEN = f"""<h2>Quién lo hace</h2>
-<div class="quien"><img src="/assets/yo.jpg" alt="Claudio Esteffan" width="120" height="120">
+QUIEN = """<section class="autor">
+<img src="/assets/yo.jpg" alt="Claudio Esteffan" width="240" height="240" loading="lazy">
+<div><h2>Quién lo hace</h2>
 <p>Soy Claudio Esteffan, de Copiapó. Hago <a href="/#apps">apps</a> y programas a medida para negocios pequeños,
 y cuento lo que aprendo en <a href="/videos/">mis videos</a>. Si un caso te da una idea para tu negocio,
-<a href="/#contacto">escríbeme</a>.</p></div>"""
+<a href="/#contacto">escríbeme</a>.</p></div>
+</section>"""
+
+PASOS = """<section class="oficio">
+<h2>Cómo se hace</h2>
+<ol>
+<li><img class="pix" src="/assets/pix/lupa.png" alt="" loading="lazy"><h3>Un agente busca</h3><p>Recorre medios de Chile, Latinoamérica y el mundo, y escribe tres casos de negocios pequeños.</p></li>
+<li><img class="pix" src="/assets/pix/expediente.png" alt="" loading="lazy"><h3>Otro lo revisa</h3><p>Un programa abre cada fuente y comprueba que estén el negocio, las cifras y las frases que respaldan el caso.</p></li>
+<li><img class="pix" src="/assets/pix/sello-aprobado.png" alt="" loading="lazy"><h3>Se publica si calza</h3><p>Lo que no está en la fuente, no sale. Si ves un error, <a href="/#contacto">escríbeme</a> y lo corrijo.</p></li>
+</ol>
+</section>"""
 
 
 def portada(ediciones: list[dict]) -> str:
-    partes = [
-        '<p class="eyebrow">Boletín gratis</p>',
-        f'<h1>{NOMBRE}, <em>con la fuente a la vista</em></h1>',
-        f"<p>{BAJADA}</p>",
-        formulario("¿Lo quieres en tu correo?", "arriba"),
-    ]
+    partes = [f"""<section class="calle">
+<div class="saludo"><h1>{NOMBRE}, con la fuente a la vista</h1>
+<p>{BAJADA}</p></div>
+{formulario("¿Lo quieres en tu correo?", "arriba")}
+<canvas id="reparto" role="img" aria-label="Calle de Copiapó al amanecer, en pixel art. Claudio reparte el boletín en tres locales, lunes, miércoles y viernes, y cada uno se enciende. El cuarto local es el tuyo."></canvas>
+</section>"""]
     if ediciones and casos(ediciones[0]):
         u = ediciones[0]
         tarjetas = "\n".join(
             f'<li><h3><a href="{u["fecha"]}.html">{html.escape(t)}</a></h3><p>{html.escape(x)}</p></li>'
             for t, x in casos(u)
         )
-        partes += [
-            f'<h2>La última edición</h2>\n<p class="fecha">{u["fecha"]} · <a href="{u["fecha"]}.html">{html.escape(u["titulo"])}</a></p>',
-            f'<ul class="casos">\n{tarjetas}\n</ul>',
-        ]
-    partes.append(
-        "<h2>Cómo se hace</h2>\n<ol class=\"pasos\">"
-        "<li><p>Un agente de IA busca casos de negocios pequeños en medios de Chile, Latinoamérica y el mundo, y escribe la edición.</p></li>"
-        "<li><p>Otro agente la revisa y un programa abre cada fuente: comprueba que estén el negocio, las cifras y las frases que respaldan el caso. Si algo no calza, no sale.</p></li>"
-        "<li><p>Se publica aquí sola: tres casos, una idea para probar esta semana y el enlace para leer más. Si ves un error, <a href=\"/#contacto\">escríbeme</a> y lo corrijo.</p></li></ol>"
-    )
+        partes.append(f"""<section class="portada-diario">
+<div class="plana"><div class="cabecera"><h2>La última edición</h2><p>{fecha_larga(u["fecha"])}</p></div>
+<ul class="casos">
+{tarjetas}
+</ul>
+<p class="mas"><a class="ts-button" href="{u["fecha"]}.html">Leer la edición completa</a></p></div>
+</section>""")
+    partes.append(PASOS)
     items = "\n".join(
-        f'<li><span class="fecha">{e["fecha"]}</span><br><a href="{e["fecha"]}.html">{html.escape(e["titulo"])}</a></li>'
+        f'<li><a href="{e["fecha"]}.html">{html.escape(e["titulo"])}</a><span class="fecha">{fecha_larga(e["fecha"])}</span></li>'
         for e in ediciones
     )
     lista = f'<ul class="lista">\n{items}\n</ul>' if items else "<p>La primera edición sale pronto.</p>"
-    partes += [f"<h2>Ediciones</h2>\n{lista}", QUIEN, formulario("¿Te lo mando?", "abajo")]
+    partes += [f'<section class="archivo"><h2>Ediciones</h2>\n{lista}</section>', QUIEN]
     return _pagina(f"Boletín {NOMBRE}", BAJADA, "\n".join(partes), "https://app.kit.com")
 
 
@@ -272,8 +309,9 @@ def construir(ediciones_dir: Path, salida_dir: Path) -> list[dict]:
         _pagina(
             f"Revisa tu correo · {NOMBRE}",
             "Falta un paso para recibir el boletín.",
-            "<h1>Falta un paso</h1>\n<p>Te mandé un correo con el asunto «Confirma tu suscripción al boletín IA para pymes». "
-            "Toca el botón que trae y quedas dentro. Si no aparece en unos minutos, mira en spam o en Promociones.</p>",
+            '<div class="titular"><h1>Falta un paso</h1></div>\n<article class="hoja">'
+            "<p>Te mandé un correo con el asunto «Confirma tu suscripción al boletín IA para pymes». "
+            "Toca el botón que trae y quedas dentro. Si no aparece en unos minutos, mira en spam o en Promociones.</p></article>",
         ),
         encoding="utf-8",
     )
@@ -281,8 +319,9 @@ def construir(ediciones_dir: Path, salida_dir: Path) -> list[dict]:
         _pagina(
             f"Listo · {NOMBRE}",
             "Suscripción confirmada.",
-            "<h1>Listo, estás dentro</h1>\n<p>Te escribo cuando parta el envío por correo. "
-            'Mientras, puedes leer las <a href="/boletin/">ediciones publicadas</a>.</p>',
+            '<div class="titular"><h1>Listo, estás dentro</h1></div>\n<article class="hoja">'
+            "<p>Te escribo cuando parta el envío por correo. "
+            'Mientras, puedes leer las <a href="/boletin/">ediciones publicadas</a>.</p></article>',
         ),
         encoding="utf-8",
     )
@@ -319,19 +358,20 @@ def construir_articulos(textos_dir: Path, salida_dir: Path) -> list[dict]:
     for a in arts:
         if not SLUG.match(a.get("slug", "")) or a["slug"] == "index":
             raise ValueError(f'{a["fecha"]}: slug no válido')
-        cuerpo = (f'<p class="fecha">{a["fecha"]}</p>\n<h1>{html.escape(a["titulo"])}</h1>\n{md_a_html(a["cuerpo_md"])}\n'
-                  '<p><small>Lo escribió un agente de IA y otro lo revisó contra sus fuentes. '
-                  'Si ves un error, <a href="/#contacto">escríbeme</a>.</small></p>\n'
-                  '<p><a href="/articulos/">Ver todos los artículos</a></p>')
+        cuerpo = _hoja(
+            f'<p class="fecha">Artículo · {fecha_larga(a["fecha"])}</p>\n<h1>{html.escape(a["titulo"])}</h1>',
+            f'{md_a_html(a["cuerpo_md"])}\n<p class="nota">Lo escribió un agente de IA y otro lo revisó contra sus fuentes. '
+            'Si ves un error, <a href="/#contacto">escríbeme</a>.</p>\n'
+            '<p class="mas"><a href="/articulos/">Ver todos los artículos</a></p>')
         (salida_dir / f'{a["slug"]}.html').write_text(
             _pagina(f'{a["titulo"]} · Claudio Esteffan', a["resumen"], cuerpo, seccion="articulos"), encoding="utf-8")
     items = "\n".join(
-        f'<li><span class="fecha">{a["fecha"]}</span><br><a href="{a["slug"]}.html">{html.escape(a["titulo"])}</a><br>{html.escape(a["resumen"])}</li>'
+        f'<li><a href="{a["slug"]}.html">{html.escape(a["titulo"])}</a><span class="fecha">{fecha_larga(a["fecha"])}</span><p>{html.escape(a["resumen"])}</p></li>'
         for a in arts)
     lista = f'<ul class="lista">\n{items}\n</ul>' if arts else "<p>El primero sale pronto.</p>"
     (salida_dir / "index.html").write_text(
         _pagina("Artículos · Claudio Esteffan", BAJADA_ARTICULOS,
-                f"<h1>Artículos</h1>\n<p>{BAJADA_ARTICULOS}</p>\n{lista}\n{QUIEN}", seccion="articulos"), encoding="utf-8")
+                f'<div class="titular"><h1>Artículos</h1><p>{BAJADA_ARTICULOS}</p></div>\n<section class="archivo">{lista}</section>\n{QUIEN}', seccion="articulos"), encoding="utf-8")
     raiz = salida_dir.resolve().parent / "index.html"
     if arts and raiz.exists():
         nuevo = (f'<!--ultimo-articulo--><p class="mas">Artículo de la semana: <a href="articulos/{arts[0]["slug"]}.html">'
