@@ -1,0 +1,36 @@
+/* Videos: la sala de cine del mundo de la portada. Se carga después de portada.css y boletin.css */
+.sala{background:#120e38;color:#f6f1ff;display:grid;grid-template-columns:5fr 8fr;gap:0 clamp(2rem,5vw,6rem);align-items:center;padding:clamp(2.5rem,4.5vw,4.5rem) var(--espacio) 0;overflow:hidden}
+.sala h1{font-size:clamp(2.75rem,5.4vw,6rem);color:#ffc07a;line-height:.96}
+.sala .ts-button{--button-color:#ffa64d;--button-text:#1a1540;margin-top:1.75rem}
+.telon{display:block;text-decoration:none;position:relative}
+.telon .cuadro{box-shadow:0 0 0 8px #0b0a14,0 0 90px 10px #6a55c9}
+.telon .funcion{display:block;margin-top:1.4rem;font-size:clamp(1.0625rem,1.35vw,1.3rem);font-weight:560;text-wrap:balance}
+.telon strong{color:#ffc07a;font-weight:780}
+.cuadro{display:block;position:relative;aspect-ratio:16/9;background:#0b0a14}
+.cuadro img{width:100%;height:100%;object-fit:cover}
+.dur{position:absolute;right:.6rem;bottom:.6rem;background:#0b0a14;color:#fff;padding:.15rem .5rem;font-size:1rem;font-weight:650;font-variant-numeric:tabular-nums}
+a:hover .cuadro::after,a:focus-visible .cuadro::after{content:"";position:absolute;inset:0;border:6px solid #ffa64d}
+#butacas{grid-column:1/-1;width:calc(100% + 2*var(--espacio));max-width:none;margin:-3.5rem calc(-1*var(--espacio)) 0;height:252px;pointer-events:none}
+.serie,.trabajo{padding:clamp(3.5rem,6.6vw,7rem) var(--espacio)}
+.serie{background:var(--sol);color:var(--sol-texto)}
+.serie>p,.trabajo>p:not(.mas){margin-top:1rem;font-size:clamp(1.125rem,1.4vw,1.375rem);font-weight:500}
+.lecciones{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(2rem,3.4vw,3.5rem) clamp(1.25rem,2.4vw,2.5rem);margin-top:clamp(2rem,3.5vw,3.5rem)}
+.lecciones.dos{grid-template-columns:repeat(2,1fr)}
+.lecciones a{display:block;text-decoration:none}
+.lecciones h3{margin-top:1rem;font-size:clamp(1.3rem,1.75vw,1.75rem)}
+.lecciones a:hover h3{text-decoration:underline;text-decoration-thickness:.07em}
+.lecciones p{margin-top:.5rem}
+.lecciones code{font:600 .95em ui-monospace,Menlo,monospace}
+.trabajo .mas{margin-top:clamp(2rem,3.5vw,3.5rem)}
+.serie a:hover .cuadro::after,.serie a:focus-visible .cuadro::after{border-color:#1a1540}
+@media (max-width:900px){
+  .sala{grid-template-columns:1fr;gap:2.5rem 0}
+  .lecciones{grid-template-columns:repeat(2,1fr)}
+  #butacas{margin-top:-1.5rem}
+}
+@media (max-width:760px){
+  .lecciones,.lecciones.dos{grid-template-columns:1fr}
+  #butacas{height:168px}
+}
+/* el resplandor de la pantalla queda detrás del texto y del botón */
+.sala .saludo,.telon .funcion{position:relative;z-index:1}
