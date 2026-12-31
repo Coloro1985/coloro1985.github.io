@@ -8,56 +8,74 @@
 <title>Boletín IA para pymes</title>
 <meta name="description" content="Tres casos reales de IA en negocios pequeños, cada lunes, miércoles y viernes. En español y con la fuente a la vista.">
 <link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="IA para pymes" href="https://coloro1985.github.io/boletin/feed.xml">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/sitio.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/portada.css">
+<link rel="stylesheet" href="/assets/boletin.css">
 <script src="/assets/tema.js"></script>
+<script src="/assets/portada-menu.js" defer></script>
+<script src="/assets/cierre.js" defer></script>
 </head>
-<body>
-<header class="cab"><div class="ancho"><a class="marca" href="/"><i></i>Claudio Esteffan</a>
-<nav aria-label="Sitio"><a href="/boletin/" aria-current="page">Boletín</a><a href="/articulos/">Artículos</a><a href="/videos/">Videos</a><a href="/#apps">Apps</a><a href="/#contacto">Escríbeme</a><button class="tema" type="button" aria-label="Cambiar a modo oscuro">☾</button></nav></div></header>
-<main class="texto">
-<p class="eyebrow">Boletín gratis</p>
-<h1>IA para pymes, <em>con la fuente a la vista</em></h1>
-<p>Tres casos reales de IA en negocios pequeños, cada lunes, miércoles y viernes. En español y con la fuente a la vista.</p>
+<body class="bol">
+<header class="barra">
+  <nav data-ts-menu="Menú" aria-label="Principal">
+    <a rel="home" href="/"><i class="cara" aria-hidden="true"></i>Claudio Esteffan</a>
+    <a href="/#apps">Apps</a>
+    <a href="/boletin/" aria-current="page">Boletín</a>
+    <a href="/articulos/">Artículos</a>
+    <a href="/videos/">Videos</a>
+    <a href="/#contacto">Escríbeme</a>
+  </nav>
+  <button class="tema" type="button" aria-label="Cambiar a modo oscuro">☾</button>
+</header>
+<main>
+<section class="calle">
+<div class="saludo"><h1>IA para pymes, con la fuente a la vista</h1>
+<p>Tres casos reales de IA en negocios pequeños, cada lunes, miércoles y viernes. En español y con la fuente a la vista.</p></div>
 <div class="suscribir">
 <p><strong>¿Lo quieres en tu correo?</strong> El envío por correo todavía no parte: deja el tuyo y serás de los primeros. Mientras, cada edición sale aquí.</p>
 <form action="https://app.kit.com/forms/10344629/subscriptions" method="post">
 <label for="correo-arriba">Tu correo</label>
 <input id="correo-arriba" name="email_address" type="email" required autocomplete="email" placeholder="nombre@tunegocio.cl">
-<button type="submit">Suscribirme</button>
+<button class="ts-button" type="submit">Suscribirme</button>
 </form>
 <small>Gratis. Te das de baja cuando quieras.</small>
 </div>
-<h2>La última edición</h2>
-<p class="fecha">2026-12-17 · <a href="2026-12-17.html">Una guía turística, una pastelería y una artesana que trabajan con IA</a></p>
+<canvas id="reparto" role="img" aria-label="Calle de Copiapó al amanecer, en pixel art. Claudio reparte el boletín en tres locales, lunes, miércoles y viernes, y cada uno se enciende. El cuarto local es el tuyo."></canvas>
+</section>
+<section class="portada-diario">
+<div class="plana"><div class="cabecera"><h2>La última edición</h2><p>17 de diciembre de 2026</p></div>
 <ul class="casos">
 <li><h3><a href="2026-12-17.html">La guía del Cajón del Maipo que llenó sus tours</a></h3><p>Pamela Zagal tiene Maipo Adventure, un emprendimiento de turismo en el Cajón del Maipo. Después de un curso de IA de Corfo y Codesser empezó a usarla para escribir sus…</p></li>
 <li><h3><a href="2026-12-17.html">La pastelería que prepara su facturación con ChatGPT</a></h3><p>Flavio de Stefano tiene una pastelería en Gran Canaria. Conectó ChatGPT (el plan de unos 20 euros al mes) a su correo y le pide la facturación del mes para su contador.…</p></li>
 <li><h3><a href="2026-12-17.html">La artesana de Quilicura que ordenó su postulación</a></h3><p>Josefina Pizarro hace joyas y cerámica en Quilicura (Jo Ceramic). Usó una app de IA para reescribir y acortar sus postulaciones a fondos y para definir cómo presentar su…</p></li>
 </ul>
+<p class="mas"><a class="ts-button" href="2026-12-17.html">Leer la edición completa</a></p></div>
+</section>
+<section class="oficio">
 <h2>Cómo se hace</h2>
-<ol class="pasos"><li><p>Un agente de IA busca casos de negocios pequeños en medios de Chile, Latinoamérica y el mundo, y escribe la edición.</p></li><li><p>Otro agente la revisa y un programa abre cada fuente: comprueba que estén el negocio, las cifras y las frases que respaldan el caso. Si algo no calza, no sale.</p></li><li><p>Se publica aquí sola: tres casos, una idea para probar esta semana y el enlace para leer más. Si ves un error, <a href="/#contacto">escríbeme</a> y lo corrijo.</p></li></ol>
-<h2>Ediciones</h2>
+<ol>
+<li><img class="pix" src="/assets/pix/lupa.png" alt="" loading="lazy"><h3>Un agente busca</h3><p>Recorre medios de Chile, Latinoamérica y el mundo, y escribe tres casos de negocios pequeños.</p></li>
+<li><img class="pix" src="/assets/pix/expediente.png" alt="" loading="lazy"><h3>Otro lo revisa</h3><p>Un programa abre cada fuente y comprueba que estén el negocio, las cifras y las frases que respaldan el caso.</p></li>
+<li><img class="pix" src="/assets/pix/sello-aprobado.png" alt="" loading="lazy"><h3>Se publica si calza</h3><p>Lo que no está en la fuente, no sale. Si ves un error, <a href="/#contacto">escríbeme</a> y lo corrijo.</p></li>
+</ol>
+</section>
+<section class="archivo"><h2>Ediciones</h2>
 <ul class="lista">
-<li><span class="fecha">2026-12-17</span><br><a href="2026-12-17.html">Una guía turística, una pastelería y una artesana que trabajan con IA</a></li>
-<li><span class="fecha">2026-12-16</span><br><a href="2026-12-16.html">Una empresa de camiones en Recoleta, una tienda de Fargo y una carnicería de Nueva Jersey usan IA</a></li>
-</ul>
-<h2>Quién lo hace</h2>
-<div class="quien"><img src="/assets/yo.jpg" alt="Claudio Esteffan" width="120" height="120">
+<li><a href="2026-12-17.html">Una guía turística, una pastelería y una artesana que trabajan con IA</a><span class="fecha">17 de diciembre de 2026</span></li>
+<li><a href="2026-12-16.html">Una empresa de camiones en Recoleta, una tienda de Fargo y una carnicería de Nueva Jersey usan IA</a><span class="fecha">16 de diciembre de 2026</span></li>
+</ul></section>
+<section class="autor">
+<img src="/assets/yo.jpg" alt="Claudio Esteffan" width="240" height="240" loading="lazy">
+<div><h2>Quién lo hace</h2>
 <p>Soy Claudio Esteffan, de Copiapó. Hago <a href="/#apps">apps</a> y programas a medida para negocios pequeños,
 y cuento lo que aprendo en <a href="/videos/">mis videos</a>. Si un caso te da una idea para tu negocio,
 <a href="/#contacto">escríbeme</a>.</p></div>
-<div class="suscribir">
-<p><strong>¿Te lo mando?</strong> El envío por correo todavía no parte: deja el tuyo y serás de los primeros. Mientras, cada edición sale aquí.</p>
-<form action="https://app.kit.com/forms/10344629/subscriptions" method="post">
-<label for="correo-abajo">Tu correo</label>
-<input id="correo-abajo" name="email_address" type="email" required autocomplete="email" placeholder="nombre@tunegocio.cl">
-<button type="submit">Suscribirme</button>
-</form>
-<small>Gratis. Te das de baja cuando quieras.</small>
-</div>
+</section>
 </main>
-<footer class="pie-sitio"><div class="ancho">Hago apps y programas a medida para negocios pequeños. Si algo de esto te sirve y no sabes por dónde partir, <a href="https://coloro1985.github.io/#t-final">escríbeme</a>.</div></footer>
+<footer><i class="festejo" aria-hidden="true"></i><p>Hago apps y programas a medida para negocios pequeños. Si algo de esto te sirve y no sabes por dónde partir, <a href="https://coloro1985.github.io/#t-final">escríbeme</a>. <a href="/creditos.html">Créditos del pixel art</a></p></footer>
 </body>
 </html>
