@@ -1,0 +1,73 @@
+{
+  "archivo": "boletin/ediciones/2027-01-01.md",
+  "sha256": "fdef4ee45f09e7f925342c52c8396434b753a76128c3f667cd896d5dfa36cc8f",
+  "veredicto": "aprobado",
+  "datos": [
+    {
+      "dato": "Velé: barra de chocolate con cafeína, 85 mg en porción de 25 g, sin azúcar y sin lácteos",
+      "cita": "desarrolló una barra de chocolate con cafeína pensada para deportistas: 85 mg de cafeína en una porción de 25 g",
+      "url": "https://portalinnova.cl/31-empresas-de-la-region-de-coquimbo-utilizan-la-inteligencia-artificial-para-la-produccion-de-alimentos/"
+    },
+    {
+      "dato": "Velé: la IA ayudó a comparar fórmulas y entender la etiqueta; semanas en vez de meses (dicho por Carlos Ramírez)",
+      "cita": "La IA nos ayudó a comparar formulaciones y a entender qué debíamos declarar en la etiqueta",
+      "url": "https://portalinnova.cl/31-empresas-de-la-region-de-coquimbo-utilizan-la-inteligencia-artificial-para-la-produccion-de-alimentos/"
+    },
+    {
+      "dato": "IA-limentos es un programa de Corfo y el Gobierno Regional (Coquimbo)",
+      "cita": "Programa IA-Limentos, iniciativa de Corfo y el Gobierno Regional",
+      "url": "https://portalinnova.cl/31-empresas-de-la-region-de-coquimbo-utilizan-la-inteligencia-artificial-para-la-produccion-de-alimentos/"
+    },
+    {
+      "dato": "Viñedos Azteca: viñedo boutique de tres hectáreas",
+      "cita": "Viñedos Azteca ya funcionaba como viñedo",
+      "url": "https://expansion.mx/empresas/2026/04/02/chatgpt-sommelier-aumenta-ventas-de-vinedos-azteca"
+    },
+    {
+      "dato": "El sommelier se programó en cinco días",
+      "cita": "Lo programé en un tiempo de cinco días",
+      "url": "https://expansion.mx/empresas/2026/04/02/chatgpt-sommelier-aumenta-ventas-de-vinedos-azteca"
+    },
+    {
+      "dato": "El equipo responde el primer contacto y remite al asistente con un enlace",
+      "cita": "El equipo responde el primer contacto y, cuando la conversación entra a terreno de recomendación y cierre",
+      "url": "https://expansion.mx/empresas/2026/04/02/chatgpt-sommelier-aumenta-ventas-de-vinedos-azteca"
+    },
+    {
+      "dato": "El asistente pregunta personas y menú, y propone etiquetas, cantidades y precio",
+      "cita": "El asistente pregunta cuántas personas, cuántos tiempos, qué menú y nivel de consumo",
+      "url": "https://expansion.mx/empresas/2026/04/02/chatgpt-sommelier-aumenta-ventas-de-vinedos-azteca"
+    },
+    {
+      "dato": "Antes 30% digital, ahora casi igual a la venta presencial (dicho por el director)",
+      "cita": "Antes la venta ocurría 70% en sitio y 30% digital",
+      "url": "https://expansion.mx/empresas/2026/04/02/chatgpt-sommelier-aumenta-ventas-de-vinedos-azteca"
+    },
+    {
+      "dato": "El cliente no sabe que responde una IA",
+      "cita": "Lo que el cliente no sabe es que ese",
+      "url": "https://expansion.mx/empresas/2026/04/02/chatgpt-sommelier-aumenta-ventas-de-vinedos-azteca"
+    },
+    {
+      "dato": "Saigon Sisters: Mary Nguyen Aregoni, dueña, restaurante en West Loop, usa Gemini",
+      "cita": "Mary Nguyen Aregoni, owner of the West Loop restaurant Saigon Sisters, started using Gemini",
+      "url": "https://chicago.suntimes.com/technology/2026/09/12/ai-artificial-intelligence-small-businesses-chicago"
+    },
+    {
+      "dato": "Paga unos 25 dólares al mes y la usa para correos, redes, notas de reuniones y reseñas",
+      "cita": "Aregoni says she pays about $25 a month for Gemini and uses it for email campaigns, social media and taking notes at meetings",
+      "url": "https://chicago.suntimes.com/technology/2026/09/12/ai-artificial-intelligence-small-businesses-chicago"
+    },
+    {
+      "dato": "El inglés no es su primer idioma y la IA le ahorra tiempo",
+      "cita": "English is not her first language, so AI",
+      "url": "https://chicago.suntimes.com/technology/2026/09/12/ai-artificial-intelligence-small-businesses-chicago"
+    },
+    {
+      "dato": "Hay que saber hacerle las preguntas correctas",
+      "cita": "but you have to know how to ask the right questions or prompt",
+      "url": "https://chicago.suntimes.com/technology/2026/09/12/ai-artificial-intelligence-small-businesses-chicago"
+    }
+  ],
+  "motivos": []
+}
